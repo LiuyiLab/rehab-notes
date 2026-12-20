@@ -1,0 +1,60 @@
+name: Windows installer check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check the release asset and start the application
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = "RehabNotes-5.4.33-Setup.exe"
+          gh release download v5.4.33 -R "$env:GITHUB_REPOSITORY" --pattern $exe
+          if ($LASTEXITCODE -ne 0) { throw 'Could not retrieve the release asset' }
+          if ((Get-FileHash $exe).Hash -ne '6cf611a019675ac8db34dd1c7ee62751fff9a956d4c5e6de1058fb2f285320ca') { throw 'Installer hash mismatch' }
+          $env:GH_TOKEN = ''
+          $setup = Start-Process ".\$exe" -ArgumentList '/S' -PassThru -Wait
+          if ($setup.ExitCode) { throw "NSIS exit code $($setup.ExitCode)" }
+          $dir = "$env:LOCALAPPDATA\Programs\RehabNotes"
+          $expectedLicense = git rev-parse 'HEAD:LICENSE'
+          $installedLicense = git hash-object --no-filters "$dir\LICENSE.txt"
+          if (!$expectedLicense -or $installedLicense -ne $expectedLicense) { throw 'Installed license does not match LICENSE' }
+          $licenseTitle = Get-Content -LiteralPath "$dir\LICENSE.txt" -Encoding UTF8 -TotalCount 1
+          if ($licenseTitle -ne '康复病程助手使用许可协议 1.1') { throw 'Wrong license version' }
+          Write-Host "Installed license matches repository. $licenseTitle"
+          $source = (Get-ChildItem .\app\*.html).FullName
+          $installedHash = (Get-FileHash "$dir\index.html").Hash
+          $sourceHash = (Get-FileHash $source).Hash
+          Write-Host "Installed SHA256 $installedHash"
+          Write-Host "Checkout  SHA256 $sourceHash"
+          $expected = git rev-parse 'HEAD:app/康复病程助手.html'
+          $installed = git hash-object --no-filters "$dir\index.html"
+          if ($installed -ne $expected) { throw 'Installed Git blob does not match' }
+          if ((Get-FileHash "$dir\index.html").Hash -ne (Get-FileHash $source).Hash) { throw 'HTML mismatch' }
+          if ((Get-ChildItem "$dir\assets\bge-*.js").Count -ne 32) { throw 'Model missing' }
+          Write-Host 'Installed HTML matches the source. Found all 32 model files.'
+          $proc = Start-Process "$dir\RehabNotes.exe" -PassThru
+          if (!$proc.WaitForExit(30000)) { throw 'Launcher timeout' }
+          Write-Host "Launcher exit code $($proc.ExitCode)"
+          for ($i=0; $i -lt 30; $i++) {
+            $browser = Get-CimInstance Win32_Process | Where-Object {
+              $_.Name -in 'msedge.exe','chrome.exe' -and $_.CommandLine -match 'RehabNotesData' -and $_.CommandLine -match '--app=.*file:.*RehabNotes/index.html'
+            }
+            if ($browser) { break }
+            Start-Sleep -Seconds 1
+          }
+          if (!$browser) { throw 'Expected browser process was not found' }
+          Write-Host 'Browser launched using installed page and isolated local profile.'
+          if ($proc.ExitCode -ne 0) { throw 'Unexpected launcher exit code' }
+          Start-Sleep -Seconds 5
+          $window = Get-Process -Name msedge,chrome -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -match '康复病程助手' }
+          if ($window) { Write-Host 'Application title detected' } else { Write-Host 'Window title unavailable in this session' }

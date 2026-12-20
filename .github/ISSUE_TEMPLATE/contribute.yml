@@ -1,0 +1,39 @@
+name: 参与同行共建
+description: 欢迎试用、改进模板、核对评定、补充说明或参与开发，无需会写代码。
+title: "【共建】"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎参与康复病程助手。选一件你想做的小事就可以开始。这里只需描述想法，我们可在本帖讨论。
+        **内容公开。** 无需填写姓名、医院、电话或微信号。请只用虚构案例，不要上传真实病历、院内模板或未获许可的资料。
+        [阅读共建指南](https://github.com/LiuyiLab/rehab-notes/blob/main/CONTRIBUTING.md)
+  - type: dropdown
+    id: direction
+    attributes:
+      label: 想参与哪方面？
+      multiple: true
+      options:
+        - 临床流程与专科模板
+        - 评定项目与文字核对
+        - 体验测试与复现问题
+        - 使用说明与教学示例
+        - 开发、打包与兼容性
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 想一起完成的第一件事
+      description: 可以写一个使用场景、准备怎么试，或希望和大家一起讨论的疑问。
+      placeholder: 例如，我想用两条虚构记录，检查同一项肌力在不同日期和左右侧之间是否能正确对照。
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 公开提交前检查
+      options:
+        - label: 已确认不含真实患者信息、个人联系方式、院内资料或未经许可的材料。
+          required: true

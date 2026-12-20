@@ -1,0 +1,37 @@
+name: 商业授权洽询
+description: 仅讨论拟用方式。同行个人及公立医院科室在协议范围内免费使用，无需申请。
+title: "【授权洽询】"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先阅读[使用许可协议](https://github.com/LiuyiLab/rehab-notes/blob/main/LICENSE)。
+        **这是公开洽询，不是授权书。** 商用须事先取得作者 LiuyiLab 本人的明确书面授权。提交、受理或未获回复均不代表授权。
+        请勿公开患者信息、联系方式、院内资料、合同、报价或商业秘密。无需填写单位名称。
+  - type: dropdown
+    id: usage
+    attributes:
+      label: 计划怎样使用？
+      options:
+        - 商业产品集成或捆绑销售
+        - 收费部署、定制或维护
+        - 商业托管或线上服务
+        - 销售、出租或商业培训
+        - 咨询其他使用边界
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 使用场景与范围
+      description: 简述提供给谁、是否修改或分发、如何收费。只写可以公开的信息。
+      placeholder: 例如，计划把修改版作为商业 HIS 的一个模块提供给医院，随系统一起交付。
+    validations:
+      required: true
+  - type: checkboxes
+    id: acknowledgement
+    attributes:
+      label: 公开提交前检查
+      options:
+        - label: 已确认内容可以公开，并了解发起洽询不代表获得商业授权。
+          required: true

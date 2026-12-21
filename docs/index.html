@@ -4,32 +4,82 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>康复病程助手 v5.5.5 · 离线版下载与操作演示</title>
-<meta name="description" content="用一位模拟患者体验记录查房、核对肌力、保存与导出病程。同行个人和公立医院科室内部免费使用，商用须经作者事先书面授权。下载 Windows 版、观看 90 秒实操、反馈问题或参与共建。">
+<meta name="description" content="用一位模拟患者体验记录查房、核对肌力、保存与导出病程。同行个人和公立医院科室内部免费使用，商用须经作者事先书面授权。下载 Windows 版、观看 11 个功能页的中文演示，跟练从查房到出院的操作、反馈问题或参与共建。">
 <meta name="theme-color" content="#f6fbff">
-<meta property="og:image" content="https://liuyilab.github.io/rehab-notes/media/cover.jpg">
+<meta property="og:image" content="https://liuyilab.github.io/rehab-notes/media/cover.jpg?v=555tour1">
 <link rel="icon" href="media/icon.svg">
-<link rel="stylesheet" href="style.css?v=555">
+<link rel="stylesheet" href="style.css?v=555tour1">
 </head>
 <body>
 <header><nav class="wrap"><a class="home" href="./"><img src="media/icon.svg" alt="" width="42" height="42">康复病程助手</a>
-<div class="links"><a href="#screens">界面预览</a><a href="#install">安装与授权</a><a href="#community">参与共建</a><a href="https://github.com/LiuyiLab/rehab-notes">GitHub ↗</a></div></nav></header>
+<div class="links"><a href="#screens">操作练习</a><a href="#install">安装与授权</a><a href="#community">参与共建</a><a href="https://github.com/LiuyiLab/rehab-notes">GitHub ↗</a></div></nav></header>
 <main>
-<section class="hero" id="demo"><div class="wrap top">
+<section class="hero" id="top"><div class="wrap top">
 <div class="lead"><div class="eyebrow"><i></i> Windows 离线版 <span>v5.5.5</span></div>
 <h1>康复病程助手</h1>
-<p>写下今天的查房所见，对照上次的评定结果。<br class="desk">核实每一处变化，再保存为当天的病程。</p>
+<p>打开 18 床的模拟档案，对照两次肌力评定。<br class="desk">从写下查房所见，到导出完整的出院病历。</p>
 <div class="actions"><a class="primary" href="https://github.com/LiuyiLab/rehab-notes/releases/download/v5.5.5/RehabNotes-5.5.5-Setup.exe"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 3l7-1v7H1zm8.5-1.2L19 .5V9H9.5zM1 10.5h7V18l-7-1zm8.5 0H19v9l-9.5-1.3z"/></svg>下载 Windows 版</a>
-<a class="minor" href="https://github.com/LiuyiLab/rehab-notes/tree/main/app">查看源码 ↗</a></div>
+<a class="minor" href="#screens">跟着练一遍 ↓</a></div>
 <small>EXE · 46.3 MiB · 含离线检索模型　<a href="#changes">查看更新 ↓</a></small>
 <div class="terms-intro"><strong>同行个人和公立医院科室内部使用免费</strong>
 <span>商用须事先取得作者本人的书面授权。<a href="#license">查看范围 ↓</a></span></div>
 <div class="quick"><a href="https://github.com/LiuyiLab/rehab-notes/issues/new?template=feedback.yml">反馈问题 ↗</a><a href="#community">一起完善软件 ↓</a></div>
 </div>
-<div class="movie"><div class="stage">
-<video aria-label="康复病程助手 v5.4.33 虚构病例演示，含中文解说和字幕" controls playsinline preload="metadata" poster="media/draft.webp?v=555" src="media/preview.mp4"></video>
-<button type="button" class="play" aria-label="播放 90 秒操作演示"><span><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M10 5.5q0-2 2-1l17 10.2q1.8 1.3 0 2.6L12 27.5q-2 1-2-1z"/></svg></span></button>
-</div><div class="caption"><b>90 秒实操</b>　v5.4.33 录制<a href="https://github.com/LiuyiLab/rehab-notes/releases/download/v5.5.5/RehabNotes.mp4">下载高清版 ↓</a></div></div>
+<div class="movie" id="demo"><div class="stage">
+<video aria-label="康复病程助手 v5.5.5 从查房记录到出院归档，虚构病例演示，含中文解说和字幕" controls playsinline preload="metadata" poster="media/cover.jpg?v=555tour1" src="media/preview.mp4?v=555tour1">请下载视频观看。</video>
+<button type="button" class="play" hidden aria-label="播放 2 分 36 秒操作演示"><span><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M10 5.5q0-2 2-1l17 10.2q1.8 1.3 0 2.6L12 27.5q-2 1-2-1z"/></svg></span></button>
+</div>
+<div class="caption"><b>02:36 · 11 个功能页</b><a href="media/preview.mp4?v=555tour1" download="康复病程助手-v5.5.5-实操演示.mp4">下载视频 ↓</a><a href="media/RehabNotes.zh-Hans.srt?v=555tour1" download="康复病程助手-v5.5.5.srt">字幕 ↓</a></div>
+<div class="watch" hidden>
+<div class="watch-bar"><span id="chapter-label">全景介绍</span><button type="button" id="toc-switch" aria-expanded="false" aria-controls="toc">全部章节 <span aria-hidden="true">⌄</span></button></div>
+<div id="toc" hidden role="group" aria-label="点选视频章节">
+<button type="button" data-seek="0.000"><span>00:00</span>全景介绍</button>
+<button type="button" data-seek="7.567"><span>00:07</span>患者管理</button>
+<button type="button" data-seek="20.567"><span>00:20</span>评定量表</button>
+<button type="button" data-seek="35.900"><span>00:35</span>每日病程</button>
+<button type="button" data-seek="55.500"><span>00:55</span>对照与复核</button>
+<button type="button" data-seek="70.700"><span>01:10</span>连续阅读</button>
+<button type="button" data-seek="82.700"><span>01:22</span>化验检查</button>
+<button type="button" data-seek="92.467"><span>01:32</span>临床药典</button>
+<button type="button" data-seek="97.600"><span>01:37</span>康复处方</button>
+<button type="button" data-seek="102.233"><span>01:42</span>康复治疗单</button>
+<button type="button" data-seek="107.000"><span>01:47</span>工伤评估</button>
+<button type="button" data-seek="115.367"><span>01:55</span>医保测算</button>
+<button type="button" data-seek="120.100"><span>02:00</span>值班手册</button>
+<button type="button" data-seek="125.433"><span>02:05</span>前沿进展</button>
+<button type="button" data-seek="130.200"><span>02:10</span>导出与出院</button>
+</div>
+<div id="jumps" role="group" aria-label="常用片段">
+<button data-seek="20.567">量表复评</button><button data-seek="35.9">写病程</button><button data-seek="55.5">查变化</button><button data-seek="130.2">出院归档</button>
+</div>
+</div>
+<div id="video-message" role="status"></div>
+</div>
 </div></section>
+<section id="screens" class="wrap section" aria-labelledby="guide-title">
+<div class="kicker">互动练习 · v5.5.5 实际截图</div>
+<h2 id="guide-title">跟着 18 床，从查房到出院</h2>
+<p class="guide-intro">点截图中的蓝圈，或用下方按钮逐步练习。全程使用虚构病例，不会录入或保存患者资料。</p>
+<div class="tour-nav" role="group" aria-label="练习环节" hidden>
+<button data-step="0">选择患者</button><button data-step="3">生成草稿</button><button data-step="5">对照与保存</button><button data-step="8">连续阅读</button><button data-step="11">导出与归档</button>
+</div>
+<div class="walk" hidden>
+<div class="instruction">
+<div id="guide-live" aria-live="polite" aria-atomic="true">
+<div class="count" id="counter"></div>
+<h3 id="lesson"></h3><p id="directions"></p></div>
+<div class="demo-controls"><button class="prev" type="button">上一步</button><button class="next" type="button">下一步</button></div>
+<button id="replay" type="button"></button>
+</div>
+<div class="practice">
+<div class="display"><button id="full" type="button" aria-label="放大当前截图"><img id="current" width="1440" height="840" alt=""></button>
+<button type="button" id="spot" hidden></button></div>
+<div class="toolrow"><button type="button" id="zoom">放大截图 ⤢</button><button type="button" id="reset">从头练习 ↻</button></div>
+</div></div>
+<noscript><p>可下载视频，或在安装版的「示范库」选择 18 床，进入「每日病程」，填入下方文字并点「整理并生成」。复核后保存，再回到「患者管理」导出完整 .docx。</p></noscript>
+<div class="sample"><div><strong>在软件里试一试</strong><p id="example">床椅转移仍需一人协助。今日左上肢近端肌力3级，左下肢肌力4级。改良巴氏指数65分。</p></div>
+<button id="copy-example" type="button" hidden>复制示范文字</button><span role="status" id="example-status"></span></div>
+</section>
 <section id="changes" class="wrap changes" aria-labelledby="updates">
 <div class="kicker">v5.5.5 · 2026 年 12 月 21 日</div>
 <h2 id="updates">这次更新了什么？</h2>
@@ -38,20 +88,7 @@
 <article><h3>直接调整诊断顺序</h3><p>点击诊断名或 ICD-10 编码即可查找和修改。拖动条目可以重新排序，点击「设首诊」可将该项移到首位。</p></article>
 <article><h3>工伤五单分别签名</h3><p>康复计划、初期、中期、终期评估及治疗清单各有日期和签名栏。日期可以同步或清空，评定人可留空手签。</p></article>
 </div>
-<div class="quick"><a href="https://github.com/LiuyiLab/rehab-notes/releases/tag/v5.5.5">版本说明与校验值 ↗</a><a href="https://github.com/LiuyiLab/rehab-notes/archive/refs/tags/v5.5.5.zip">下载本版源码 ZIP ↓</a><a href="https://github.com/LiuyiLab/rehab-notes/releases">历史版本 ↗</a></div>
-</section>
-<section id="screens" class="wrap section">
-<div class="kicker">v5.5.5 实际界面 · 虚构病例</div>
-<h2>跟着 18 床，写一条病程</h2>
-<div class="showcase">
-<div class="steps" aria-label="切换软件截图">
-<button aria-pressed="true" data-img="overview" data-title="患者档案"><em>01</em><span>核对患者档案<small>打开示范库，选择脑卒中恢复期的 18 床。档案里已有两条病程。</small></span></button>
-<button aria-pressed="false" data-img="draft" data-title="每日病程草稿"><em>02</em><span>整理查房所见<small>录入床椅转移和肌力检查结果，点击「整理并生成」，逐项修改草稿。</small></span></button>
-<button aria-pressed="false" data-img="review" data-title="对照与复核"><em>03</em><span>复核前后变化<small>左下肢肌力从 3+ 级到 4 级。展开「对照与复核」，查看两次记录和日期。</small></span></button>
-<button aria-pressed="false" data-img="desc" data-title="连续浏览与导出"><em>04</em><span>保存并连续阅读<small>保存后按倒序重读三条病程。此处「导出 Word」生成 .doc，需要 .docx 请回到「患者管理」点击「导出完整 .docx」。</small></span></button>
-</div>
-<div class="preview"><a id="full" href="media/overview.png?v=555" aria-label="放大当前截图"><img id="current" src="media/overview.webp?v=555" alt="患者档案" width="1440" height="840"><span>放大查看 ⤢</span></a></div>
-</div>
+<div class="quick"><a href="https://github.com/LiuyiLab/rehab-notes/releases/tag/v5.5.5">版本说明与校验值 ↗</a><a href="https://github.com/LiuyiLab/rehab-notes/archive/refs/tags/v5.5.5.zip">下载本版源码 ZIP ↓</a><a href="https://github.com/LiuyiLab/rehab-notes/tree/main/app">查看源码 ↗</a><a href="https://github.com/LiuyiLab/rehab-notes/releases">历史版本 ↗</a></div>
 </section>
 <section id="community" class="wrap section">
 <div class="kicker">邀请同行共建</div>
@@ -92,7 +129,7 @@
 <div class="notes">
 <article><h3>在本机启动</h3><p>建议使用 Windows 10 或 11，并安装新版 Edge 或 Chrome。安装后从桌面启动，软件会用独立的浏览器窗口打开本机文件。安装包未签名，请先核对校验值。</p><a href="https://github.com/LiuyiLab/rehab-notes/releases/tag/v5.5.5">发布说明与 SHA-256 ↗</a></article>
 <article><h3>保管好档案</h3><p>档案保存在本机浏览器资料目录。换机、清理浏览器或升级前，请导出备份并验证能恢复。卸载程序后资料仍会保留。请勿将病历传到 GitHub。</p><a href="https://github.com/LiuyiLab/rehab-notes#安装和数据">查看数据存放位置 ↗</a></article>
-<article><h3>先用示范库试一遍</h3><p>从虚构的 18 床开始，试写一条病程，再关掉窗口重新打开，核对记录和导出文档。正式使用前请完成院内审批与验收。</p><a href="#screens">查看操作步骤 ↑</a></article>
+<article><h3>先用示范库试一遍</h3><p>从虚构的 18 床开始，试写一条病程，再关掉窗口重新打开，核对记录和导出文档。正式使用前请完成院内审批与验收。</p><a href="#screens">开始操作练习 ↑</a></article>
 </div>
 <div id="license" class="license">
 <div class="kicker">使用许可 1.1</div>
@@ -108,7 +145,7 @@
 <p class="disclaimer">本演示使用虚构病例。公开版不含院内历史分组和运营统计。草稿与提示须由医生复核，不能直接作为诊疗或收费依据。</p>
 </div></section>
 </main>
-<footer class="wrap"><span>© 2026 LiuyiLab</span><a href="#demo">返回顶部 ↑</a></footer>
+<footer class="wrap"><span>© 2026 LiuyiLab</span><a href="#top">返回顶部 ↑</a></footer>
 <dialog aria-label="查看软件截图"><button aria-label="关闭大图">关闭 ×</button><img alt=""></dialog>
-<script src="page.js?v=555"></script>
+<script src="page.js?v=555tour1"></script>
 </body></html>

@@ -2,13 +2,13 @@
 
 面向康复科医生的离线病程书写工具。在同一份患者档案里记录查房所见，对照历次评定，编辑并保存当天的病程。
 
-**[查看发布页与 90 秒实操](https://liuyilab.github.io/rehab-notes/)**　·　[下载 Windows 版 v5.5.5](https://github.com/LiuyiLab/rehab-notes/releases/download/v5.5.5/RehabNotes-5.5.5-Setup.exe)　·　[版本说明与校验](https://github.com/LiuyiLab/rehab-notes/releases/tag/v5.5.5)
+**[观看新版实操 · 2 分 36 秒](https://liuyilab.github.io/rehab-notes/)**　·　[下载 Windows 版 v5.5.5](https://github.com/LiuyiLab/rehab-notes/releases/download/v5.5.5/RehabNotes-5.5.5-Setup.exe)　·　[版本说明与校验](https://github.com/LiuyiLab/rehab-notes/releases/tag/v5.5.5)
 
 **同行个人及公立医院科室内部使用免费，商用须事先取得作者本人的书面授权。** [使用许可](#使用许可) · [反馈问题](https://github.com/LiuyiLab/rehab-notes/issues/new?template=feedback.yml) · [参与共建](https://github.com/LiuyiLab/rehab-notes/issues/new?template=contribute.yml)
 
-[![康复病程助手 90 秒中文解说，点击播放](docs/media/cover.jpg)](https://liuyilab.github.io/rehab-notes/#demo)
+[![康复病程助手 v5.5.5 实操，点击播放](docs/media/cover.jpg)](https://liuyilab.github.io/rehab-notes/#demo)
 
-视频录制于 v5.4.33。下方截图来自 v5.5.5，均使用虚构病例。
+新版视频使用 v5.5.5 虚构病例，覆盖 11 个功能页，可按章节选看。[跟着 18 床练习查房和出院归档](https://liuyilab.github.io/rehab-notes/#screens) · [下载中文字幕](https://liuyilab.github.io/rehab-notes/media/RehabNotes.zh-Hans.srt?v=555tour1)
 
 ## v5.5.5 更新
 

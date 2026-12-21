@@ -22,23 +22,46 @@ function showMovie(){
  const bounds=video.getBoundingClientRect()
  if(bounds.top<0||bounds.bottom>window.innerHeight)$('#demo').scrollIntoView({block:'start',behavior:'instant'})
 }
-let attempt=0
+const message=$('#video-message')
+let attempt=0,delay,requested=null
+function clearMessage(){
+ clearTimeout(delay)
+ message.textContent=''
+}
+function showLoading(){
+ clearTimeout(delay)
+ delay=setTimeout(()=>{if(!video.paused||video.seeking)message.textContent='正在加载视频…'},450)
+}
+video.addEventListener('waiting',showLoading)
+video.addEventListener('seeking',showLoading)
+video.addEventListener('playing',clearMessage)
+video.addEventListener('pause',clearMessage)
+video.addEventListener('seeked',clearMessage)
+video.addEventListener('loadedmetadata',()=>{
+ if(requested!==null&&Math.abs(video.currentTime-requested)>.3)video.currentTime=requested
+ requested=null
+})
+
 async function start(at){
  const seq=++attempt
- $('#video-message').textContent=''
+ clearMessage()
+ if(video.error)video.load()
+ requested=at==null?null:Number(at)
  if(at!=null){
   directory(false)
-  video.currentTime=Number(at)
+  if(video.readyState>0){video.currentTime=requested;requested=null}
   markTime()
  }
  play.hidden=true
  video.controls=true
  showMovie()
+ showLoading()
  try{await video.play()}
  catch(e){
   if(seq!==attempt||e.name==='AbortError')return
   play.hidden=false
-  $('#video-message').textContent='暂时无法播放，请重试或下载视频观看。'
+  clearMessage()
+  message.textContent='视频加载失败，请点播放重试或下载观看。'
  }
 }
 $('.watch').hidden=false
@@ -207,7 +230,7 @@ function preview(i){
  replay.textContent='▶  看这一步  '+clock(entry.time)
  spot.hidden=true
  im.alt=entry.title+'（18 床虚构病例）'
- const path='media/tour/'+entry.img+'.webp'
+ const path='media/tour/small/'+entry.img+'.webp'
  im.classList.add('pending')
  im.onload=()=>{
   if(seq!==loading)return
@@ -217,9 +240,14 @@ function preview(i){
   spot.setAttribute('aria-label','模拟点击「'+entry.action+'」')
   spot.title=entry.action
   spot.hidden=!entry.action
-  if(i+1<tour.length){const buffer=new Image();buffer.src='media/tour/'+tour[i+1].img+'.webp'}
+  if(i>0&&i+1<tour.length){const buffer=new Image();buffer.fetchPriority='low';buffer.src='media/tour/small/'+tour[i+1].img+'.webp'}
  }
- im.onerror=()=>{if(seq===loading){im.classList.remove('pending');im.alt='截图加载失败，可点「下一步」继续，或点击下方视频片段。'}}
+ im.onerror=()=>{
+  if(seq!==loading)return
+  if(im.src.includes('/small/')){im.src='media/tour/'+entry.img+'.webp';return}
+  im.classList.remove('pending')
+  im.alt='截图加载失败，可点「下一步」继续，或点击对应的视频片段。'
+ }
  im.src=path
 }
 function practice(i){
@@ -233,10 +261,17 @@ next.onclick=spot.onclick=()=>practice(current+1)
 prev.onclick=()=>practice(current-1)
 $('#reset').onclick=()=>practice(0)
 replay.onclick=()=>start(tour[current].time)
+function loadLarge(){
+ const i=current
+ big.alt=im.alt
+ big.src=im.src
+ const hi=new Image()
+ hi.onload=()=>{if(modal.open&&current===i)big.src=hi.src}
+ hi.src='media/tour/'+tour[i].img+'.webp'
+}
 function showLarge(){
  big.classList.remove('zoom')
- big.src=im.src
- big.alt=im.alt
+ loadLarge()
  if(!modal.showModal){window.open(im.src,'_blank','noopener');return}
  modal.showModal()
  modal.scrollTo(0,0)
@@ -253,7 +288,7 @@ modal.addEventListener('keydown',e=>{
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
   e.preventDefault()
   practice(current+(e.key==='ArrowRight'?1:-1))
-  big.classList.remove('zoom');big.src=im.src;big.alt=im.alt;modal.scrollTo(0,0)
+  big.classList.remove('zoom');loadLarge();modal.scrollTo(0,0)
  }
 })
 preview(0)

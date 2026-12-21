@@ -91,7 +91,7 @@ header{border-bottom:1px solid #dceaf1}nav,.links,.home,.eyebrow,.actions,.prima
 #jumps button:hover,#toc button:hover,.tour-nav button:hover{border-color:#147e97;background:#f3fdff}
 #jumps button[aria-pressed=true],#toc button[aria-current],.tour-nav button[aria-pressed=true]{color:white;background:#066b86;border-color:#066b86}
 #toc [aria-current] span{color:#b1f6fa}
-#video-message:not(:empty){padding:8px;color:#984723}
+#video-message:not(:empty){position:absolute;z-index:3;pointer-events:none;left:50%;top:9%;max-width:96%;width:max-content;transform:translateX(-50%);color:white;background:#06213be8;padding:5px 13px;border-radius:9px;font-size:14px}
 .top{padding:clamp(54px,5.4vw,92px) 0}
 #screens{padding:clamp(48px,5vw,76px) 0 58px;border-bottom:1px solid var(--line)}
 #screens h2{margin-bottom:13px}

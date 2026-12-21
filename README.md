@@ -2,18 +2,30 @@
 
 面向康复科医生的离线病程书写工具。在同一份患者档案里记录查房所见，对照历次评定，编辑并保存当天的病程。
 
-**[查看发布页与 90 秒实操](https://liuyilab.github.io/rehab-notes/)**　·　[下载 Windows 安装程序](https://github.com/LiuyiLab/rehab-notes/releases/download/v5.4.33/RehabNotes-5.4.33-Setup.exe)　·　[版本说明与校验](https://github.com/LiuyiLab/rehab-notes/releases/tag/v5.4.33)
+**[查看发布页与 90 秒实操](https://liuyilab.github.io/rehab-notes/)**　·　[下载 Windows 版 v5.5.5](https://github.com/LiuyiLab/rehab-notes/releases/download/v5.5.5/RehabNotes-5.5.5-Setup.exe)　·　[版本说明与校验](https://github.com/LiuyiLab/rehab-notes/releases/tag/v5.5.5)
 
 **同行个人及公立医院科室内部使用免费，商用须事先取得作者本人的书面授权。** [使用许可](#使用许可) · [反馈问题](https://github.com/LiuyiLab/rehab-notes/issues/new?template=feedback.yml) · [参与共建](https://github.com/LiuyiLab/rehab-notes/issues/new?template=contribute.yml)
 
 [![康复病程助手 90 秒中文解说，点击播放](docs/media/cover.jpg)](https://liuyilab.github.io/rehab-notes/#demo)
+
+视频录制于 v5.4.33。下方截图来自 v5.5.5，均使用虚构病例。
+
+## v5.5.5 更新
+
+- **量表复评**　评定结果可以存入患者档案。复评时导入上次结果，逐项核对本次变化，再用「保存并记入病程」写入对照。
+- **诊断与编码**　点击诊断名称或 ICD-10 编码即可查找和修改。可以拖动排序，也可以点击「设首诊」调整第一诊断。
+- **工伤评估**　康复计划、初期评估、中期评估、终期评估和治疗清单可分别填写日期与评定人。「同步五单」可统一日期，签名栏可留空手签。
+
+升级前，请先导出档案备份并验证能否恢复。 [下载本版源码 ZIP](https://github.com/LiuyiLab/rehab-notes/archive/refs/tags/v5.5.5.zip) · [查看历史版本](https://github.com/LiuyiLab/rehab-notes/releases)
 
 ## 用示范病例试写一条病程
 
 1. 打开「示范库」，选择脑卒中恢复期的 18 床患者，核对模拟档案。
 2. 进入「每日病程」。在「本次查房」输入“床椅转移仍需一人协助。今日左上肢近端肌力3级，左下肢肌力4级。”点击「整理并生成」。
 3. 在「对照与复核」查看左下肢肌力从 3+ 级到 4 级所对应的记录和日期。人工核实并修改草稿后再保存。
-4. 重新打开，进入「连续」并选择「倒序」。确认刚保存的内容在第一条，也可以导出 Word 可打开的 .doc 文件。
+4. 重新打开，进入「连续」并选择「倒序」。确认刚保存的内容在第一条。
+
+在「连续」中点击「导出 Word」可得到 .doc 文件。需要包含首程、每日病程和已归档出院小结的标准 .docx 文件，请在「患者管理」点击「导出完整 .docx」。
 
 | 患者档案 | 书写草稿 |
 |---|---|
@@ -45,7 +57,7 @@
 
 [阅读使用许可 1.1](https://github.com/LiuyiLab/rehab-notes/blob/main/LICENSE) · [许可文本](https://liuyilab.github.io/rehab-notes/license-1.1.txt) · [商业授权洽询](https://github.com/LiuyiLab/rehab-notes/issues/new?template=commercial.yml)
 
-v5.4.33 的 [ZIP 源码包](https://github.com/LiuyiLab/rehab-notes/archive/refs/tags/v5.4.33.zip) 和 [TAR.GZ 源码包](https://github.com/LiuyiLab/rehab-notes/archive/refs/tags/v5.4.33.tar.gz) 根目录的 `LICENSE`、Windows 安装向导及安装目录中的 `LICENSE.txt` 均采用 1.1 版协议。此前下载的旧包也可按 1.1 版使用，无需重装。
+v5.5.5 的 [ZIP 源码包](https://github.com/LiuyiLab/rehab-notes/archive/refs/tags/v5.5.5.zip) 和 [TAR.GZ 源码包](https://github.com/LiuyiLab/rehab-notes/archive/refs/tags/v5.5.5.tar.gz) 根目录的 `LICENSE`、Windows 安装向导及安装目录中的 `LICENSE.txt` 均采用 1.1 版协议。此前下载的旧包也可按 1.1 版使用，无需重装。
 
 ## 邀请同行共建
 

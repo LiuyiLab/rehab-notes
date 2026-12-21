@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="LiuyiLab">
-<title>康复病程助手 · v5.4.33</title>
+<title>康复病程助手 · v5.5.5</title>
 <style>
 /* 严格 ES5 纯 CSS 设计，零外部依赖，完全兼容 IE11/Edge/Chrome/Safari */
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -2758,13 +2758,7 @@ body {
 .pa-ward-small,.pa-ward-heading small,.pa-ward-fold summary span{font-size:12px;color:#52697c;font-weight:400}
 .pa-ward-actions,.pa-ward-heading,.pa-record-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .pa-archive-tools{margin-bottom:10px}
-#paView_billing #paBillingMonitorBar{margin-top:0!important;padding:14px!important}
-#paBillingMonitorBar>div:first-child{gap:14px!important}
-#paBillingMonitorBar :is(input,select){height:32px;font-size:14px!important;padding:3px 8px!important}
-#paQuickPlannedDays,#paQuickDailyQuota{width:80px!important}
-#paQuickHospCost{width:120px!important}
-#paCostAlertText{margin-top:14px;font-size:14px!important}
-#paView_billing [disabled]{background:#f1f5f9}
+#paBillingMonitorBar>div:first-child{gap:8px!important}
 .pa-history-switch{max-width:260px;margin:0 0 10px}
 .pa-history-switch .pa-filter-pill{padding:6px}
 .pa-writing{border-color:#b8d7e9}
@@ -2973,15 +2967,15 @@ body {
 .pa-pop-menu button:hover,.pa-pop-menu button:focus-visible{background:#f0f9ff;color:#0369a1;outline:none}
 .pa-pop-menu button.active{background:#e0f2fe;color:#0369a1;font-weight:800}
 
-.pa-info-metrics-bar{margin-top:8px;padding:7px 10px;background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0284c7;border-radius:7px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;font-size:12.5px}
-.pa-metrics-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px 10px}
-.pa-metric-field{display:inline-flex;align-items:center;gap:4px;color:#334155;font-weight:700;white-space:nowrap}
-.pa-info-metrics-bar :is(input,select){height:26px;font-size:12.5px!important;padding:2px 6px!important;border:1px solid #cbd5e1;border-radius:5px;background:#fff;color:#0f172a;font-weight:600}
-#paQuickPlannedDays{width:52px!important}
-#paQuickHospCost{width:78px!important}
-#paQuickDailyQuota{width:58px!important}
-#paBillingMonitorBar #paCostAlertText{margin-top:0;font-size:12px!important;font-weight:700;color:#0369a1}
-#paBillingMonitorBar [disabled]{background:#f1f5f9;color:#64748b}
+.pa-info-metrics-bar{margin-top:8px;padding:7px 11px;background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0284c7;border-radius:7px;display:flex;flex-direction:column;gap:5px;font-size:12.5px}
+.pa-metrics-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+.pa-metrics-subrow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px}
+.pa-ref-chip-link{cursor:pointer;transition:filter .12s,transform .12s}
+.pa-ref-chip-link:hover{filter:brightness(.95)}
+.pa-chip-teal{background:#ccfbf1;color:#0f766e;border-color:#5eead4}
+.pa-metrics-ins-btn{font-size:11.5px;padding:2px 8px;color:#0369a1;border-color:#bae6fd;background:#fff;white-space:nowrap}
+.pa-metrics-ins-btn:hover{background:#e0f2fe}
+#paBillingMonitorBar #paCostAlertText{margin-top:0;font-size:12px!important;font-weight:600;color:#475569;line-height:1.45}
 @keyframes paBarPulse{0%{box-shadow:0 0 0 0 rgba(2,132,199,.45)}70%{box-shadow:0 0 0 7px rgba(2,132,199,0)}100%{box-shadow:0 0 0 0 rgba(2,132,199,0)}}
 .pa-bar-pulse{animation:paBarPulse 1.1s ease-out}
 
@@ -3275,6 +3269,77 @@ dialog.pa-modal-dialog::backdrop{background:rgba(15,23,42,.52)}
 .rx-box-contra{background:#fef2f2;border:1px solid #fecaca;border-left:3.5px solid #dc2626;color:#7f1d1d}
 .rx-box-alt{background:#f0fdf4;border:1px solid #bbf7d0;border-left:3.5px solid #16a34a;color:#14532d}
 .rx-fee-line{color:#64748b;font-size:12px}
+
+/* 患者管理 · 临床诊断拖拽排序、手动点击编辑与全量 ICD-10 点选弹窗 */
+.pa-dx-card-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.pa-dx-card-tip{font-size:11.5px;color:#64748b;font-weight:500}
+.pa-dx-list{display:flex;flex-direction:column;gap:4px}
+.pa-dx-row{display:flex;align-items:center;flex-wrap:wrap;gap:5px 6px;padding:4px 7px;border-radius:6px;background:#fff;border:1px solid #e2e8f0;transition:border-color .12s,background .12s,box-shadow .12s}
+.pa-dx-row.is-primary{background:#f0f9ff;border-color:#7dd3fc}
+.pa-dx-row.is-dragging{opacity:.45;border-style:dashed}
+.pa-dx-row.is-drag-over{border-top:3px solid #0284c7;background:#e0f2fe}
+.pa-dx-handle{cursor:grab;color:#94a3b8;font-weight:900;font-size:13px;line-height:1;padding:2px 3px;user-select:none;letter-spacing:-1px}
+.pa-dx-handle:hover{color:#0284c7}
+.pa-dx-row[draggable="true"]:active .pa-dx-handle{cursor:grabbing}
+.pa-dx-rank{font-size:11.5px;font-weight:700;color:#64748b;white-space:nowrap}
+.pa-dx-row.is-primary .pa-dx-rank{color:#0369a1;background:#e0f2fe;padding:1px 6px;border-radius:10px}
+.pa-dx-name-btn{border:1px solid transparent;background:transparent;font:inherit;font-size:13px;font-weight:700;color:#1e293b;padding:1px 5px;border-radius:5px;cursor:pointer;text-align:left;transition:background .12s,border-color .12s}
+.pa-dx-row.is-primary .pa-dx-name-btn{color:#0369a1;font-weight:800}
+.pa-dx-name-btn:hover{background:#e0f2fe;border-color:#7dd3fc;color:#0369a1}
+.pa-dx-name-btn .pa-dx-edit-ico{font-size:11px;color:#94a3b8;margin-left:3px}
+.pa-dx-name-btn:hover .pa-dx-edit-ico{color:#0284c7}
+.pa-dx-ops{margin-left:auto;display:inline-flex;align-items:center;gap:4px}
+.pa-dx-op-btn{border:1px solid #cbd5e1;background:#f8fafc;color:#475569;font:inherit;font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;cursor:pointer}
+.pa-dx-op-btn:hover{background:#e0f2fe;border-color:#0284c7;color:#0369a1}
+.pa-dx-op-btn.is-del:hover{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
+
+.pa-icd-dialog{width:min(760px,95vw);max-height:min(760px,88vh)}
+.pa-icd-dialog-body{padding:12px 15px;display:flex;flex-direction:column;gap:9px;overflow:hidden;flex:1}
+.pa-icd-edit-row{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:7px}
+.pa-icd-edit-row label{font-size:12.5px;font-weight:700;color:#0369a1;white-space:nowrap}
+.pa-icd-edit-row .pa-input{flex:1;min-width:0}
+.pa-icd-search-row{display:flex;flex-direction:column;gap:7px}
+.pa-icd-src-tabs{display:flex;flex-wrap:wrap;gap:5px}
+.pa-icd-src-btn{border:1px solid #cbd5e1;background:#fff;color:#475569;font:inherit;font-size:12px;font-weight:700;padding:3px 10px;border-radius:14px;cursor:pointer}
+.pa-icd-src-btn.active{background:#0284c7;border-color:#0284c7;color:#fff}
+.pa-icd-stats{font-size:12px;color:#64748b;display:flex;justify-content:space-between;align-items:center}
+.pa-icd-list{flex:1;min-height:240px;max-height:440px;overflow-y:auto;border:1px solid #e2e8f0;border-radius:7px;background:#f8fafc;padding:6px;display:flex;flex-direction:column;gap:5px}
+.pa-icd-item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:7px 10px;cursor:pointer;font:inherit;transition:all .12s}
+.pa-icd-item:hover{background:#f0f9ff;border-color:#38bdf8}
+.pa-icd-item.is-top{border-left:3.5px solid #0284c7}
+.pa-icd-item.is-rec{background:#f0fdf4;border-color:#86efac;border-left:4px solid #16a34a}
+.pa-icd-item.is-rec:hover{background:#dcfce7;border-color:#16a34a}
+.pa-icd-rec-banner{background:linear-gradient(135deg,#f0fdf4 0%,#ecfeff 100%);border:1px solid #86efac;border-left:4px solid #16a34a;border-radius:7px;padding:7px 10px;font-size:12.5px;color:#14532d;line-height:1.55}
+.pa-icd-rec-pill{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;color:#fff;background:#16a34a;padding:1px 7px;border-radius:10px;margin-left:6px;vertical-align:middle}
+.pa-icd-rec-pill.is-match{background:#0284c7}
+.pa-icd-cur-pill{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;color:#0369a1;background:#e0f2fe;border:1px solid #7dd3fc;padding:0 6px;border-radius:10px;margin-left:5px;vertical-align:middle}
+.pa-icd-rw-pill.is-range{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.pa-icd-code-pill{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:800;color:#0369a1;background:#e0f2fe;padding:2px 7px;border-radius:5px;white-space:nowrap;flex-shrink:0}
+.pa-icd-name-col{flex:1;min-width:0}
+.pa-icd-name-main{font-size:13px;font-weight:700;color:#0f172a;word-break:break-word}
+.pa-icd-name-sub{font-size:11.5px;color:#64748b;margin-top:1px}
+.pa-icd-rw-pill{font-size:11px;font-weight:800;color:#6b21a8;background:#f3e8ff;padding:1px 6px;border-radius:9px;white-space:nowrap}
+.pa-icd-src-pill{font-size:10.5px;font-weight:700;color:#475569;background:#f1f5f9;padding:1px 6px;border-radius:9px;white-space:nowrap}
+.pa-icd-fill-btn{border:1px solid #cbd5e1;background:#fff;color:#0369a1;font:inherit;font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.pa-icd-fill-btn:hover{background:#e0f2fe;border-color:#0284c7}
+.pa-icd-manual-code{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding-top:8px;border-top:1px solid #e2e8f0}
+
+/* 评定量表档案化保存、复评导入前次与前后对比条 */
+.pa-scale-archive-bar{padding:10px 16px;background:linear-gradient(135deg,#fffbeb 0%,#f0f9ff 100%);border-top:1px solid #bae6fd;border-bottom:1px solid #bae6fd;display:flex;flex-direction:column;gap:8px}
+.pa-sab-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13.5px}
+.pa-sab-details{background:#fff;border:1px solid #cbd5e1;border-radius:7px;padding:7px 10px}
+.pa-sab-details>summary{cursor:pointer;font-size:13px;color:#0369a1;user-select:none}
+.pa-sab-list{margin-top:7px;display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto}
+.pa-scale-hist-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:7px 9px;background:#f8fafc;border:1px solid #e2e8f0;border-left:3.5px solid #0284c7;border-radius:6px;font-size:12.5px}
+.pa-scale-hist-info{flex:1;min-width:220px}
+.pa-scale-hist-sub{color:#334155;font-size:12px;margin-top:2px;line-height:1.45}
+.pa-scale-hist-ops{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.pa-scale-card-hist{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding:5px 8px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;font-size:12px;color:#0c4a6e}
+.pa-sch-txt{flex:1;min-width:0;line-height:1.45}
+.fs-archive-strip{background:#fffbeb;border-bottom:1px solid #fde68a;padding:7px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12.5px}
+.pa-overview-scale-box{background:#f0f9ff;border:1px solid #bae6fd;border-left:4px solid #0284c7;border-radius:6px;padding:8px 10px;margin-bottom:10px}
+.pa-overview-scale-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:4px 0;border-bottom:1px dashed #cbd5e1;font-size:12.5px}
+.pa-overview-scale-row:last-child{border-bottom:0}
 /* 复用原版的蓝色标题、青绿选中态和白色阅读区 */
 #paReadBar{display:flex;gap:12px;border-bottom:1px solid #cfe1ec;flex:none;align-items:center}
 #paReadBar button{font:inherit;letter-spacing:0;font-size:14px;font-weight:600;color:#31566e;padding:6px 7px;background:transparent;border:0;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
@@ -3607,6 +3672,15 @@ body:has(#paReaderDialog[open]){overflow:hidden}
 .pa-move{width:min(450px,94vw);padding:22px}
 .pa-move input{display:block;width:100%;margin:8px 0;padding:8px;border:1px solid #9db9c5;box-sizing:border-box}
 .pa-move p{font-size:14px;line-height:1.65}
+.wi-doc-date-bar{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:3px 7px;font-size:12.5px}
+.wi-doc-date-bar label{font-weight:700;color:#475569;margin:0;white-space:nowrap}
+.wi-doc-date-bar input[type=date]{border:1px solid #cbd5e1;border-radius:4px;padding:2px 6px;font-size:12.5px;color:#0f172a;background:#fff;height:26px}
+.wi-doc-date-bar button{padding:2px 7px;font-size:11.5px;line-height:1.3}
+.wi-base-date-wrap{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.wi-base-date-wrap input[type=date]{flex:1;min-width:130px;margin-bottom:0;padding:5px 8px;font-size:13.5px}
+.wi-doc-footer-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding:10px 12px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:6px}
+.wi-doc-footer-bar label{font-weight:700;font-size:13.5px;color:#334155;margin:0;white-space:nowrap}
+.wi-doc-footer-bar input{flex:0 1 220px;min-width:160px;margin-bottom:0!important;padding:5px 8px!important;font-size:13.5px!important}
 /* 卡片内横向滚动，表头和签章列始终对齐。 */
 #treatmentSheetTable {
   table-layout:fixed;
@@ -3780,14 +3854,15 @@ body:has(#paReaderDialog[open]){overflow:hidden}
 .sheet-col-resizer:hover .sheet-resizer-grip,.sheet-col-resizer.is-dragging .sheet-resizer-grip{background:#0284c7;width:5px}
 .sheet-resizer-toggle{margin-top:8px;width:18px;height:28px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#475569;font-size:10px;font-weight:800;line-height:1;padding:0;cursor:pointer;box-shadow:0 1px 3px rgba(15,23,42,.08);display:flex;align-items:center;justify-content:center}
 .sheet-resizer-toggle:hover{background:#e0f2fe;border-color:#0284c7;color:#0369a1}
-@media(max-width:960px){
+@media screen and (max-width:960px){
   #sheetWorkArea{flex-direction:column;gap:12px!important}
   #sheetLeftSidebar{flex:1 1 auto!important;max-width:100%!important;width:100%!important;display:flex!important}
   .sheet-col-resizer{display:none!important}
 }
 
 @media print{
-  .sheet-item-memo,.sheet-real-item-badge,.sheet-freq-select,.sheet-cost-bar,.sheet-cost-detail,.sheet-modal-overlay,.sheet-audit-box,.sheet-col-resizer,.no-print{display:none!important}
+  #sheetLeftSidebar,#sheetColResizer,#sheetCourseAuditBox,#sheetDailyCostBar,#sheetCostDetail,#sheetBookDialog,#sheetHighCmiAdvisorBar,#tab-sheet>.no-print,.sheet-item-memo,.sheet-real-item-badge,.sheet-freq-select,.sheet-cost-bar,.sheet-cost-detail,.sheet-modal-overlay,.sheet-audit-box,.sheet-col-resizer,.no-print{display:none!important}
+  #sheetWorkArea{display:block!important;width:100%!important;margin:0!important;padding:0!important}
   .sheet-freq-print{display:inline!important}
 }
 
@@ -3903,7 +3978,7 @@ body:has(#paReaderDialog[open]){overflow:hidden}
           <span>康复病程助手</span>
           <span style="background:linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color:#78350f; font-size:13px; font-weight:800; padding:2px 8px; border-radius:4px; border:1px solid #fde68a; box-shadow:0 1px 3px rgba(0,0,0,0.12); letter-spacing:0.3px;">离线通用版</span>
         </span>
-        <span class="badge" style="background:#10b981; color:#ffffff; font-size:12.5px; font-weight:700; padding:2px 9px; border-radius:12px; letter-spacing:0.5px; box-shadow:0 1px 3px rgba(0,0,0,0.15);">v5.4.33</span>
+        <span class="badge" style="background:#10b981; color:#ffffff; font-size:12.5px; font-weight:700; padding:2px 9px; border-radius:12px; letter-spacing:0.5px; box-shadow:0 1px 3px rgba(0,0,0,0.15);">v5.5.5 · 2026-12-21</span>
       </div>
       <div class="header-subtitle">病情整理 · 病程模板 · 查房记录 · 出院归档 · 商用须经作者书面授权</div>
     </div>
@@ -4048,36 +4123,19 @@ body:has(#paReaderDialog[open]){overflow:hidden}
             </div>
             <div class="pa-banner-dx" id="paBannerDx"></div>
 
-            <!-- 内联患者信息监控栏：诊断参考 CMI/RW（只读）+ 住院日/预计天数/费用/床日标准 -->
+            <!-- 内联患者信息监控栏：按当前诊断自动匹配的院内 CMI/RW、均次费用、均日与床日参考（只读） -->
             <div id="paBillingMonitorBar" class="pa-info-metrics-bar">
               <div class="pa-metrics-row">
-                <span id="paDischargeDuePill" class="pa-chip pa-chip-green">🟢 未达出院时间</span>
-                <span id="paQuickCmiRef" class="pa-chip pa-chip-purple" style="cursor:pointer;" onclick="switchTab('tab-insurance')" title="按第一诊断自动匹配的院内 DRG/CMI 参考值，点击查看医保测算">参考 CMI/RW：待匹配</span>
-                <label class="pa-metric-field">
-                  <span>付费</span>
-                  <select id="paQuickPayMode" class="pa-select" onchange="paQuickUpdateBilling()">
-                    <option value="per_diem">按床日</option>
-                    <option value="drg">DRG定额</option>
-                    <option value="self">自费/工伤</option>
-                  </select>
-                </label>
-                <label class="pa-metric-field">
-                  <span>预计</span>
-                  <input type="number" id="paQuickPlannedDays" min="1" max="180" onchange="paQuickUpdateBilling()">
-                  <span>天</span>
-                </label>
-                <label class="pa-metric-field">
-                  <span>费用</span>
-                  <input type="number" id="paQuickHospCost" min="0" step="100" placeholder="元" onchange="paQuickUpdateBilling()">
-                  <span>元</span>
-                </label>
-                <label id="paQuickQuotaWrap" class="pa-metric-field">
-                  <span>床日标准</span>
-                  <input type="number" id="paQuickDailyQuota" min="50" step="10" value="320" onchange="paQuickUpdateBilling()">
-                  <span>元/天</span>
-                </label>
+                <span id="paDischargeDuePill" class="pa-chip pa-chip-green">🟢 住院第 1 天</span>
+                <span id="paQuickCmiRef" class="pa-chip pa-chip-purple pa-ref-chip-link" onclick="switchTab('tab-insurance')" title="按第一诊断自动匹配的院内 DRG/CMI 参考值（只读，点击进入医保测算）">参考 CMI/RW：待匹配</span>
+                <span id="paRefAvgCostChip" class="pa-chip pa-chip-blue pa-ref-chip-link" onclick="switchTab('tab-insurance')" title="依据 2025 康复专科对应病种统计的次均住院总费用（只读，点击查看医保测算）">院内均次：待匹配</span>
+                <span id="paRefDailyChip" class="pa-chip pa-chip-teal pa-ref-chip-link" onclick="switchTab('tab-insurance')" title="按本病种院内均次费用 ÷ 平均住院日折算的参考日均（只读）">参考日均：--</span>
+                <span id="paRefBedDayChip" class="pa-chip pa-ref-chip-link" onclick="switchTab('tab-insurance')" title="职工医保康复按床日课件参考分组与单日定额（只读，点击进入医保测算分段试算）" hidden>本地床日：--</span>
               </div>
-              <div id="paCostAlertText" class="pa-cost-alert-inline">费用状态正常</div>
+              <div class="pa-metrics-subrow">
+                <div id="paCostAlertText" class="pa-cost-alert-inline">按第一诊断自动匹配院内参考费用与平均住院日（只读，实际费用以 HIS 结算为准）</div>
+                <button type="button" class="btn btn-default btn-xs pa-metrics-ins-btn" onclick="switchTab('tab-insurance')">🧮 医保测算 →</button>
+              </div>
             </div>
 
             <div class="pa-subtabs" role="group" aria-label="患者管理视图">
@@ -4189,14 +4247,17 @@ body:has(#paReaderDialog[open]){overflow:hidden}
             <!-- 复制首程自动提取区 -->
             <div class="pa-card pa-extract-box">
               <div class="pa-card-head">
-                <div class="pa-card-title" style="color:#0369a1;">病情描述、入院记录或首程原文</div>
+                <div class="pa-card-title" style="color:#0369a1;display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
+                  <span>病情描述、入院记录或首程原文</span>
+                  <span style="font-size:11.5px;font-weight:700;color:#0f766e;background:#f0fdfa;border:1px solid #99f6e4;padding:1px 8px;border-radius:10px;">💡 复制首程请从姓名行开始复制</span>
+                </div>
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
                   <button type="button" class="btn btn-default btn-xs" id="paNaturalSample" onclick="paUseNaturalExample()">试填一段病情</button><button type="button" class="btn btn-default btn-xs" onclick="paFillSampleShoucheng()">完整首程示例</button>
                   <button type="button" class="btn btn-default btn-xs" onclick="paClearFirstInput(); document.getElementById('paExtractFeedback').className='pa-extract-feedback';">🧹 清空</button>
                 </div>
               </div>
               <div class="pa-card-body">
-                <textarea id="paRawShoucheng" class="pa-textarea" rows="7" placeholder="可直接写一段病情，也可粘贴入院记录。尽量写清主诉及病程、明确诊断、查体、检查、功能现状和康复目标。"></textarea>
+                <textarea id="paRawShoucheng" class="pa-textarea" rows="7" placeholder="可直接写一段病情，也可粘贴入院记录或首程（复制首程请从姓名行开始复制，以便自动提取姓名、性别、年龄、床号与住院号）。尽量写清主诉及病程、明确诊断、查体、检查、功能现状和康复目标。"></textarea>
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px;">
                   <div style="display:flex; gap:8px; flex-wrap:wrap;">
                     <button type="button" class="btn btn-primary" id="paNaturalGenerate" onclick="paMakeFirst()">整理成规范首程</button>
@@ -4476,6 +4537,41 @@ body:has(#paReaderDialog[open]){overflow:hidden}
         </div>
       </div>
     </div>
+    <!-- 全量 ICD-10 诊断与编码点选弹窗（支持点击选诊断/改文字/点选核定 ICD 编码） -->
+    <dialog id="paIcdPickerDialog" class="pa-modal-dialog pa-icd-dialog" aria-labelledby="paIcdPickerTitle">
+      <div class="pa-modal-head">
+        <div>
+          <strong id="paIcdPickerTitle">🏷️ 选择临床诊断 / ICD-10 编码</strong>
+          <small id="paIcdPickerSub">直接点击列表条目即可选用，无需手动输入序号或编码</small>
+        </div>
+        <button type="button" class="btn btn-default btn-xs" onclick="paCloseIcdPicker()">✕ 关闭</button>
+      </div>
+      <div class="pa-icd-dialog-body">
+        <div id="paIcdDxEditWrap" class="pa-icd-edit-row" hidden>
+          <label for="paIcdCustomNameInput">当前诊断文字：</label>
+          <input type="text" id="paIcdCustomNameInput" class="pa-input" placeholder="可直接修改文字（如加左/右、(术后)），或直接点选下方标准诊断" onkeydown="if(event.key==='Enter'){event.preventDefault();paSaveManualDxName();}">
+          <button type="button" class="btn btn-primary btn-sm" onclick="paSaveManualDxName()">✅ 保存文字</button>
+        </div>
+        <div class="pa-icd-search-row">
+          <input type="search" id="paIcdSearchInput" class="pa-input" placeholder="🔍 搜索全部 ICD 诊断库：输入病名、首字母或 ICD 编码（如 膝、跟骨、骨肿瘤、S83、M24）..." oninput="paRenderIcdPickerList()">
+          <div class="pa-icd-src-tabs" id="paIcdSrcTabs" role="group" aria-label="来源筛选">
+            <button type="button" class="pa-icd-src-btn active" data-src="all" onclick="paSetIcdPickerSrc('all')">全部库</button>
+            <button type="button" class="pa-icd-src-btn" data-src="drg" onclick="paSetIcdPickerSrc('drg')" style="display:none;">DRG库</button>
+            <button type="button" class="pa-icd-src-btn" data-src="dict" onclick="paSetIcdPickerSrc('dict')">康复词典</button>
+            <button type="button" class="pa-icd-src-btn" data-src="extra" onclick="paSetIcdPickerSrc('extra')">国临2.0</button>
+          </div>
+        </div>
+        <div id="paIcdRecommendBanner" class="pa-icd-rec-banner" hidden></div>
+        <div id="paIcdPickerStats" class="pa-icd-stats"></div>
+        <div id="paIcdPickerList" class="pa-icd-list" role="listbox"></div>
+        <div id="paIcdCodeManualWrap" class="pa-icd-manual-code" hidden>
+          <span style="font-size:12px;color:#475569;font-weight:600;">自定义院内扩展码：</span>
+          <input type="text" id="paIcdCustomCodeInput" class="pa-input" style="max-width:180px;height:30px;padding:3px 8px;" placeholder="如 D16.200" onkeydown="if(event.key==='Enter'){event.preventDefault();paSaveManualIcdCode();}">
+          <button type="button" class="btn btn-primary btn-xs" onclick="paSaveManualIcdCode()">保存编码</button>
+          <button type="button" class="btn btn-default btn-xs" onclick="paClearManualIcdCode()">恢复自动匹配</button>
+        </div>
+      </div>
+    </dialog>
   </div><!-- /tab-patients -->
 
   <!-- 选项卡 1：每日病程（左：病程序列 + 督查质控 · 中：书写与三级查房/并发症 · 右：全病程模板与展开管理） -->
@@ -4613,6 +4709,7 @@ body:has(#paReaderDialog[open]){overflow:hidden}
                 </details>
                 <div class="pa-ward-actions pa-prior-actions">
                   <button type="button" id="paUsePrior" class="pa-ward-link" onclick="paInheritLastBaseline()">核实后带入查体</button>
+                  <button type="button" id="paPullScaleBtn" class="pa-ward-link" onclick="if(window.PaScaleArchive)PaScaleArchive.openDailyPullDialog()" hidden>📊 引用已存量表 (0)</button>
                   <button type="button" class="pa-ward-link pa-expand-fields" aria-controls="paDetails" onclick="paShowFields()">分栏填写或核对 ›</button>
                 </div>
               </section>
@@ -4981,6 +5078,21 @@ body:has(#paReaderDialog[open]){overflow:hidden}
     <button type="button" role="menuitem" data-phase="chronic" onclick="paSetPatientPhase('chronic')">后遗症期 / 慢性维持期</button>
     <button type="button" role="menuitem" data-phase="" onclick="paSetPatientPhase('')">分期未填</button>
   </div>
+
+  <!-- 按需弹窗：引用已保存专科量表评定结果 -->
+  <dialog id="paScalePullDialog" class="pa-modal-dialog" aria-labelledby="paScalePullHeading">
+    <header class="pa-dlg-head">
+      <div>
+        <strong id="paScalePullHeading">📊 已保存专科量表（点击写入今日病程或跳转复评）</strong>
+        <small style="display:block;font-size:12px;color:#64748b;">写入时将自动附带与前次同量表评分的前后对比变化</small>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button type="button" class="btn btn-default btn-xs" onclick="this.closest('dialog').close();switchTab('tab-scales');">去新增/复评量表 ›</button>
+        <button type="button" class="btn btn-default btn-xs" onclick="this.closest('dialog').close()">✕ 关闭</button>
+      </div>
+    </header>
+    <div class="pa-dlg-body" id="paScalePullBody"></div>
+  </dialog>
 <div class="tab-pane" id="tab-insurance">
   <div class="mi-toolbar">
     <strong>医保测算</strong>
@@ -5089,7 +5201,7 @@ body:has(#paReaderDialog[open]){overflow:hidden}
           <details><summary>适用范围与资料来源</summary>
             <p>本离线通用版已移除特定医院内部运营统计数据；各医院可在「导入汇总」中自行粘贴医院脱敏分组汇总表进行查询与试算。</p>
             <p>省内异地就医按病组和病种分值付费改革实施方案区分职工和居民、本地和异地费率。跨省直接结算参见医保发〔2022〕22 号。工伤康复另核协议及经办要求。</p>
-            <p>公开版不含历史分组及结算数据。院内统计、DRG 付费标准、床日累计定额及患者实际费用口径不同，均不代表个人报销金额。</p>
+            <p>通用版未预置院内历史组合（可自行导入脱敏汇总）。院内统计、DRG 付费标准、床日累计定额及患者实际费用口径不同，均不代表个人报销金额。</p>
             <p>皖医保发〔2026〕6 号参考目录包括脑出血、脑梗死、颅脑外伤、脊柱脊髓损伤、中枢神经系统感染、周围神经损伤、帕金森综合症、关节腔内骨折术后、四肢长骨骨折术后、关节置换术后、截肢术后、断肢再植术后、脑瘫、格林-巴利综合征、烧伤。具体按统筹区病种、机构协议、康复评定及备案情况核实。</p>
             <p>首次第 1–30、31–60、61–90 天分段，超过 90 天经评估延长按第三段计算，最高 180 天。年内同病种再次住院从第二段起算，本工具按前 30 天第二段、其后第三段模拟，需核实当地执行口径。因病情变化，实际费用低于累计定额的 60% 或超过 150% 时须核对退出条件。</p>
           </details>
@@ -8323,7 +8435,7 @@ X线片：右踝关节骨折术后改变，骨折线清晰，未见连续骨痂�
       <div class="card-body" style="padding:10px 14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
         <div style="display:flex; align-items:center; gap:10px;">
           <span style="font-size:15px; font-weight:bold; color:#0369a1;">📑 康复治疗记录单设计与执行系统</span>
-          <span class="profile-pill" style="background:#0284c7; color:#fff; font-size:13px;">2026物价替代新标 · 医院通用版</span>
+          <span class="profile-pill" style="background:#0284c7; color:#fff; font-size:13px;">康复治疗记录单 · 通用标准版</span>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:6px;">
           <button class="btn btn-primary btn-sm" onclick="exportTreatmentSheetXLSX()" title="导出为微软Excel或WPS完全兼容的标准.xlsx格式">导出整本 Excel</button>
@@ -10058,13 +10170,15 @@ X线片：右踝关节骨折术后改变，骨折线清晰，未见连续骨痂�
               <label style="font-size:12.5px; color:#64748b; display:block; margin-bottom:3px;">床号</label>
               <input type="text" id="wiBedNo" class="search-box" style="margin-bottom:0; padding:6px 8px; font-size:13.5px;" placeholder="如：46">
             </div>
-            <div>
-              <label style="font-size:12.5px; color:#64748b; display:block; margin-bottom:3px;">评定人 / 康复医师</label>
-              <input type="text" id="wiDoctor" class="search-box" style="margin-bottom:0; padding:6px 8px; font-size:13.5px;" placeholder="医师签名">
-            </div>
-            <div>
-              <label style="font-size:12.5px; color:#64748b; display:block; margin-bottom:3px;">评定 / 制定时间</label>
-              <input type="date" id="wiDate" class="search-box" style="margin-bottom:0; padding:5px 8px; font-size:13.5px;" title="默认生成时系统日期，可手动调整">
+            
+            <div style="grid-column:span 2;">
+              <label style="font-size:12.5px; color:#64748b; display:block; margin-bottom:3px;">默认 / 批量时间（下方五单也可各自选定或清空）</label>
+              <div class="wi-base-date-wrap">
+                <input type="date" id="wiDate" class="search-box" title="各单均已支持独立日期，此处可一键同步或全部清空">
+                <button type="button" class="btn btn-default btn-xs" onclick="wiSetDocDate('base','today')">今日</button>
+                <button type="button" class="btn btn-default btn-xs" onclick="wiSyncAllDocDates()">同步五单</button>
+                <button type="button" class="btn btn-default btn-xs" style="color:#dc2626;" onclick="wiClearAllDocDates()">清空全部时间</button>
+              </div>
             </div>
           </div>
         </div>
@@ -10090,6 +10204,12 @@ X线片：右踝关节骨折术后改变，骨折线清晰，未见连续骨痂�
   <header class="wl-head">
     <div><strong>工伤康复治疗清单</strong> <span id="listType">自动汇总</span></div>
     <div class="wl-actions">
+      <div class="wi-doc-date-bar">
+        <label for="wiListDate">清单日期：</label>
+        <input type="date" id="wiListDate" data-wi-doc-date="list" title="清单日期（可单独调整或清空）">
+        <button type="button" class="btn btn-default btn-xs" onclick="wiSetDocDate('list','today')">今日</button>
+        <button type="button" class="btn btn-default btn-xs" onclick="wiSetDocDate('list','clear')">清空</button>
+      </div>
       <button type="button" class="btn btn-default btn-sm" id="wlBind">一键提取当前患者</button>
 
       <button type="button" class="btn btn-default btn-sm" id="wlWord">导出清单 Word</button>
@@ -10112,13 +10232,19 @@ X线片：右踝关节骨折术后改变，骨折线清晰，未见连续骨痂�
     <p>简表按项目汇总。治疗单与计划不计为收费，实做次数仅使用执行记录。</p>
     <div class="wl-actions"><button type="button" class="btn btn-default btn-sm" id="wlBlank">打印空白清单</button><button type="button" class="btn btn-default btn-sm" id="wlClear">清空本清单</button></div>
     </details>
+    <div class="wi-doc-footer-bar">
+      <label for="wiListDoctor">评定人：</label>
+      <input type="text" id="wiListDoctor" data-wi-doc-footer="list" class="search-box" placeholder="默认留空可手签，需要时填写姓名">
+      <button type="button" class="btn btn-default btn-xs" onclick="wiClearDocDoctor('list')">清空</button>
+    </div>
   </div>
 </section>
 
         <!-- 表单 1：工伤康复计划 -->
         <div id="wiPanel_plan" class="card" style="border:1px solid #cbd5e1; margin-bottom:0;">
-          <div class="card-header" style="background:#f8fafc;">
+          <div class="card-header" style="background:#f8fafc; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <strong style="color:#0f172a; font-size:15.5px;">📄 工伤康复计划及方案（入院制定 · 含早/中/后期计划与目标）</strong>
+            <div class="wi-doc-date-bar"><label for="wiPlanDate">制定时间：</label><input type="date" id="wiPlanDate" data-wi-doc-date="plan" title="制定时间（可单独调整或清空）"><button type="button" class="btn btn-default btn-xs" onclick="wiSetDocDate('plan','today')">今日</button><button type="button" class="btn btn-default btn-xs" onclick="wiSetDocDate('plan','clear')">清空</button></div>
           </div>
           <div class="card-body" style="display:flex; flex-direction:column; gap:12px;">
             <div>
@@ -10159,13 +10285,15 @@ X线片：右踝关节骨折术后改变，骨折线清晰，未见连续骨痂�
                 <textarea id="wiPlanLateGoal" class="note-textarea" style="height:85px;"></textarea>
               </div>
             </div>
+            <div class="wi-doc-footer-bar"><label for="wiPlanDoctor">康复医师：</label><input type="text" id="wiPlanDoctor" data-wi-doc-footer="plan" class="search-box" placeholder="默认留空可手签，需要时填写姓名"><button type="button" class="btn btn-default btn-xs" onclick="wiClearDocDoctor('plan')">清空</button></div>
           </div>
         </div>
 
         <!-- 表单 2：初期康复评估单 -->
         <div id="wiPanel_init" class="card" style="display:none; border:1px solid #cbd5e1; margin-bottom:0;">
-          <div class="card-header" style="background:#f0f9ff;">
+          <div class="card-header" style="background:#f0f9ff; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <strong style="color:#0369a1; font-size:15.5px;">1️⃣ 初期康复评估单（入院初期评定）</strong>
+            <div class="wi-doc-date-bar"><label for="wiInitDate">初期评定时间：</label><input type="date" id="wiInitDate" data-wi-doc-date="init" title="初期评定时间（可单独调整或清空）"><button type="button" class="btn btn-default btn-xs" onclick="wiSetDocDate('init','today')">今日</button><button type="button" class="btn btn-default btn-xs" onclick="wiSetDocDate('init','clear')">清空</button></div>
           </div>
           <div class="card-body" style="display:flex; flex-direction:column; gap:12px;">
             <div>
@@ -10192,13 +10320,15 @@ X线片：右踝关节骨折术后改变，骨折线清晰，未见连续骨痂�
               <label style="font-weight:700; font-size:14px; color:#334155; display:block; margin-bottom:4px;">6. 康复目标：</label>
               <textarea id="wiInitGoal" class="note-textarea" style="height:70px;"></textarea>
             </div>
+            <div class="wi-doc-footer-bar"><label for="wiInitDoctor">评定人：</label><input type="text" id="wiInitDoctor" data-wi-doc-footer="init" class="search-box" placeholder="默认留空可手签，需要时填写姓名"><button type="button" class="btn btn-default btn-xs" onclick="wiClearDocDoctor('init')">清空</button></div>
           </div>
         </div>
 
         <!-- 表单 3：中期康复评估单 -->
         <div id="wiPanel_mid" class="card" style="display:none; border:1px solid #cbd5e1; margin-bottom:0;">
-          <div class="card-header" style="background:#f0fdf4;">
+          <div class="card-header" style="background:#f0fdf4; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <strong style="color:#0f766e; font-size:15.5px;">2️⃣ 中期康复评估单（住院中期评定与后续计划）</strong>
+            <div class="wi-doc-date-bar"><label for="wiMidDate">中期评定时间：</label><input type="date" id="wiMidDate" data-wi-doc-date="mid" title="中期评定时间（可单独调整或清空）"><button type="button" class="btn btn-default btn-xs" onclick="wiSetDocDate('mid','today')">今日</button><button type="button" class="btn btn-default btn-xs" onclick="wiSetDocDate('mid','clear')">清空</button></div>
           </div>
           <div class="card-body" style="display:flex; flex-direction:column; gap:12px;">
             <div>
@@ -10229,14 +10359,16 @@ X线片：右踝关节骨折术后改变，骨折线清晰，未见连续骨痂�
               <label style="font-weight:700; font-size:14px; color:#334155; display:block; margin-bottom:4px;">7. 康复目标：</label>
               <textarea id="wiMidGoal" class="note-textarea" style="height:60px;"></textarea>
             </div>
+            <div class="wi-doc-footer-bar"><label for="wiMidDoctor">评定人：</label><input type="text" id="wiMidDoctor" data-wi-doc-footer="mid" class="search-box" placeholder="默认留空可手签，需要时填写姓名"><button type="button" class="btn btn-default btn-xs" onclick="wiClearDocDoctor('mid')">清空</button></div>
             
           </div>
         </div>
 
         <!-- 表单 4：终期康复评估单 -->
         <div id="wiPanel_final" class="card" style="display:none; border:1px solid #cbd5e1; margin-bottom:0;">
-          <div class="card-header" style="background:#f5f3ff;">
+          <div class="card-header" style="background:#f5f3ff; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <strong style="color:#6d28d9; font-size:15.5px;">3️⃣ 终期康复评估单（出院/周期结束总评）</strong>
+            <div class="wi-doc-date-bar"><label for="wiFinalDate">终期评定时间：</label><input type="date" id="wiFinalDate" data-wi-doc-date="final" title="终期评定时间（可单独调整或清空）"><button type="button" class="btn btn-default btn-xs" onclick="wiSetDocDate('final','today')">今日</button><button type="button" class="btn btn-default btn-xs" onclick="wiSetDocDate('final','clear')">清空</button></div>
           </div>
           <div class="card-body" style="display:flex; flex-direction:column; gap:12px;">
             <div>
@@ -10263,6 +10395,7 @@ X线片：右踝关节骨折术后改变，骨折线清晰，未见连续骨痂�
               <label style="font-weight:700; font-size:14px; color:#334155; display:block; margin-bottom:4px;">6. 康复目标达成与回归评估：</label>
               <textarea id="wiFinalGoal" class="note-textarea" style="height:70px;"></textarea>
             </div>
+            <div class="wi-doc-footer-bar"><label for="wiFinalDoctor">评定人：</label><input type="text" id="wiFinalDoctor" data-wi-doc-footer="final" class="search-box" placeholder="默认留空可手签，需要时填写姓名"><button type="button" class="btn btn-default btn-xs" onclick="wiClearDocDoctor('final')">清空</button></div>
           </div>
         </div>
 
@@ -10384,14 +10517,14 @@ X线片：右踝关节骨折术后改变，骨折线清晰，未见连续骨痂�
       <!-- 顶部欢迎 Hero Banner -->
       <div class="guide-hero">
         <div class="guide-hero-badge">💡 快速上手 · 临床实用操作全景指南</div>
-        <div class="guide-hero-title">康复病程助手（病人档案版）· 全流程实操与医保质控指南</div>
-        <div class="guide-hero-desc">可用一段病情整理首程、保存住院档案、对照前后查房记录。标题栏按 Ctrl+K 跨病种查找 250 份模拟首程、病程、查体及量表。页面离线运行，请核实后使用。</div>
+        <div class="guide-hero-title">康复病程助手（离线通用版 v5.5.5 · 2026-12-21）· 全流程实操与医保质控指南</div>
+        <div class="guide-hero-desc">面向康复医学科临床医师打造，离线单文件运行：集成患者管理（首程整理、全量 435 条 ICD-10 点选与拖拽换序、按诊断只读院内费用与 CMI/床日参考、出院归档）、每日病程（序列插篇、全病程督查质控、6,945 条病程模板编辑导出）、康复治疗单（全诊断开单、10 类病程禁忌智能核查、预估日费与纯净 A4 打印）及 250 份规范病种库，按 Ctrl+K 全局检索。</div>
         <div class="guide-hero-actions">
           <button class="btn btn-primary" style="background:#ffffff; color:#0369a1; font-weight:bold; box-shadow:0 2px 8px rgba(0,0,0,0.15);" onclick="switchTab('tab-patients');">🗂️ 进入患者管理</button>
           <button class="btn btn-default" style="background:rgba(255,255,255,0.2); color:#ffffff; border:1px solid rgba(255,255,255,0.4);" onclick="switchTab('tab-daily');">✍️ 每日病程</button>
-          <button class="btn btn-default" style="background:rgba(255,255,255,0.2); color:#ffffff; border:1px solid rgba(255,255,255,0.4);" onclick="switchTab('tab-workbench');">✍️ 进入日常病程工作台</button>
-          <button class="btn btn-default" style="background:rgba(255,255,255,0.2); color:#ffffff; border:1px solid rgba(255,255,255,0.4);" onclick="switchTab('tab-lab'); loadSampleLab(1);">🔬 体验化验单智能分析</button>
-          <button class="btn btn-default" style="background:rgba(255,255,255,0.2); color:#ffffff; border:1px solid rgba(255,255,255,0.4);" onclick="switchTab('tab-discharge');">🏁 查看出院小结模版</button>
+          <button class="btn btn-default" style="background:rgba(255,255,255,0.2); color:#ffffff; border:1px solid rgba(255,255,255,0.4);" onclick="switchTab('tab-sheet');">📑 康复治疗单</button>
+          <button class="btn btn-default" style="background:rgba(255,255,255,0.2); color:#ffffff; border:1px solid rgba(255,255,255,0.4);" onclick="switchTab('tab-lab'); loadSampleLab(1);">🔬 化验检查</button>
+          <button class="btn btn-default" style="background:rgba(255,255,255,0.2); color:#ffffff; border:1px solid rgba(255,255,255,0.4);" onclick="switchTab('tab-insurance');">🧮 医保测算</button>
         </div>
       </div>
 
@@ -10403,7 +10536,7 @@ X线片：右踝关节骨折术后改变，骨折线清晰，未见连续骨痂�
         <button type="button" class="btn btn-xs btn-default" onclick="scrollToGuideChapter(3)">3. 查房病程12视角</button>
         <button type="button" class="btn btn-xs btn-default" onclick="scrollToGuideChapter(4)">4. 化验与危急值</button>
         <button type="button" class="btn btn-xs btn-default" onclick="scrollToGuideChapter(5)">5. 33套可打印量表</button>
-        <button type="button" class="btn btn-xs btn-default" onclick="scrollToGuideChapter(6)">6. 值班/药典/悬浮窗</button>
+        <button type="button" class="btn btn-xs btn-default" onclick="scrollToGuideChapter(6)">6. 治疗单/药典/值班</button>
         <button type="button" class="btn btn-xs btn-default" onclick="scrollToGuideChapter(7)">7. 医保测算与科室 CMI</button>
         <button type="button" class="btn btn-xs btn-default" onclick="scrollToGuideChapter(8)">8. 安徽按床日政策</button>
         <button type="button" class="btn btn-xs btn-default" onclick="scrollToGuideChapter(9)">9. 常见问题FAQ</button>
@@ -10418,9 +10551,9 @@ X线片：右踝关节骨折术后改变，骨折线清晰，未见连续骨痂�
         <div class="guide-steps-grid">
           <div class="guide-step-card">
             <div class="guide-step-num">Step 1</div>
-            <div class="guide-step-title">🗂️ 患者管理：档案、首程与出院</div>
+            <div class="guide-step-title">🗂️ 患者管理：建档、诊断点选拖拽与费用参考</div>
             <div class="guide-step-desc">
-              在「患者管理」中建档、核对首程、点击更换病重/病危/常规与康复分期，并在患者信息栏直改 CMI/RW、预计住院日、费用与床日标准，下方直接办理出院与归档。
+              在「<strong>患者管理</strong>」中粘贴 HIS 首程快速建档（<strong>复制首程请从姓名行开始复制</strong>，自动提取姓名/性别/年龄/床号/住院号）；<strong>点击任意诊断名</strong>可从全量 435 条 ICD-10 库点选替换或手改文字，<strong>点击 ICD 编码</strong>直接弹窗点选核定（绿色置顶标明推荐项，同码多 DRG 组统一合并显示权重区间），支持「＋ 添加诊断」及按住 <code>⋮⋮</code> <strong>拖拽换序 / 一键设首诊</strong>；第一诊断变更后，顶部<strong>只读 CMI/RW、2025 院内均次/日均费用、本地床日分组与高 CMI 建议</strong>即时自动重算；底部直接办理出院归档并导出 <code>.docx</code>。
             </div>
             <div class="guide-step-action">
               <span class="guide-link" onclick="switchTab('tab-patients')">前往患者管理 ➜</span>
@@ -10429,9 +10562,9 @@ X线片：右踝关节骨折术后改变，骨折线清晰，未见连续骨痂�
 
           <div class="guide-step-card">
             <div class="guide-step-num">Step 2</div>
-            <div class="guide-step-title">✍️ 每日病程：序列、插入与质控</div>
+            <div class="guide-step-title">✍️ 每日病程：序列插篇、实时质控与模板库</div>
             <div class="guide-step-desc">
-              在「每日病程」左侧按顺序新建或任意两篇之间插入病程，中间书写生成与连续浏览，右侧实时运行全病程督查质控并快捷插入本病/全库模板。
+              在「<strong>每日病程</strong>」左栏按顺序新建或在任意两篇之间插入病程，并实时运行全病程督查质控与一键修错字；中栏极简书写（右上 <code>⚡ 并发症 ▾</code>、底部 <code>📤 导出 ▾</code>、按需打开 <code>对照与复核</code> 和 <code>分栏填写或核对</code> 弹窗）；右栏可直插当前病种与全库 <strong>6,945 条</strong>病程模板，支持展开编辑及单条/多条/全库 JSON 导出。
             </div>
             <div class="guide-step-action">
               <span class="guide-link" onclick="switchTab('tab-daily')">前往每日病程 ➜</span>
@@ -10440,23 +10573,23 @@ X线片：右踝关节骨折术后改变，骨折线清晰，未见连续骨痂�
 
           <div class="guide-step-card">
             <div class="guide-step-num">Step 3</div>
-            <div class="guide-step-title">💰 费用/按床日监控与办理出院</div>
+            <div class="guide-step-title">📑 康复治疗单：全诊断开单、禁忌核查与 A4 打印</div>
             <div class="guide-step-desc">
-              在「患者管理」信息栏实时核对 CMI/RW、费用和预计住院天数。确认出院时，请核对记录日期、功能变化、转归和医嘱，确认后写入本机档案并下载完整 Word 文档。
+              点「<strong>🎯 按诊断开单</strong>」自动同步当前患者并覆盖主诊断与全部次诊断（已豁免“排除康复禁忌”等常规套话与既往数月前旧嘱）；点 <code>🎯</code> 可切换 33 项真实临床项目、点频次下拉修改；表格上方自动执行<strong>全病程 10 类禁忌智能核查</strong>（一键换替代项/停用/删除），底部实时预估每日治疗费对照本病种本地床日；支持左右拖拽调宽、续页封存、整本 Excel 与纯净 A4 打印。
             </div>
             <div class="guide-step-action">
-              <span class="guide-link" onclick="switchTab('tab-patients');paSwitchSubView('billing')">查看费用与出院 ➜</span>
+              <span class="guide-link" onclick="switchTab('tab-sheet')">前往康复治疗单 ➜</span>
             </div>
           </div>
 
           <div class="guide-step-card">
             <div class="guide-step-num">Step 4</div>
-            <div class="guide-step-title">📚 按分类查找病程模板</div>
+            <div class="guide-step-title">🧰 全模块直插每日病程与日常交病历工具</div>
             <div class="guide-step-desc">
-              在「病程模板」按神经系统、骨关节系统、理疗等分类浏览，按拼音首字母定位。标题栏按 Ctrl+K 可查同一份目录。输入“脑梗死发病机制”“ngs 机制”“腰椎突出”，点“查阅依据”查看参考来源，或先搜病名再切换发病机制、诊断依据、鉴别诊断等分类。预览和复制不会切换患者或改写草稿。
+              「化验检查」「评定量表（<strong>支持保存到患者档案、复评一键导入前次结果、并带前后对比写入每日病程</strong>）」「临床药典（含 24 对 DDI 与静滴肾功调量）」「康复处方」「值班手册」的结果均<strong>一键直插当前患者的每日病程</strong>；顶栏内置 <code>Ctrl+K</code> 全库语义检索与<strong>交病历当天自动弹窗提醒</strong>（周二/周五/每月 8 日及 7 工作日临期自动提醒）；另含「工伤评估五单（各自独立日期与单末留空评定人）」与「单次住院加密换机交接」。
             </div>
             <div class="guide-step-action">
-              <span class="guide-link" onclick="switchTab('tab-cases')">查阅病程模板 ➜</span>
+              <span class="guide-link" onclick="switchTab('tab-insurance')">查看医保测算与工具 ➜</span>
             </div>
           </div>
         </div>
@@ -10651,7 +10784,7 @@ X线片：右踝关节骨折术后改变，骨折线清晰，未见连续骨痂�
       <div id="guide_ch_4" class="guide-section">
         <div class="guide-section-title">🔬 第四章 · 化验与检查智能分析：危急值预警与康复禁忌红线拦截指南</div>
         <div style="background:#f0fdfa; border:1px solid #99f6e4; border-left:4px solid #0d9488; border-radius:6px; padding:10px 14px; margin-bottom:12px; font-size:13.5px; color:#134e4a; line-height:1.7;">
-          <strong>每日病程的报告核对</strong>　保留原文中的单位、阴性及待排表述。部分异常标记与待明确结论会列在「对照与复核」，请逐项对照正式报告。独立「化验检查」页保留院内版原有功能。        </div>
+          <strong>v5.5.0 化验规则引擎升级</strong>　独立「化验检查」页支持 46 项数值规则、自动单位换算、男女参考区间切换、多时点去旧取新及局部否定/待排隔离，分析结果一键直插「每日病程」；每日病程内同样保留报告原文单位与阴性/待排表述，异常项集中列于「🔍 对照与复核」弹窗，请逐项对照正式报告。        </div>
         <div class="guide-rich-card">
           <div style="font-size:14px; color:#1e293b; line-height:1.7; margin-bottom:14px;">
             在康复医学科临床日常诊疗中，盲目开展高强度康复训练可能导致严重医疗安全事件（如下肢深静脉血栓脱落导致致死性肺栓塞、严重贫血诱发体位性低血压跌倒骨折、电解质紊乱诱发恶性心律失常）。系统提供专业的化验与影像报告智能解析，筑牢医疗安全底线：
@@ -10867,7 +11000,7 @@ X线片：右踝关节骨折术后改变，骨折线清晰，未见连续骨痂�
       <div id="guide_ch_6" class="guide-section">
         <div class="guide-section-title">🚨 第六章 · 住院值班手册、并发症专项病程与专科药物说明书实操全景指南</div>
         <div class="guide-section-content">
-          <p style="margin:0 0 10px 0; color:#475569;">面向病房一线值班与安全用药，整合 <strong>20 项值班急症处置 + 7 套症状排查树 + 14 项实时医学计算器</strong>、<strong>153+ 款全院药典（含悬浮查药/DDI/配伍/肾功调量）</strong> 及 <strong>33 项康复项目悬浮速查</strong>：</p>
+          <p style="margin:0 0 10px 0; color:#475569;">面向病房一线值班与安全用药，全面移除旧版右下角悬浮窗并整合入主导航页签：包含 <strong>20 项值班急症处置 + 7 套症状排查树 + 14 项实时医学计算器</strong>（化验/量表/药典均可直达）、<strong>153+ 款全院药典（顶部子页签内置 24 对 DDI 相互作用与静滴配伍/肾功 CrCl 调量）</strong> 及 <strong>33 项康复处方（含适应证/禁忌/替代）</strong>，各模块均支持一键直插当前患者的「每日病程」：</p>
 
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:16px 0;">
             <div style="background:#fff1f2; border:1px solid #fecdd3; border-radius:8px; padding:14px;">
@@ -10981,28 +11114,49 @@ X线片：右踝关节骨折术后改变，骨折线清晰，未见连续骨痂�
           </div>
 
           <div class="guide-faq-card">
-            <div class="guide-faq-q">Q3：如何将化验/检查分析的文字合并到当天的日常病程中？</div>
+            <div class="guide-faq-q">Q3：如何将化验检查、评定量表、临床药典或值班手册的结果合并到今日病程中？</div>
             <div class="guide-faq-a">
-              答：在「🔬 化验与检查智能分析」界面分析完毕后，只需点击右上角的「<strong>📥 插入日常病程工作台</strong>」按钮，系统便会自动切换至工作台，将符合三甲质控的【日常病程记录 · 辅助检查分析与演变】无缝追加到编辑器中，省去反复切换复制的繁琐操作。
+              答：在对应模块生成或选中条目后，点击「<strong>📥 插入每日病程</strong>」按钮，系统即自动切换至「✍️ 每日病程」并将规范段落无缝追加到当前在院患者的正文编辑器中（若当前未选中在院患者，则自动复制到剪贴板并提示）。旧版独立病程工作台与右下角悬浮窗已全面整合退役。
             </div>
           </div>
 
           <div class="guide-faq-card">
-            <div class="guide-faq-q">Q4：病人档案和历史病程保存在哪里？换电脑或清理浏览器缓存会丢失吗？</div>
+            <div class="guide-faq-q">Q4：如何快速修改患者诊断、点选 ICD 编码或切换第一诊断？怎么区分当前打开的版本日期？</div>
             <div class="guide-faq-a">
-              档案使用本机浏览器的 IndexedDB 保存。清除站点数据、更换电脑或浏览器、移动文件均可能影响访问。请在院内授权位置定期备份 JSON，切换版本时手动恢复。JSON 和 Word 为明文，须妥善保管。
+              答：① 在「患者管理」的「临床诊断与 ICD-10 编码合规核查」卡片中，<strong>点击任意诊断名</strong>即可弹出全量 435 条 ICD-10 诊断库（支持病名/首字母/编码检索、一键点选替换或「填入微调」加左右侧别/术后），<strong>点击 ICD 编码胶囊</strong>直接点选核定编码（无需手打数字；顶部绿色提示条与绿色置顶行清晰标出 <code>🌟 高CMI推荐</code> / <code>⭐ 推荐匹配</code> / <code>✓ 当前</code>，同一编码在院内因合并症或操作不同对应多个 DRG 组时会合并去重并注明权重区间如 <code>多组权重区间</code>）；② 按住每条诊断左侧的 <code>⋮⋮</code> 拖拽即可调序（拖到首位或点「⬆ 设首诊」即切换第一诊断），顶部 <strong>CMI/RW、2025 院内均次与日均费用、本地床日分组及治疗单抬头</strong>都会实时联动重算；③ 在「评定量表」填写快捷卡片或「完整量表」后，可点「<strong>💾 存档案 / 💾✍️ 保存并记入病程</strong>」永久存入患者档案（同步纳入 JSON 备份与换机交接），复评时点「<strong>📥 导入前次结果</strong>」即可沿用原分项微调并自动生成前后分数对比写入病程；④ 页面顶部绿色版本号统一附带发布日期（如 <code>v5.5.5 · 2026-12-21</code>），一眼即可区分各电脑上运行的更新版本。
             </div>
           </div>
 
           <div class="guide-faq-card">
-            <div class="guide-faq-q">Q5：从医院 HIS 复制的首程没有冒号、或者化验单带星号(*)和头颅 MRI 报告，能自动识别吗？</div>
+            <div class="guide-faq-q">Q5：病人档案和历史病程保存在哪里？更新覆盖或改名会丢失数据吗？</div>
             <div class="guide-faq-a">
-              可识别部分常用格式。请核对姓名、病案号、入院日期、侧别与原报告。无明确时点或表述有歧义的内容必须人工核对。
+              档案保存在本机浏览器的 IndexedDB 中。<code>v5.5.x 离线通用版</code> 沿用 v5.3/v5.4 的存储键名：若解压 Windows 离线包覆盖到同一固定文件夹继续打开 <code>index.html</code>，本机档案可直接沿用；<strong>若单文件 HTML 更换了文件名或存放路径（<code>file://</code> 路径变化时部分浏览器会隔离存储）</strong>，切换前务必先在旧版左侧点「<strong>备份</strong>」导出 JSON，再在新版点「<strong>恢复</strong>」导入核对。定期备份 JSON 与治疗单存档是最佳习惯。
             </div>
           </div>
 
           <div class="guide-faq-card">
-            <div class="guide-faq-q">Q6：如何联系开发者反馈功能建议或定制专属科室模板？</div>
+            <div class="guide-faq-q">Q6：康复治疗单的“病程禁忌核查”、费用对比与 A4 打印怎么用？</div>
+            <div class="guide-faq-a">
+              答：① 选中患者进入治疗单，点击「🎯 按诊断开单」会自动同步当前患者并覆盖主+次全部诊断（已智能豁免首程中“排除康复禁忌”等常规套话与既往数月前的历史医嘱）；② 表格上方自动扫描首程、历次病程与今日草稿，围绕 <strong>10 类高危红线</strong>（DVT/血栓、起搏器、金属内固定、凝血出血、高热/血压危象、切口/压疮、低钾/贫血、体位性低血压、禁负重、癫痫/颅高压/肿瘤等）实时预警，支持一键换替代项/停用/删除；③ 底部实时估算每日治疗费并与本病种本地床日标准对照；④ 点击「🖨️ A4 打印预览」会先弹出全单禁忌与费用核对，确认后仅打印纯净 A4 治疗单，左侧项目库、备注与操作栏全部自动隐藏。
+            </div>
+          </div>
+
+          <div class="guide-faq-card">
+            <div class="guide-faq-q">Q7：交病历提醒什么时候弹窗？平时会打扰书写吗？</div>
+            <div class="guide-faq-a">
+              答：仅在<strong>周二、周五（集中交病历日）、每月 8 日（归档通报日）</strong>，或本机已出院档案中有患者到达/超过 <strong>7 个工作日归档红线</strong> 时，打开页面才会自动弹窗置顶提醒（支持「✅ 标记已交」与「🔕 今日不再弹出」）；非交病历日保持安静不打扰，随时可点击顶栏交病历胶囊手动查看。
+            </div>
+          </div>
+
+          <div class="guide-faq-card">
+            <div class="guide-faq-q">Q8：从医院 HIS 复制的首程没有冒号、或者化验单带星号(*)和头颅 MRI 报告，能自动识别吗？</div>
+            <div class="guide-faq-a">
+              可识别常见 HIS 紧凑排版与带 <code>*</code>/<code>↑</code>/<code>↓</code> 的化验及影像文本。生成后请务必逐项核对姓名、病案号、入院日期、侧别、单位及原始检验报告，无明确时点或表述有歧义的内容须人工确认。
+            </div>
+          </div>
+
+          <div class="guide-faq-card">
+            <div class="guide-faq-q">Q9：如何联系开发者反馈功能建议或定制专属科室模板？</div>
             <div class="guide-faq-a">
               答：请通过 GitHub 项目 rehab-notes 联系维护者 LiuyiLab。请勿发送病历或其他个人信息。
             </div>
@@ -11015,18 +11169,39 @@ X线片：右踝关节骨折术后改变，骨折线清晰，未见连续骨痂�
         <div class="guide-section-title">📜 第十章 · 系统版本更新日志与持续演进记录</div>
         <div class="guide-rich-card">
 
-          <!-- v3.8.1 病人档案版（同步院内版最新运行病历督查与全维质控） -->
+          <!-- v5.5.5 离线通用版 -->
           <div style="margin-bottom:16px; border-left:4px solid #059669; padding-left:14px;">
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span style="font-size:15px; font-weight:700; color:#047857;">🗂️ v5.4.33 病人档案离线增强版（当前版本）</span>
+              <span style="font-size:15px; font-weight:700; color:#047857;">🚀 v5.5.5（2026-12-21）离线通用版（当前版本）</span>
               <span class="badge" style="background:#059669; color:#ffffff; font-size:13px; padding:2px 8px; border-radius:10px;">最新版本</span>
             </div>
             <ul style="margin:6px 0 0 18px; font-size:13.5px; color:#334155; line-height:1.75;">
-              <li>选床后直接写今日病程，查房输入与正文并排。历史、档案和费用分开查看。未保存病程仅在当前页面内按住院档案分开保留。</li>
-              <li>支持一段病情整理首程、250 份病种示范、标题栏按发病机制、诊断依据、鉴别、目标等分类检索（Ctrl+K）及查房资料纵向对照。标准名称优先，口语可用本机 BGE 查找相关模板。目标与实测分开，补充专项复核和历史趋势。</li>
-              <li>按住院档案写入本机数据库，导入跳过重复，恢复备份前请核对档案数量。</li>
-              <li><strong>同步院内版运行病历督查红线引擎</strong>：完整接入院内版最新「📋 督查自查清单」弹窗及升级版质控引擎——精准识别<strong>超 2 行相同拷贝（化验单除外，-10分/处）</strong>、会诊内容无记录（-10分）、有创操作未记录（-10分）、抢救记录缺失（-10分）、一周未明诊断无讨论（-10分）及甲/乙/丙级判定。</li>
-              <li><strong>患者全周期一键督查质控</strong>：在「今日病程」的「病历质控与导出」及「历史记录」的「连续浏览」中保留「🔍 全病程督查质控」与「📋 督查自查清单」入口，自动合并当前患者的<strong>首程 + 全部历史病程 + 今日草稿</strong>进行跨日拷贝与闭环质控。</li>
+              <li><strong>工伤五单评定人移至各单据底部留空 &amp; 评定量表档案化保存与复评对照</strong>：① 移除工伤顶部共享评定人，改为在「工伤计划 / 初期 / 中期 / 终期 / 清单」各自页面最底部独立设置签名框且默认留空（直接打印/导出 Word 即呈空白手签线，需要时可各自填写不同评定人姓名）；② 「评定量表」快捷卡片与全部完整量表弹窗新增「<strong>💾 存档案</strong>」「<strong>💾✍️ 保存并记入病程</strong>」与「<strong>📥 导入前次结果（复评）</strong>」，量表评估结果永久存入患者档案（随 JSON 备份与换机交接同步），复评时自动带入前次分项并在写入「每日病程」时自动生成前后分数/等级变化对照，在「患者管理」概览与「每日病程」均可一键复评或引用。</li>
+              <li><strong>工伤五张单据支持各自独立选择时间并支持一键清空</strong>：在「工伤康复计划及方案」「初期评估单」「中期评估单」「终期评估单」「工伤康复治疗清单」五张单据各自标题栏均配独立日期框与「今日 / 清空」按钮，打印、复制、导出 Word 与 5 页 Excel 分别读取对应单据时间（清空后按空白下划线留手签栏并持久保存为空，不再自动回填）；顶部保留「默认 / 批量时间」，支持一键「同步五单」与「清空全部时间」。</li>
+              <li><strong>ICD 点选弹窗升级“推荐置顶 + 同码多 RW 合并说明” &amp; 新建建档首程复制提示</strong>：弹窗顶部新增「🌟 院内推荐」提示条，列表对 <code>🌟 高CMI推荐</code> / <code>⭐ 推荐匹配</code> 绿色高亮置顶并标注 <code>✓ 当前</code>；选编码模式下按 ICD 编码去重聚合，同一编码因合并症/主要操作不同对应多个 DRG 权重组时统一展示区间（如 <code>多组权重区间（导入医院数据后展示）</code>），不再出现同编码重复条目；新建档案粘贴框及标题栏醒目提示「复制首程请从姓名行开始复制」。</li>
+              <li><strong>版本号统一附带发布日期并同步更新全套使用说明</strong>：顶栏绿色版本徽标、网页标题与内置帮助统一显示 <code>v5.5.5 · 2026-12-21</code>，方便院内多台办公电脑快速辨认更新日期；同步刷新第一章工作流、FAQ 与外置说明文档。</li>
+              <li><strong>临床诊断可视编辑、全量 ICD 点选与拖拽切换首诊断</strong>：彻底替换原弹窗手输数字/编码方式——点击任意 ICD 编码直接弹出可点击选择的「全量 ICD-10 诊断与编码选择器」（整合自定义导入 DRG + 康复词典 + 140+ 国临版 2.0 编码，鼠标点选即刻绑定）；点击任意诊断名可直接从全量 ICD 库选用或手动微调文字，并支持「＋ 添加诊断」与删除；每条诊断支持按住 <code>⋮⋮</code> 拖拽排序或一键「⬆ 设首诊」，第一诊断变更后顶部 CMI/RW、2025 院内均次费用、参考日均、本地床日及治疗单对比基线实时自动重算。</li>
+              <li><strong>修复真实临床病例偶发无法自动生成治疗单的问题</strong>：在治疗单开单引擎中精准豁免首程常规表述（如“排除康复禁忌”“完善检查评估后”“避免剧烈运动”“酌情调整”）及既往数月前的历史医嘱（如“9月余前骨科建议制动休息3周，避免负重”），避免误拦截；空治疗单点击「🎯 按诊断开单」时自动同步当前患者档案，并补齐骨肿瘤术后、跟骨骨折、韧带/半月板损伤与踝滑膜炎的编码和开单规则。</li>
+              <li><strong>正式更名为「康复助手离线通用版」并完善内置使用说明</strong>：全面梳理 10 章操作指南与 FAQ，清理全部历史失效入口，新增全流程四步工作流与数据迁移提示。</li>
+              <li><strong>「患者管理」只读诊断参考栏（CMI/RW + 真实院内均次费用 + 本地床日）</strong>：移除固定 320 元/天与手工费用输入框，改为按第一诊断自动对接自定义导入 DRG 病组、2025 年康复科 20 大类真实出院均次费用/平均住院日与本地市康复按床日参考组（<code>IZ19/XR26/XR21/XR25/XR31/XR35</code> 等）；同时升级 ICD-10 核查引擎（去侧别/去括号匹配、130+ 国临版 2.0 编码、点击手工核定医院 HIS 编码并持久记住）及低点数第一诊断高 CMI 一键优化建议。</li>
+              <li><strong>「每日病程」三栏重构与极简书写区</strong>：左栏整合加高版病程序列（按顺序新建或任意两篇之间插入）与实时全病程督查质控（含一键修错字）；中栏移除查房医师栏及底部 4 条低频堆叠折叠栏，收口为右上 <code>⚡ 并发症 ▾</code>、底部 <code>📤 导出 ▾</code> 与按需弹窗（<code>🔍 对照与复核</code>、<code>分栏填写或核对</code>），正文编辑区一屏完整展示；右栏直插当前病种与全库 6,945 条病程模板并支持展开直接编辑及单条/多条/全库导出。</li>
+              <li><strong>「康复治疗单」全维安全与效率升级</strong>：支持按主+次全诊断开单、点击 <code>🎯</code> 切换 33 项真实临床项目、点击频次下拉选择、默认折叠临床备注（针对诊断/作用效果/禁忌注意）；新增基于患者首程与全病程的 <strong>10 类禁忌智能核查</strong>（支持一键换替代项/停用/删除与打印前弹窗核对）、底部实时预估每日治疗费（对照本病种本地床日参考）、左右栏自由拖拽调宽与一键折叠、续页封存与纯净 A4 打印（严格隐藏左侧项目库与全部操作控件）。</li>
+              <li><strong>全面退役旧版工作台与右下角悬浮窗</strong>：临床药典（整合 24 对 DDI 相互作用与静滴肾功调量）、康复处方（整合 33 项适应证/禁忌/替代）、化验检查（46 项规则引擎加固）、评定量表、值班手册与前沿进展全部一键直插「每日病程」；14 项医学计算器由值班手册及化验/量表/药典直接进入。</li>
+              <li><strong>250 病种教材精修与 1,500 条具体鉴别诊断库</strong>：参照人卫第 3 版康复教材逐行精修功能模板、查房路径与 3,750 条分析知识点，补齐全部 250 个病种首程 3 病 + 首次查房 3 个不重复具体鉴别诊断，并优化本机 BGE 离线语义检索。</li>
+              <li><strong>交病历当天自动弹窗提醒 &amp; 工伤评估五单升级</strong>：逢周二/周五、每月 8 日或已出院患者到达/超过 7 个工作日归档期限时自动弹窗提醒（支持标记已交与今日不再弹出）；工伤评估移至治疗单右侧并支持五张单据各自独立选择/清空时间、各单底部独立留空评定人。</li>
+            </ul>
+          </div>
+
+          <!-- v5.4 / v4.0 历史里程碑 -->
+          <div style="margin-bottom:16px; border-left:4px solid #0284c7; padding-left:14px;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span style="font-size:15px; font-weight:700; color:#0369a1;">🗂️ v5.0 ~ v5.4 病人档案离线增强版：250 病种示范、BGE 离线语义、医保测算、工伤五单与加密换机</span>
+              <span class="badge" style="background:#64748b; color:#ffffff; font-size:13px; padding:2px 8px; border-radius:10px;">历史版本</span>
+            </div>
+            <ul style="margin:6px 0 0 18px; font-size:13.5px; color:#334155; line-height:1.75;">
+              <li>扩充至 250 份病种示范、54 个独立教材图解专题与 19 条前沿研究精读；集成 <code>Ctrl+K</code> 跨病种全库检索与本机离线 BGE 语义检索（无须联网）。</li>
+              <li>新增独立「医保测算」页（院内 228 条 DRG 组合、2025 年 20 类病种统计、院内汇总表导入及安徽按床日分段试算）、工伤评估五单导出与单次住院 <code>.rha</code> 加密换机交接。</li>
+              <li>接入运行病历督查红线引擎，支持跨日拷贝检测（&gt;2 行相同，化验单除外）、会诊/有创操作/抢救/一周未明诊断闭环核查及甲/乙/丙级评分。</li>
             </ul>
           </div>
 
@@ -11037,19 +11212,14 @@ X线片：右踝关节骨折术后改变，骨折线清晰，未见连续骨痂�
               <span class="badge" style="background:#64748b; color:#ffffff; font-size:13px; padding:2px 8px; border-radius:10px;">历史版本</span>
             </div>
             <ul style="margin:6px 0 0 18px; font-size:13.5px; color:#334155; line-height:1.75;">
-              <li><strong>统一管床主线与 10 项精简导航</strong>：以「🗂️ 管床与病程」为唯一主工作区（内置「📋 档案与首程」「✍️ 每日病程与查房」「📜 历史病程与出院」3 子页签），内置 <strong>4 大专科示范病历</strong>（脑卒中/骨折术后/脊髓损伤/腰椎间盘突出），并支持 JSON 备份恢复。</li>
-              <li>按诊断查阅院内病组，医保数据仅供核对。</li>
-              <li><strong>首程修改建议版 + 7 大专科量化核查 + 133 例模板反哺</strong>：在「📋 档案与首程」右侧直接呈现「✨ 修改建议版 / 📄 原文」双版对照，按 7 大康复专科补全量化查体并从 133 例标准库自动反哺缺失的鉴别诊断与专属康复计划。</li>
-              <li><strong>每日病程生成 + 连续病历浏览 + 全科化验/影像识别</strong>：支持一键继承上次查体与方案，实时双层解析 HIS 化验单（<code>*</code> 与 <code>↑/↓</code> 兜底）及头颅/骨科内固定/脊柱/胸腹影像；下方支持<strong>时间正序/倒序连续浏览全部已写病程</strong>及就地展开本病种三级查房模板参考。</li>
-              <li><strong>出院时间/费用/按床日监控 + 办理出院自动导出标准 .docx</strong>：顶部实时监控出院到期状态与按床日 60%~150% 合规区间；点击「🏁 办理出院」自动生成《出院小结》、归档至已出院并下载纯原生标准 OOXML <code>.docx</code> 完整病历文档到本地。</li>
-              <li><strong>旧版示范与治疗单</strong>曾分栏展示首程、查房病程和副诊断。治疗单支持按患者同步。</li>
+              <li>首创离线管床病人档案库（IndexedDB 持久化 + JSON 备份恢复）、语序无关首程提取与办理出院自动导出原生 OOXML <code>.docx</code> 完整病历文档。</li>
             </ul>
           </div>
 
           <!-- v3.7.0 -->
           <div style="margin-bottom:16px; border-left:4px solid #0284c7; padding-left:14px;">
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span style="font-size:15px; font-weight:700; color:#0369a1;">🚀 v3.7.0 康复病历书写全规范对齐：草稿结构化、受控 Prompt、A4 Word 导出与全维质控（院内母版内核）</span>
+              <span style="font-size:15px; font-weight:700; color:#0369a1;">🚀 v3.7.0 康复病历书写全规范对齐：草稿结构化、A4 Word 导出与全维质控（院内母版内核）</span>
               <span class="badge" style="background:#64748b; color:#ffffff; font-size:13px; padding:2px 8px; border-radius:10px;">院内母版</span>
               <span style="font-size:13.5px; color:#64748b;">2026年12月</span>
             </div>
@@ -11252,7 +11422,7 @@ X线片：右踝关节骨折术后改变，骨折线清晰，未见连续骨痂�
             </div>
             <ul style="margin:6px 0 0 16px; color:#475569; font-size:12.5px; line-height:1.6;">
               <li><strong>DRG & 床日付费双轨管理</strong>：严格适配皖医保发〔2026〕6号文，明确区分 DRG 权重测算与床日付费结算边界。</li>
-              <li><strong>228 条康复 DRG 规则库</strong>：按院内记录查看病组权重与项目。</li>
+              <li><strong>自定义导入 DRG 规则库</strong>：按院内记录查看病组权重与项目。</li>
             </ul>
           </div>
 
@@ -16745,11 +16915,11 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '四肢（左右轮换）',
     defaultFreq: 'qd',
     subItems: [
-      { name: '运动功能训练', defaultMul: 1, price: 60, time: '30min' },
-      { name: '运动功能训练-每增加10分钟（加收）', defaultMul: 1, price: 18, time: '10min' },
-      { name: '中枢神经系统疾病推拿', defaultMul: 1, price: 68 }
+      { name: '运动功能训练', defaultMul: 1, time: '30min' },
+      { name: '运动功能训练-每增加10分钟（加收）', defaultMul: 1, time: '10min' },
+      { name: '中枢神经系统疾病推拿', defaultMul: 1 }
     ],
-    note: '合计 146 元 / 40min'
+    note: '40min'
   },
   {
     category: 'PT室 / 运动手法',
@@ -16758,11 +16928,11 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '患侧肩部',
     defaultFreq: 'qd',
     subItems: [
-      { name: '运动功能训练', defaultMul: 1, price: 60 },
-      { name: '运动功能训练-每增加10分钟（加收）', defaultMul: 1, price: 18 },
-      { name: '肩部疾病推拿', defaultMul: 1, price: 56, note: '仅左右双肩均有诊断时*2' }
+      { name: '运动功能训练', defaultMul: 1 },
+      { name: '运动功能训练-每增加10分钟（加收）', defaultMul: 1 },
+      { name: '肩部疾病推拿', defaultMul: 1, note: '仅左右双肩均有诊断时*2' }
     ],
-    note: '单侧 134 元 / 40min（双侧诊断推拿*2）'
+    note: '单侧 40min（双侧诊断推拿*2）'
   },
   {
     category: 'PT室 / 运动手法',
@@ -16771,12 +16941,12 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '患侧下肢关节',
     defaultFreq: 'qd',
     subItems: [
-      { name: '运动功能训练', defaultMul: 1, price: 60 },
-      { name: '运动功能训练-每增加10分钟（加收）', defaultMul: 1, price: 18 },
-      { name: '点穴疗法', defaultMul: 1, price: 27 },
-      { name: '四肢部位疾病推拿', defaultMul: 1, price: 36, note: '仅左右双侧均有诊断时*2' }
+      { name: '运动功能训练', defaultMul: 1 },
+      { name: '运动功能训练-每增加10分钟（加收）', defaultMul: 1 },
+      { name: '点穴疗法', defaultMul: 1 },
+      { name: '四肢部位疾病推拿', defaultMul: 1, note: '仅左右双侧均有诊断时*2' }
     ],
-    note: '单侧 141 元 / 40min（双侧诊断推拿*2；单侧多关节仍按单侧执行）'
+    note: '单侧 40min（双侧诊断推拿*2；单侧多关节仍按单侧执行）'
   },
   {
     category: 'PT室 / 运动手法',
@@ -16785,11 +16955,11 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '患侧肘/腕/手',
     defaultFreq: 'qd',
     subItems: [
-      { name: '运动功能训练', defaultMul: 1, price: 60 },
-      { name: '运动功能训练-每增加10分钟（加收）', defaultMul: 1, price: 18 },
-      { name: '四肢部位疾病推拿', defaultMul: 1, price: 36, note: '仅左右双侧均有诊断时*2' }
+      { name: '运动功能训练', defaultMul: 1 },
+      { name: '运动功能训练-每增加10分钟（加收）', defaultMul: 1 },
+      { name: '四肢部位疾病推拿', defaultMul: 1, note: '仅左右双侧均有诊断时*2' }
     ],
-    note: '单侧 114 元 / 40min（双侧诊断推拿*2）'
+    note: '单侧 40min（双侧诊断推拿*2）'
   },
   {
     category: 'PT室 / 运动手法',
@@ -16798,12 +16968,12 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '脊柱颈腰背部',
     defaultFreq: 'qd',
     subItems: [
-      { name: '运动功能训练', defaultMul: 1, price: 60 },
-      { name: '运动功能训练-每增加10分钟（加收）', defaultMul: 1, price: 18 },
-      { name: '脊柱部位疾病推拿', defaultMul: 1, price: 45 },
-      { name: '点穴疗法', defaultMul: 1, price: 27 }
+      { name: '运动功能训练', defaultMul: 1 },
+      { name: '运动功能训练-每增加10分钟（加收）', defaultMul: 1 },
+      { name: '脊柱部位疾病推拿', defaultMul: 1 },
+      { name: '点穴疗法', defaultMul: 1 }
     ],
-    note: '合计 150 元 / 40min'
+    note: '40min'
   },
   {
     category: 'PT室 / 智能设备',
@@ -16812,10 +16982,10 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '四肢',
     defaultFreq: 'qd',
     subItems: [
-      { name: '运动功能训练-人工智能辅助训练（扩展）', defaultMul: 1, price: 60 },
-      { name: '运动功能训练-每增加10分钟（加收）', defaultMul: 1, price: 18 }
+      { name: '运动功能训练-人工智能辅助训练（扩展）', defaultMul: 1 },
+      { name: '运动功能训练-每增加10分钟（加收）', defaultMul: 1 }
     ],
-    note: '合计 78 元 / 40min（四肢motomed）'
+    note: '40min（四肢motomed）'
   },
   {
     category: 'PT室 / 智能设备',
@@ -16824,10 +16994,10 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '双下肢及躯干',
     defaultFreq: 'qd',
     subItems: [
-      { name: '脏器功能训练', defaultMul: 1, price: 56 },
-      { name: '脏器功能训练-每增加10分钟（加收）', defaultMul: 1, price: 16.8 }
+      { name: '脏器功能训练', defaultMul: 1 },
+      { name: '脏器功能训练-每增加10分钟（加收）', defaultMul: 1 }
     ],
-    note: '合计 72.8 元 / 40min（电动起立床+下肢机器人）'
+    note: '40min（电动起立床+下肢机器人）'
   },
 
   // ===================== OT 室（严格按年龄段选择） =====================
@@ -16838,11 +17008,11 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '双手/上肢',
     defaultFreq: 'qd',
     subItems: [
-      { name: '生活技能康复训练', defaultMul: 1, price: 60 },
-      { name: '生活技能康复训练-每增加10分钟（加收）', defaultMul: 1, price: 18 },
-      { name: '点穴疗法', defaultMul: 1, price: 27 }
+      { name: '生活技能康复训练', defaultMul: 1 },
+      { name: '生活技能康复训练-每增加10分钟（加收）', defaultMul: 1 },
+      { name: '点穴疗法', defaultMul: 1 }
     ],
-    note: '合计 105 元 / 40min（全年龄段基础OT）'
+    note: '40min（全年龄段基础OT）'
   },
   {
     category: 'OT室 / 作业治疗',
@@ -16851,9 +17021,9 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '患侧上肢及手',
     defaultFreq: 'qd',
     subItems: [
-      { name: '职业技能康复训练', defaultMul: 1, price: 56 }
+      { name: '职业技能康复训练', defaultMul: 1 }
     ],
-    note: '合计 56 元 / 30min（限18-60岁）'
+    note: '30min（限18-60岁）'
   },
   {
     category: 'OT室 / 作业治疗',
@@ -16862,10 +17032,10 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '患侧上肢及手',
     defaultFreq: 'qd',
     subItems: [
-      { name: '职业技能康复训练', defaultMul: 1, price: 56 },
-      { name: '职业技能康复训练-每增加10分钟（加收）', defaultMul: 1, price: 16.8 }
+      { name: '职业技能康复训练', defaultMul: 1 },
+      { name: '职业技能康复训练-每增加10分钟（加收）', defaultMul: 1 }
     ],
-    note: '合计 72.8 元 / 40min（限18-60岁）'
+    note: '40min（限18-60岁）'
   },
   {
     category: 'OT室 / 作业治疗',
@@ -16874,10 +17044,10 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '患侧上肢/躯干平衡',
     defaultFreq: 'qd',
     subItems: [
-      { name: '职业技能康复训练', defaultMul: 1, price: 56 },
-      { name: '职业技能康复训练-每增加10分钟（加收）', defaultMul: 3, price: 16.8 }
+      { name: '职业技能康复训练', defaultMul: 1 },
+      { name: '职业技能康复训练-每增加10分钟（加收）', defaultMul: 3 }
     ],
-    note: '合计 106.4 元 / 60min（限18-60岁，加收*3）'
+    note: '60min（限18-60岁，加收*3）'
   },
   {
     category: 'OT室 / 作业治疗',
@@ -16886,11 +17056,11 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '患侧上肢及手',
     defaultFreq: 'qd',
     subItems: [
-      { name: '生活技能康复训练', defaultMul: 1, price: 60 },
-      { name: '生活技能康复训练-每增加10分钟（加收）', defaultMul: 3, price: 18 },
-      { name: '点穴疗法', defaultMul: 1, price: 27 }
+      { name: '生活技能康复训练', defaultMul: 1 },
+      { name: '生活技能康复训练-每增加10分钟（加收）', defaultMul: 3 },
+      { name: '点穴疗法', defaultMul: 1 }
     ],
-    note: '合计 141 元 / 60min（限60岁以上，加收*3）'
+    note: '60min（限60岁以上，加收*3）'
   },
 
   // ===================== ST 室（言语吞咽） =====================
@@ -16901,10 +17071,10 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '头面部/言语认知',
     defaultFreq: 'qd',
     subItems: [
-      { name: '言语功能训练', defaultMul: 1, price: 60 },
-      { name: '认知功能训练', defaultMul: 1, price: 56 }
+      { name: '言语功能训练', defaultMul: 1 },
+      { name: '认知功能训练', defaultMul: 1 }
     ],
-    note: '合计 116 元 / 60min'
+    note: '60min'
   },
   {
     category: 'ST室 / 言语吞咽',
@@ -16913,9 +17083,9 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '咽喉部',
     defaultFreq: 'qd',
     subItems: [
-      { name: '吞咽功能训练', defaultMul: 1, price: 64 }
+      { name: '吞咽功能训练', defaultMul: 1 }
     ],
-    note: '合计 64 元 / 30min'
+    note: '30min'
   },
   {
     category: 'ST室 / 言语吞咽',
@@ -16924,10 +17094,10 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '咽喉部及口颜面',
     defaultFreq: 'qd',
     subItems: [
-      { name: '吞咽功能训练', defaultMul: 1, price: 64 },
-      { name: '吞咽功能训练-每增加10分钟（加收）', defaultMul: 3, price: 19.2 }
+      { name: '吞咽功能训练', defaultMul: 1 },
+      { name: '吞咽功能训练-每增加10分钟（加收）', defaultMul: 3 }
     ],
-    note: '合计 121.6 元 / 60min（加收*3）'
+    note: '60min（加收*3）'
   },
 
   // ===================== 儿童室 =====================
@@ -16938,11 +17108,11 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '四肢及躯干',
     defaultFreq: 'qd',
     subItems: [
-      { name: '运动功能训练', defaultMul: 1, price: 60 },
-      { name: '中枢神经系统疾病推拿', defaultMul: 1, price: 68 },
-      { name: '中枢神经系统疾病推拿-儿童加收', defaultMul: 1, price: 20.4 }
+      { name: '运动功能训练', defaultMul: 1 },
+      { name: '中枢神经系统疾病推拿', defaultMul: 1 },
+      { name: '中枢神经系统疾病推拿-儿童加收', defaultMul: 1 }
     ],
-    note: '合计 148.4 元 / 30min'
+    note: '30min'
   },
   {
     category: '儿童康复',
@@ -16951,12 +17121,12 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '四肢',
     defaultFreq: 'qd',
     subItems: [
-      { name: '运动功能训练', defaultMul: 1, price: 60 },
-      { name: '运动功能训练-每增加10分钟（加收）', defaultMul: 1, price: 18 },
-      { name: '四肢部位疾病推拿', defaultMul: 1, price: 36 },
-      { name: '四肢部位疾病推拿-儿童加收', defaultMul: 1, price: 12 }
+      { name: '运动功能训练', defaultMul: 1 },
+      { name: '运动功能训练-每增加10分钟（加收）', defaultMul: 1 },
+      { name: '四肢部位疾病推拿', defaultMul: 1 },
+      { name: '四肢部位疾病推拿-儿童加收', defaultMul: 1 }
     ],
-    note: '合计 126 元 / 30min'
+    note: '30min'
   },
   {
     category: '儿童康复',
@@ -16965,10 +17135,10 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '四肢/双下肢',
     defaultFreq: 'qd',
     subItems: [
-      { name: '运动功能训练-人工智能辅助训练（扩展）', defaultMul: 1, price: 60 },
-      { name: '运动功能训练-每增加10分钟（加收）', defaultMul: 1, price: 18 }
+      { name: '运动功能训练-人工智能辅助训练（扩展）', defaultMul: 1 },
+      { name: '运动功能训练-每增加10分钟（加收）', defaultMul: 1 }
     ],
-    note: '合计 78 元 / 40min'
+    note: '40min'
   },
 
   // ===================== 理疗室 / 物理因子 =====================
@@ -16979,7 +17149,7 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '受累靶肌群/神经支配区',
     defaultFreq: 'qd',
     subItems: [
-      { name: '电刺激治疗费', defaultMul: 1, price: 25 }
+      { name: '电刺激治疗费', defaultMul: 1 }
     ],
     note: '含9类常用电刺激仪统一替代项'
   },
@@ -16990,7 +17160,7 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '创面/病变局部',
     defaultFreq: 'qd',
     subItems: [
-      { name: '紫外线照射治疗费', defaultMul: 1, price: 15 }
+      { name: '紫外线照射治疗费', defaultMul: 1 }
     ],
     note: '压疮/感染创面/带状疱疹消炎促愈'
   },
@@ -17001,7 +17171,7 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '病变局部',
     defaultFreq: 'qd',
     subItems: [
-      { name: '可见光照射治疗费', defaultMul: 1, price: 15 }
+      { name: '可见光照射治疗费', defaultMul: 1 }
     ],
     note: '金属内固定术后安全深层消炎镇痛'
   },
@@ -17012,7 +17182,7 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '痛点/神经干',
     defaultFreq: 'qd',
     subItems: [
-      { name: '红外线照射治疗费', defaultMul: 1, price: 11 }
+      { name: '红外线照射治疗费', defaultMul: 1 }
     ],
     note: '面瘫/神经痛/软组织温热镇痛'
   },
@@ -17023,7 +17193,7 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '创面/痛点',
     defaultFreq: 'qd',
     subItems: [
-      { name: '激光治疗费（理疗）', defaultMul: 1, price: 18 }
+      { name: '激光治疗费（理疗）', defaultMul: 1 }
     ],
     note: '半导体激光光生物调节促愈镇痛'
   },
@@ -17034,7 +17204,7 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '病变局部/头部',
     defaultFreq: 'qd',
     subItems: [
-      { name: '磁疗费', defaultMul: 1, price: 12 }
+      { name: '磁疗费', defaultMul: 1 }
     ],
     note: '含磁振热、骨伤治疗仪、脑循环治疗仪'
   },
@@ -17045,7 +17215,7 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '慢性僵硬关节',
     defaultFreq: 'qd',
     subItems: [
-      { name: '热疗费', defaultMul: 1, price: 15 }
+      { name: '热疗费', defaultMul: 1 }
     ],
     note: '切口完全愈合后用于软化瘢痕与牵伸前热准备'
   },
@@ -17056,7 +17226,7 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '急性肿痛关节',
     defaultFreq: 'qd',
     subItems: [
-      { name: '冷疗费', defaultMul: 1, price: 10 }
+      { name: '冷疗费', defaultMul: 1 }
     ],
     note: '术后48~72h或急性扭伤消肿止痛'
   },
@@ -17067,7 +17237,7 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '双下肢',
     defaultFreq: 'qd',
     subItems: [
-      { name: '气压治疗费', defaultMul: 2, price: 20 }
+      { name: '气压治疗费', defaultMul: 2 }
     ],
     note: '空气压力波防DVT（开单前须排除急性血栓！）'
   },
@@ -17078,7 +17248,7 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '深部炎症部位',
     defaultFreq: 'qd',
     subItems: [
-      { name: '超短波/短波治疗费', defaultMul: 1, price: 15 }
+      { name: '超短波/短波治疗费', defaultMul: 1 }
     ],
     note: '金属内固定/起搏器绝对禁用'
   },
@@ -17089,7 +17259,7 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '深部软组织',
     defaultFreq: 'qd',
     subItems: [
-      { name: '微波治疗费', defaultMul: 1, price: 15 }
+      { name: '微波治疗费', defaultMul: 1 }
     ],
     note: '眼部/睾丸/金属内固定/起搏器禁用'
   },
@@ -17100,7 +17270,7 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '瘢痕粘连/肌腱',
     defaultFreq: 'qd',
     subItems: [
-      { name: '超声波治疗费（理疗）', defaultMul: 1, price: 18 }
+      { name: '超声波治疗费（理疗）', defaultMul: 1 }
     ],
     note: '松解纤维粘连与末端病'
   },
@@ -17111,7 +17281,7 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '靶肌群',
     defaultFreq: 'qd',
     subItems: [
-      { name: '肌电生物反馈', defaultMul: 2, price: 30 }
+      { name: '肌电生物反馈', defaultMul: 2 }
     ],
     note: '肌力1~3级主动募集训练'
   },
@@ -17124,9 +17294,9 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '四肢/循经穴位',
     defaultFreq: 'qd',
     subItems: [
-      { name: '常规针刺', defaultMul: 1, price: 25 },
-      { name: '特殊穴位', defaultMul: 1, price: 15 },
-      { name: '红外线照射治疗费', defaultMul: 1, price: 11 }
+      { name: '常规针刺', defaultMul: 1 },
+      { name: '特殊穴位', defaultMul: 1 },
+      { name: '红外线照射治疗费', defaultMul: 1 }
     ],
     note: '传统针灸+特殊穴位+红外线温经通络'
   },
@@ -17137,7 +17307,7 @@ var REHAB_TREATMENT_MAPPING = [
     defaultPart: '靶肌群穴位',
     defaultFreq: 'qd',
     subItems: [
-      { name: '仪器针法（电子针疗仪）', defaultMul: 2, price: 20 }
+      { name: '仪器针法（电子针疗仪）', defaultMul: 2 }
     ],
     note: '心脏起搏器严禁电针'
   }
@@ -21640,7 +21810,11 @@ function switchWorkInjuryDoc(docKey) {
 function resetWorkInjuryForm(){InjuryList.reset();}
 function parseWorkInjuryFromShoucheng(){InjuryList.extract(false);}
 
-function getWorkInjuryMeta() {
+function getWorkInjuryMeta(docKey) {
+  var _wiDateMap = { plan: 'wiPlanDate', init: 'wiInitDate', mid: 'wiMidDate', final: 'wiFinalDate', list: 'wiListDate' };
+  var _wiDocMap = { plan: 'wiPlanDoctor', init: 'wiInitDoctor', mid: 'wiMidDoctor', final: 'wiFinalDoctor', list: 'wiListDoctor' };
+  var _wiDateId = (docKey && _wiDateMap[docKey]) ? _wiDateMap[docKey] : 'wiDate';
+  var _wiDocId = (docKey && _wiDocMap[docKey]) ? _wiDocMap[docKey] : 'wiDoctor';
   return {
     hospital: (document.getElementById('wiHospital').value || 'XX医院').trim(),
     dept: (document.getElementById('wiDept').value || '康复医学科（一）').trim(),
@@ -21649,14 +21823,14 @@ function getWorkInjuryMeta() {
     age: (document.getElementById('wiAge').value || '___').trim(),
     recordNo: (document.getElementById('wiRecordNo').value || '___').trim(),
     bedNo: (document.getElementById('wiBedNo').value || '___').trim(),
-    doctor: (document.getElementById('wiDoctor').value || '________').trim(),
-    date: (document.getElementById('wiDate').value || '____________').trim()
+    doctor: ((document.getElementById(_wiDocId) ? document.getElementById(_wiDocId).value : '') || '________').trim(),
+    date: ((document.getElementById(_wiDateId) ? document.getElementById(_wiDateId).value : '') || '____________').trim()
   };
 }
 
 function buildWorkInjuryPlainText(docKey) {
   if(docKey==='list')return InjuryList.plain();
-  var m = getWorkInjuryMeta();
+  var m = getWorkInjuryMeta(docKey);
   var headerLine = m.hospital + '（简表草稿）' + '\n康复医学科\n';
   if (docKey === 'plan') {
     return headerLine + '康复计划及方案\n' +
@@ -21718,7 +21892,7 @@ function copyWorkInjuryDoc(mode) {
 
 function buildWorkInjuryPrintPageHtml(docKey) {
   if(docKey==='list'||docKey==='blank')return InjuryList.page(docKey==='blank');
-  var m = getWorkInjuryMeta();
+  var m = getWorkInjuryMeta(docKey);
   var spHosp = m.hospital.split('').join(' ');
   var bodyHtml = '';
   if (docKey === 'plan') {
@@ -23828,13 +24002,13 @@ function renderArchiveRemindModal() {
     todayActionHtml = '<div style="background:#fef3c7; border:1px solid #f59e0b; border-left:5px solid #d97706; border-radius:8px; padding:12px 14px; margin-bottom:12px;">' +
       '<div style="font-size:15px; font-weight:800; color:#92400e;">🔔 今天是【周二集中交病历日】（' + fmtYMD(today) + ' ' + ARCHIVE_WEEKDAYS[batch.dow] + '）</div>' +
       '<div style="margin-top:4px; color:#78350f;">• <strong>今日建议集中上交：</strong><span style="background:#d97706; color:#fff; padding:2px 8px; border-radius:4px; font-weight:700;">' + batch.tueRangeText + ' 出院病历</span></div>' +
-      '<div style="margin-top:4px; color:#b91c1c;">• <strong>今日 7 工作日最后红线：</strong>凡 <strong>' + fmtMD(redline) + ' 及以前</strong> 出院的病历，今天必须全部归档，逾期按 10元/份/日扣罚！</div>' +
+      '<div style="margin-top:4px; color:#b91c1c;">• <strong>今日 7 工作日最后红线：</strong>凡 <strong>' + fmtMD(redline) + ' 及以前</strong> 出院的病历，今天必须全部归档，请尽快完成病案归档！</div>' +
     '</div>';
   } else if (batch.dow === 5) {
     todayActionHtml = '<div style="background:#fef3c7; border:1px solid #f59e0b; border-left:5px solid #d97706; border-radius:8px; padding:12px 14px; margin-bottom:12px;">' +
       '<div style="font-size:15px; font-weight:800; color:#92400e;">🔔 今天是【周五集中交病历日】（' + fmtYMD(today) + ' ' + ARCHIVE_WEEKDAYS[batch.dow] + '）</div>' +
       '<div style="margin-top:4px; color:#78350f;">• <strong>今日建议集中上交：</strong><span style="background:#d97706; color:#fff; padding:2px 8px; border-radius:4px; font-weight:700;">' + batch.friRangeText + ' 出院病历</span></div>' +
-      '<div style="margin-top:4px; color:#b91c1c;">• <strong>今日 7 工作日最后红线：</strong>凡 <strong>' + fmtMD(redline) + ' 及以前</strong> 出院的病历，今天必须全部归档，逾期按 10元/份/日扣罚！</div>' +
+      '<div style="margin-top:4px; color:#b91c1c;">• <strong>今日 7 工作日最后红线：</strong>凡 <strong>' + fmtMD(redline) + ' 及以前</strong> 出院的病历，今天必须全部归档，请尽快完成病案归档！</div>' +
     '</div>';
   } else {
     var nextBatchTxt = (batch.dow === 1) ? ('明天（周二 ' + fmtMD(batch.thisTue) + '）交 ' + batch.tueRangeText + ' 出院病历')
@@ -23900,7 +24074,7 @@ function renderArchiveRemindModal() {
 
   var rulesHtml = '<div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; font-size:12.5px; color:#475569;">' +
     '<strong style="color:#0f172a;">📋 医院病历归档制度核心要点：</strong><br>' +
-    '1. 患者出院后 <strong>7 个工作日内</strong>须交病案管理中心归档，迟交按 <strong>10 元/份/日</strong>扣罚；<br>' +
+    '1. 患者出院后 <strong>7 个工作日内</strong>须交病案管理中心归档，请按各院病案管理制度及时归档，避免逾期扣罚；<br>' +
     '2. 推荐固定节奏：<strong>周二</strong>交上周一至周三出院病历，<strong>周五</strong>交上周四至周日出院病历；<br>' +
     '3. 每月 <strong>8 日</strong>统计上月迟交、缺交病历并全院通报考核；12月1日起新出院病历严格执行7个工作日归档。' +
   '</div>';
@@ -23924,7 +24098,7 @@ function calcSingleDischargeDeadline() {
   var statusHtml = '';
   if (diffCalDays < 0) {
     var lateDays = -diffCalDays;
-    statusHtml = '<span style="color:#dc2626; font-weight:800;">🚨 已超期 ' + lateDays + ' 天！请立即补交（预计迟交扣罚约 ' + (lateDays * 10) + ' 元/份）</span>';
+    statusHtml = '<span style="color:#dc2626; font-weight:800;">🚨 已超期 ' + lateDays + ' 天！请立即补交（请按贵院病案管理规定及时补交）</span>';
   } else if (diffCalDays === 0) {
     statusHtml = '<span style="color:#d97706; font-weight:800;">⚠️ 今天就是第 7 个工作日最后期限，务必今日下班前交齐！</span>';
   } else {
@@ -25690,7 +25864,7 @@ buildFullScalePrintableHtml = function() {
 };
 
 </script>
-<!-- 康复专科 228 条 DRG & CMI (RW) 规则库弹窗 -->
+<!-- 自定义导入 DRG & CMI (RW) 规则库弹窗 -->
 <div id="hospitalDrgModalOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.6); z-index:999999; align-items:center; justify-content:center;">
   <div style="background:#ffffff; width:95%; max-width:1220px; height:88vh; border-radius:10px; display:flex; flex-direction:column; box-shadow:0 12px 36px rgba(0,0,0,0.25); overflow:hidden;">
     <div style="padding:16px 20px; background:#0284c7; color:#ffffff; display:flex; justify-content:space-between; align-items:center;">
@@ -25706,7 +25880,7 @@ buildFullScalePrintableHtml = function() {
       <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start;">
         <div style="flex:1; min-width:320px;">
           <strong style="color:#0369a1;">💡 为什么 228 条里有“重复”诊断？</strong><br>
-          <span style="color:#475569;">这是三甲临床参考流水：同一疾病（如“脑血管病恢复期”）因<strong>第一手术/操作不同</strong>（如平衡训练 vs 造影 vs 截瘫综合训练）或<strong>伴随症严重度(CC/MCC)不同</strong>，入组 RW 权重在 <strong>0.34 ~ 1.56</strong> 之间剧烈波动（相差 4.5 倍以上），是病案首页填报策略的关键对照！</span>
+          <span style="color:#475569;">这是自定义脱敏流水：同一疾病（如“脑血管病恢复期”）因<strong>第一手术/操作不同</strong>（如平衡训练 vs 造影 vs 截瘫综合训练）或<strong>伴随症严重度(CC/MCC)不同</strong>，入组 RW 权重在 <strong>0.34 ~ 1.56</strong> 之间剧烈波动（相差 4.5 倍以上），是病案首页填报策略的关键对照！</span>
         </div>
         <div style="flex:1; min-width:320px;">
           <strong style="color:#0369a1;">🎯 哪些疾病适合 DRG，哪些适合床日付费？</strong><br>
@@ -25783,7 +25957,7 @@ buildFullScalePrintableHtml = function() {
     <div style="background:linear-gradient(135deg, #d97706 0%, #b45309 100%); color:#ffffff; padding:12px 18px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
       <div>
         <div style="font-size:16.5px; font-weight:800;">📅 每日交病历提醒 · 出院 7 个工作日归档排期与计算器</div>
-        <div style="font-size:12.5px; opacity:0.92; margin-top:2px;">自动按工作日（剔除周六/周日）倒推每日红线与周二/周五集中归档区间 · 严防 10元/份/日迟交扣罚</div>
+        <div style="font-size:12.5px; opacity:0.92; margin-top:2px;">自动按工作日（剔除周六/周日）倒推每日红线与周二/周五集中归档区间 · 严防病案逾期归档</div>
       </div>
       <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.2); color:#ffffff; border:1px solid rgba(255,255,255,0.45);" onclick="closeArchiveRemindModal()">✖ 关闭</button>
     </div>
@@ -29137,9 +29311,17 @@ var PaTemplates=(function(){
     function id(s){return typeof s==='string'&&/^[a-z0-9_-]{1,128}$/i.test(s);}
     function day(s){return /^\d{4}-\d\d-\d\d$/.test(s)&&!isNaN(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;}
     arr.forEach(function(p){
-      simple(p,['notes','demo']);
+      simple(p,['notes','demo','scaleHistory']);
       if (!p.name||!p.name.trim()||!id(p.id)||!Array.isArray(p.notes)||p.demo!=null&&typeof p.demo!=='boolean'||
          (p.status&&!/^(in|out)$/.test(p.status))|| (p.admitDate&&!day(p.admitDate)) || (p.dischargeDate&&!day(p.dischargeDate))) bad();
+      if('scaleHistory' in p){
+        if(!Array.isArray(p.scaleHistory)) bad();
+        p.scaleHistory.forEach(function(sr){
+          simple(sr,['state']);
+          if(!id(sr.id)||typeof sr.scaleId!=='string'||!sr.scaleId||typeof sr.scaleName!=='string') bad();
+          if(sr.state!=null&&(typeof sr.state!=='object'||Array.isArray(sr.state))) bad();
+        });
+      }
       var ids=new Set();
       p.notes.forEach(function(n){
         simple(n,['vitals','rehabTx','knowledgeIds','usedKnowledgeIds']);
@@ -29967,10 +30149,7 @@ var PaTemplates=(function(){
       var badgeHtml=paBadge(p);
       var lvTag = p.level === 'critical' ? '<span style="color:#dc2626;font-weight:800;">[危]</span>'
         : (p.level === 'serious' ? '<span style="color:#ea580c;font-weight:800;">[重]</span>' : '');
-      var planned = parseInt(p.plannedDays, 10) || (p.payMode === 'per_diem' ? 21 : 14);
-      var dueTag = (p.status !== 'out' && dayNum >= planned)
-        ? '<span style="background:#fee2e2;color:#b91c1c;font-size:10.5px;font-weight:800;padding:0 5px;border-radius:3px;">已达预计天数</span>'
-        : '';
+      var dueTag = '';
       html += '<div tabindex="0" role="button" class="pa-patient-item' + (isAct ? ' active' : '') + lvClass + stClass + '" onclick="paSelectPatient(\'' + paEsc(p.id) + '\')">' +
         '<div class="pa-p-top">' +
           '<div style="display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap;">' +
@@ -30104,6 +30283,7 @@ var PaTemplates=(function(){
       panel.querySelectorAll('.scale-conclusion-box').forEach(function(e){e.removeAttribute('data-modified');e.textContent='未填写';});
     }
     scaleOwner=owner;
+    if(typeof PaScaleArchive!=='undefined'&&PaScaleArchive.refreshUI) PaScaleArchive.refreshUI();
   }
   function paRenderWorkspace() {
     if(window.InjuryList)InjuryList.visit();
@@ -31720,7 +31900,7 @@ var PaTemplates=(function(){
   window.paSheetIdentity=function(){const p=paGetActivePatient();return p?{name:String(p.name||'').trim(),recordNo:String(p.hospNo||'').trim()}:null;};
   var paSheetOwner=null;
   window.paSheetKey=function(){return 'pa53:rehab_treatment_sheet_draft_'+(paSheetOwner||'free');};
-  function paSyncTreatmentSheetWithActivePatient(silent) {
+  function paSyncTreatmentSheetWithActivePatient(silent, forceSync) {
     var p=paGetActivePatient(), owner=p?p.id:'';
     if (paSheetOwner!==owner) {
       paSheetOwner=owner;
@@ -31729,8 +31909,8 @@ var PaTemplates=(function(){
         hospitalName:'XX医院',sheetTitle:'康复治疗记录单',pageNum:1,
         patient:{dept:getSavedDeptPreference()||'康复医学科一病区'},items:[],signatures:{}});
       renderSheetCategoryFilter();renderSheetMappingCards();updateSavedSheetsCount();
-      if(draft&&silent)return;
-    }else if(silent)return;
+      if(draft&&silent&&!forceSync)return;
+    }else if(silent&&!forceSync)return;
     if(!p){if(!silent)paToast('请先选择在院患者');return;}
     var bedClean = String(p.bed || '').replace(/床\s*$/, '').trim();
     var dxArr = [];
@@ -31764,6 +31944,7 @@ var PaTemplates=(function(){
       clearScaleTarget();renderAllScales();
       if(p)paHighlightScales(p);
       else {highlightCaseScales('general','通用');filterScales();}
+      if(typeof PaScaleArchive!=='undefined'&&PaScaleArchive.refreshUI) PaScaleArchive.refreshUI();
       return;
     }
     if (!mc) {
@@ -32218,7 +32399,7 @@ var PaTemplates=(function(){
   }
 
   // ============================================================================
-  // ICD-10 诊断编码合规校验引擎（本机核定库 + 康复专科 228 条 CHS-DRG + 93 条康复库 + 130+ 国临版 2.0 + 智能去侧别/去括号/模式匹配）
+  // ICD-10 诊断编码合规校验引擎（本机核定库 + 自定义导入 CHS-DRG + 93 条康复库 + 130+ 国临版 2.0 + 智能去侧别/去括号/模式匹配）
   // ============================================================================
   var PA_CUSTOM_ICD_KEY = 'pa53:custom_icd_map_v1';
 
@@ -32291,7 +32472,12 @@ var PaTemplates=(function(){
     ['K59.200', '神经源性肠功能障碍'], ['K59.000', '便秘'],
     ['N18.900', '慢性肾脏病'], ['N19.x00', '肾功能不全'], ['R94.500', '肝功能异常'], ['K76.000', '脂肪肝'],
     ['K21.000', '反流性食管炎'], ['K29.500', '慢性胃炎'], ['K92.200', '消化道出血'],
-    ['L89.900', '压疮'], ['L89.900', '压力性损伤'], ['L89.900', '褥疮']
+    ['L89.900', '压疮'], ['L89.900', '压力性损伤'], ['L89.900', '褥疮'],
+    ['S92.000', '跟骨骨折'], ['S83.500x022', '膝关节前十字韧带损伤'], ['S83.500x022', '前交叉韧带损伤'],
+    ['S83.500x023', '后交叉韧带损伤'], ['M23.308', '半月板损伤'], ['M65.907', '踝关节滑膜炎'],
+    ['M65.906', '膝关节滑膜炎'], ['D16.200', '下肢长骨良性肿瘤'], ['D16.200x002', '胫骨良性肿瘤'],
+    ['C40.200', '下肢长骨恶性肿瘤'], ['D48.000', '骨和关节软骨动态未定肿瘤'], ['D48.000', '骨肿瘤'],
+    ['Z85.800', '骨恶性肿瘤个人史/术后'], ['Z98.800x611', '骨肿瘤切除术后']
   ];
 
   var PA_COLLOQUIAL_FIX = [
@@ -32365,7 +32551,7 @@ var PaTemplates=(function(){
     var drgList = (typeof HOSPITAL_DRG_DATA !== 'undefined' && Array.isArray(HOSPITAL_DRG_DATA)) ? HOSPITAL_DRG_DATA : [];
     var dictList = (typeof UNIFIED_KNOWLEDGE !== 'undefined' && Array.isArray(UNIFIED_KNOWLEDGE.dictionary)) ? UNIFIED_KNOWLEDGE.dictionary : [];
 
-    // 3. 精确匹配康复专科 228 条 CHS-DRG 编码库
+    // 3. 精确匹配自定义导入 CHS-DRG 编码库
     for (var i = 0; i < drgList.length; i++) {
       var row = drgList[i];
       var icdCode = row[3], icdName = row[4], rw = row[2];
@@ -32491,11 +32677,13 @@ var PaTemplates=(function(){
       { re: /高血压.*2级|高血压.*Ⅱ级/, code: 'I10.x04', stdName: '高血压2级', note: '国临版 2.0 高血压2级编码' },
       { re: /高血压.*1级|高血压.*Ⅰ级/, code: 'I10.x03', stdName: '高血压1级', note: '国临版 2.0 高血压1级编码' },
       { re: /压疮|压力性损伤|褥疮/, code: 'L89.900', stdName: '压疮', note: '国临版 2.0 压疮编码（按部位分期可细化至 L89.1–L89.3）', isRef: true },
+      { re: /骨肿瘤.*术后/, code: 'Z98.800x611', stdName: '骨肿瘤切除术后', note: '国临版 2.0 骨肿瘤术后参考码（如明确良/恶性可点选 D16.2/C40.2）', isRef: true },
+      { re: /骨肿瘤/, code: 'D48.000', stdName: '骨和关节软骨动态未定肿瘤', note: '国临版 2.0 骨肿瘤参考码（请按病理核选良性 D16 / 恶性 C40）', isRef: true },
       { re: /手术后恢复期|术后恢复期/, code: 'Z54.000', stdName: '手术后恢复期', rw: 0.90, note: '医院 DRG 手术后恢复期编码', isRef: true },
-      { re: /术后$/, code: 'Z98.800', stdName: '手术后状态', note: '国临版 2.0 手术后状态通用参考码（点击可按医院 HIS 细化具体术后编码）', isRef: true }
+      { re: /术后[）)]?$/, code: 'Z98.800', stdName: '手术后状态', note: '国临版 2.0 手术后状态通用参考码（点击可按医院 HIS 细化具体术后编码）', isRef: true }
     ];
     for (var r = 0; r < patternRules.length; r++) {
-      if (patternRules[r].re.test(dNoParen)) {
+      if (patternRules[r].re.test(d) || patternRules[r].re.test(dNoParen)) {
         return {
           status: patternRules[r].isRef ? 'ref' : 'ok',
           code: patternRules[r].code,
@@ -32543,38 +32731,562 @@ var PaTemplates=(function(){
     return pool.slice(0, 5);
   }
 
+  // ---------- 全量 ICD-10 诊断与编码点选弹窗 + 拖拽换序/增删诊断 ----------
+  var paIcdCatalogCache = null;
+  var paIcdPickerState = { mode: 'code', dxIndex: -1, origText: '', src: 'all' };
+  var paDxDragFrom = -1;
+
+  function paGetAllIcdCatalog() {
+    if (paIcdCatalogCache) return paIcdCatalogCache;
+    // 先按 ICD 编码聚合自定义导入 DRG 数据：同一编码因合并症/主要操作不同可入不同 DRG 组并有不同 RW
+    var drgByCode = Object.create(null);
+    if (typeof HOSPITAL_DRG_DATA !== 'undefined' && Array.isArray(HOSPITAL_DRG_DATA)) {
+      HOSPITAL_DRG_DATA.forEach(function (r) {
+        var code = String(r[3] || '').trim();
+        var name = String(r[4] || '').trim();
+        var drgCode = String(r[0] || '').trim();
+        var drgName = String(r[1] || '').trim();
+        var rw = parseFloat(r[2]);
+        var proc = String(r[6] || '').trim();
+        var cat = String(r[7] || '').trim();
+        if (!code) return;
+        if (!drgByCode[code]) drgByCode[code] = { groups: [], names: [], rws: [] };
+        var bucket = drgByCode[code];
+        if (name && bucket.names.indexOf(name) === -1) bucket.names.push(name);
+        if (!isNaN(rw) && bucket.rws.indexOf(rw) === -1) bucket.rws.push(rw);
+        if (!bucket.groups.some(function (g) { return g.drgCode === drgCode && g.rw === rw; })) {
+          bucket.groups.push({ drgCode: drgCode, drgName: drgName, rw: isNaN(rw) ? null : rw, proc: proc, cat: cat });
+        }
+      });
+      Object.keys(drgByCode).forEach(function (c) {
+        drgByCode[c].rws.sort(function (a, b) { return a - b; });
+        drgByCode[c].groups.sort(function (a, b) { return (b.rw || 0) - (a.rw || 0); });
+      });
+    }
+
+    var list = [];
+    var seen = Object.create(null);
+    function add(code, name, srcKey, srcLabel, rw, drgCode, cat, drgName, proc) {
+      var c = String(code || '').trim(), n = String(name || '').trim();
+      if (!c || !n) return;
+      var k = c + '|' + n;
+      if (seen[k]) return;
+      seen[k] = 1;
+      var py = (typeof PaLookupCore !== 'undefined' && typeof PaLookupCore.letters === 'function') ? PaLookupCore.letters(n) : '';
+      var bucket = drgByCode[c] || null;
+      var rws = bucket ? bucket.rws : (rw !== undefined && rw !== null && !isNaN(Number(rw)) ? [Number(rw)] : []);
+      var rwMin = rws.length ? rws[0] : null;
+      var rwMax = rws.length ? rws[rws.length - 1] : null;
+      var multiRw = rws.length > 1;
+      var drgSummary = bucket && bucket.groups.length
+        ? bucket.groups.slice(0, 3).map(function (g) { return g.drgCode + (g.rw !== null ? '(' + g.rw.toFixed(2) + ')' : ''); }).join(' / ')
+        : (drgCode || '');
+      list.push({
+        code: c,
+        name: n,
+        srcKey: srcKey,
+        srcLabel: srcLabel,
+        rw: rwMax,
+        rwMin: rwMin,
+        rwMax: rwMax,
+        multiRw: multiRw,
+        drgCode: drgCode || (bucket && bucket.groups[0] ? bucket.groups[0].drgCode : ''),
+        drgName: drgName || (bucket && bucket.groups[0] ? bucket.groups[0].drgName : ''),
+        drgSummary: drgSummary,
+        codeNames: bucket ? bucket.names : [n],
+        proc: proc || '',
+        cat: cat || (bucket && bucket.groups[0] ? bucket.groups[0].cat : ''),
+        search: (c + ' ' + n + ' ' + py + ' ' + (drgCode || '') + ' ' + drgSummary + ' ' + (cat || '')).toLowerCase()
+      });
+    }
+    if (typeof HOSPITAL_DRG_DATA !== 'undefined' && Array.isArray(HOSPITAL_DRG_DATA)) {
+      // 同 code+name 优先保留高权重记录，避免 ZM01B 低权组覆盖高权主组
+      var sortedDrg = HOSPITAL_DRG_DATA.slice().sort(function (a, b) { return (parseFloat(b[2]) || 0) - (parseFloat(a[2]) || 0); });
+      sortedDrg.forEach(function (r) {
+        add(r[3], r[4], 'drg', '医院DRG', r[2], r[0], r[7], r[1], r[6]);
+      });
+    }
+    if (typeof UNIFIED_KNOWLEDGE !== 'undefined' && Array.isArray(UNIFIED_KNOWLEDGE.dictionary)) {
+      UNIFIED_KNOWLEDGE.dictionary.forEach(function (r) {
+        add(r[0], r[1], 'dict', '康复词典', null, '', '', '', '');
+      });
+    }
+    PA_EXTRA_ICD10.forEach(function (r) {
+      add(r[0], r[1], 'extra', '国临2.0', null, '', '', '', '');
+    });
+    paIcdCatalogCache = list;
+    return list;
+  }
+
+  function paGetPatientDxList(p) {
+    if (!p) return [];
+    var arr = [];
+    if (p.primaryDx && String(p.primaryDx).trim()) arr.push(String(p.primaryDx).trim());
+    if (p.otherDx) {
+      String(p.otherDx).split(/[；;。\n]+/).forEach(function (s) {
+        var t = s.trim();
+        if (t) arr.push(t);
+      });
+    }
+    return arr;
+  }
+
+  async function paApplyDiagnosisList(nextList, toastMsg) {
+    var p = paEditPatient();
+    if (!p || p.status === 'out') return false;
+    if (paScChanged || paProfileDirty) {
+      paToast('请先保存档案或首程中的修改');
+      return false;
+    }
+    var cleaned = (nextList || []).map(function (s) { return String(s || '').trim(); }).filter(Boolean);
+    if (!cleaned.length) {
+      paToast('至少保留一条主要诊断');
+      return false;
+    }
+    var prevPrimary = p.primaryDx || '';
+    p.primaryDx = cleaned[0];
+    p.otherDx = cleaned.slice(1).join('；');
+    if (p.rawShoucheng) {
+      p.rawShoucheng = paSyncDiagnosisIntoRawShoucheng(p.rawShoucheng, p.primaryDx, p.otherDx);
+    }
+    p.updatedAt = new Date().toISOString();
+    if (!await paSaveStore(p)) return false;
+    // 全量刷新：左侧患者列表、顶部诊断/CMI/院内费用与床日统计、高 CMI 建议、概览诊断与量表、每日病程头部、治疗单同步
+    paRenderSidebar();
+    paRenderWorkspace();
+    paRenderDailyViewChrome();
+    paSyncTreatmentSheetWithActivePatient(true, true);
+    if (typeof TreatmentGroups !== 'undefined' && typeof TreatmentGroups.updateCostBar === 'function') {
+      TreatmentGroups.updateCostBar();
+    }
+    if (toastMsg) {
+      paToast(toastMsg + (prevPrimary !== p.primaryDx ? '（已同步更新费用/CMI/床日统计）' : ''));
+    }
+    return true;
+  }
+
+  function paOpenIcdPicker(opts) {
+    var dlg = byId('paIcdPickerDialog');
+    if (!dlg) return;
+    paIcdPickerState = {
+      mode: opts.mode || 'code',
+      dxIndex: typeof opts.dxIndex === 'number' ? opts.dxIndex : -1,
+      origText: String(opts.origText || '').trim(),
+      src: 'all'
+    };
+    var titleEl = byId('paIcdPickerTitle');
+    var subEl = byId('paIcdPickerSub');
+    var editWrap = byId('paIcdDxEditWrap');
+    var nameInp = byId('paIcdCustomNameInput');
+    var codeWrap = byId('paIcdCodeManualWrap');
+    var codeInp = byId('paIcdCustomCodeInput');
+    var searchInp = byId('paIcdSearchInput');
+
+    if (paIcdPickerState.mode === 'code') {
+      titleEl.textContent = '🏷️ 为「' + paIcdPickerState.origText + '」点选核定 ICD-10 编码';
+      subEl.textContent = '直接鼠标点击下方任意候选条目即可绑定编码（自动永久记住），无需手打数字';
+      editWrap.hidden = true;
+      codeWrap.hidden = false;
+      var curMap = paGetCustomIcdMap();
+      codeInp.value = curMap[paIcdPickerState.origText] || '';
+      searchInp.value = paNormIcdKey(paIcdPickerState.origText) || paIcdPickerState.origText;
+    } else if (paIcdPickerState.mode === 'add') {
+      titleEl.textContent = '➕ 从全量 ICD-10 诊断库添加临床诊断';
+      subEl.textContent = '直接点击条目即可添加到患者诊断列表，或先在上方输入自定义诊断文字保存';
+      editWrap.hidden = false;
+      codeWrap.hidden = true;
+      nameInp.value = '';
+      searchInp.value = '';
+    } else {
+      titleEl.textContent = '✏️ 修改诊断（第 ' + (paIcdPickerState.dxIndex + 1) + ' 诊断）';
+      subEl.textContent = '可直接点击下方全量 ICD-10 库中的标准诊断替换，或在上方手动修改文字保存';
+      editWrap.hidden = false;
+      codeWrap.hidden = true;
+      nameInp.value = paIcdPickerState.origText;
+      searchInp.value = paNormIcdKey(paIcdPickerState.origText) || paIcdPickerState.origText;
+    }
+
+    document.querySelectorAll('#paIcdSrcTabs .pa-icd-src-btn').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.src === 'all');
+    });
+    paRenderIcdPickerList();
+    if (!dlg.open) dlg.showModal();
+    setTimeout(function () {
+      if (searchInp) { searchInp.focus(); searchInp.select(); }
+    }, 30);
+  }
+
+  function paCloseIcdPicker() {
+    var dlg = byId('paIcdPickerDialog');
+    if (dlg && dlg.open) dlg.close();
+  }
+
+  function paSetIcdPickerSrc(src) {
+    paIcdPickerState.src = src || 'all';
+    document.querySelectorAll('#paIcdSrcTabs .pa-icd-src-btn').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.src === paIcdPickerState.src);
+    });
+    paRenderIcdPickerList();
+  }
+
+  function paRenderIcdPickerList() {
+    var listEl = byId('paIcdPickerList');
+    var statsEl = byId('paIcdPickerStats');
+    var recBanner = byId('paIcdRecommendBanner');
+    var searchInp = byId('paIcdSearchInput');
+    if (!listEl) return;
+
+    var allRaw = paGetAllIcdCatalog();
+    var isCodeMode = paIcdPickerState.mode === 'code';
+    var q = String((searchInp && searchInp.value) || '').trim().toLowerCase();
+    var src = paIcdPickerState.src || 'all';
+    var origText = String(paIcdPickerState.origText || '').trim();
+    var baseClean = paNormIcdKey(origText).toLowerCase();
+
+    // 结合高 CMI 规则库与当前诊断核查，计算明确推荐的 ICD 编码 / 诊断名
+    var p = paGetActivePatient();
+    var mc = p ? paGetMatchedCaseObj(p) : null;
+    var highRule = origText ? paMatchHighCmiRule(origText, mc ? mc.category : '') : null;
+    var curIcd = origText ? paCheckDiagnosisIcd10(origText) : null;
+    var recCodes = [];
+    var recNames = [];
+    if (highRule) {
+      String(highRule.recommendedIcd10 || '').split(/[\/、，,\s]+/).forEach(function (c) {
+        var t = c.trim().toUpperCase();
+        if (t && recCodes.indexOf(t) === -1) recCodes.push(t);
+      });
+      String(highRule.recommendedDiagnosis || '').split(/[\/、，,]+/).forEach(function (n) {
+        var t = n.replace(/[（(][^）)]*[）)]/g, '').trim();
+        if (t && recNames.indexOf(t) === -1) recNames.push(t);
+      });
+    }
+    var curCodeUpper = curIcd && curIcd.code ? String(curIcd.code).trim().toUpperCase() : '';
+    var curStdName = curIcd && curIcd.stdName ? String(curIcd.stdName).trim() : '';
+
+    function isHighRecItem(it) {
+      if (!highRule) return false;
+      var cUp = it.code.toUpperCase();
+      if (recCodes.some(function (rc) { return cUp === rc || cUp.indexOf(rc) === 0; })) return true;
+      var nClean = paNormIcdKey(it.name);
+      if (recNames.some(function (rn) { return nClean === paNormIcdKey(rn) || it.name === rn; })) return true;
+      return false;
+    }
+    function isExactMatchItem(it) {
+      if (!origText) return false;
+      var nLow = it.name.toLowerCase();
+      if (nLow === origText.toLowerCase() || (baseClean && paNormIcdKey(it.name).toLowerCase() === baseClean)) return true;
+      if (curCodeUpper && it.code.toUpperCase() === curCodeUpper) return true;
+      return false;
+    }
+    function isCurrentItem(it) {
+      if (!origText) return false;
+      if (isCodeMode) return !!(curCodeUpper && it.code.toUpperCase() === curCodeUpper);
+      return it.name === origText;
+    }
+
+    // 顶部「🌟 推荐参考」说明条
+    if (recBanner) {
+      if (origText && (highRule || (curIcd && curIcd.code))) {
+        var bParts = [];
+        if (highRule) {
+          bParts.push('🌟 <strong>院内推荐【' + paEsc(highRule.category) + '】：</strong>首选「<strong>' + paEsc(highRule.recommendedDiagnosis) + '</strong>」（ICD：<code>' + paEsc(highRule.recommendedIcd10) + '</code>，预期 RW ' + paEsc(highRule.recommendedCmi) + '）');
+        } else if (curIcd && curIcd.code) {
+          bParts.push('⭐ <strong>当前自动匹配：</strong><code>' + paEsc(curIcd.code) + '</code> ' + paEsc(curStdName || origText) + (curIcd.rw ? '（RW ' + curIcd.rw + '）' : ''));
+        }
+        bParts.push('<span style="color:#475569;">注：同一 ICD 编码因伴/不伴严重合并症（MCC/CC）及主要操作不同，在院内可能进入不同 DRG 组而对应不同 RW，已在条目下方注明各分组权重区间。</span>');
+        recBanner.innerHTML = bParts.join('<br>');
+        recBanner.hidden = false;
+      } else {
+        recBanner.hidden = true;
+        recBanner.innerHTML = '';
+      }
+    }
+
+    // 选编码模式下按 ICD 编码去重聚合，避免同一编码重复显示两条不同 RW
+    var pool = allRaw;
+    if (isCodeMode) {
+      var byCode = Object.create(null);
+      var deduped = [];
+      allRaw.forEach(function (it) {
+        if (src !== 'all' && it.srcKey !== src) return;
+        var k = it.code.toUpperCase();
+        if (!byCode[k]) {
+          byCode[k] = Object.assign({}, it, { _allNames: it.codeNames ? it.codeNames.slice() : [it.name] });
+          deduped.push(byCode[k]);
+        } else {
+          var prev = byCode[k];
+          if (prev._allNames.indexOf(it.name) === -1) prev._allNames.push(it.name);
+          // 若当前条目名更贴近原诊断（如精确匹配“骨折术后恢复期”），优先用它做代表标题
+          if (origText && (it.name === origText || paNormIcdKey(it.name) === paNormIcdKey(origText)) && prev.name !== origText) {
+            prev.name = it.name;
+          }
+          if (prev.search.indexOf(it.name.toLowerCase()) === -1) prev.search += ' ' + it.name.toLowerCase();
+        }
+      });
+      pool = deduped;
+    }
+
+    var filtered = pool.filter(function (it) {
+      if (!isCodeMode && src !== 'all' && it.srcKey !== src) return false;
+      if (!q) return true;
+      if (it.search.indexOf(q) !== -1) return true;
+      var qNorm = paNormIcdKey(q).toLowerCase();
+      if (qNorm && it.search.indexOf(qNorm) !== -1) return true;
+      if (qNorm.length >= 2) {
+        var hits = 0;
+        for (var i = 0; i < qNorm.length - 1; i++) {
+          if (it.name.indexOf(qNorm.slice(i, i + 2)) !== -1) hits++;
+        }
+        return hits >= 1;
+      }
+      return false;
+    });
+
+    // 相关度 + 推荐置顶排序
+    filtered.sort(function (a, b) {
+      function score(it) {
+        var s = 0;
+        var nLow = it.name.toLowerCase();
+        var cLow = it.code.toLowerCase();
+        var hiRec = isHighRecItem(it);
+        var exMatch = isExactMatchItem(it);
+        if (hiRec) s += 160;
+        if (exMatch) s += 110;
+        if (q) {
+          if (cLow === q || nLow === q) s += 100;
+          else if (cLow.indexOf(q) === 0 || nLow.indexOf(q) !== -1) s += 60;
+          else {
+            var qn = paNormIcdKey(q).toLowerCase();
+            if (qn && nLow.indexOf(qn) !== -1) s += 55;
+            else if (qn.length >= 2) {
+              for (var i = 0; i < qn.length - 1; i++) {
+                if (it.name.indexOf(qn.slice(i, i + 2)) !== -1) s += 14;
+              }
+            }
+          }
+        } else if (baseClean) {
+          if (nLow.indexOf(baseClean) !== -1) s += 50;
+          else if (baseClean.length >= 2) {
+            for (var j = 0; j < baseClean.length - 1; j++) {
+              if (it.name.indexOf(baseClean.slice(j, j + 2)) !== -1) s += 12;
+            }
+          }
+        }
+        if (it.srcKey === 'drg') s += 8;
+        if (it.rwMax !== null && it.rwMax !== undefined) s += Math.min(8, it.rwMax * 3);
+        return s;
+      }
+      return score(b) - score(a);
+    });
+
+    var limit = 80;
+    var shown = filtered.slice(0, limit);
+    if (statsEl) {
+      statsEl.innerHTML = '<span>共匹配 <strong>' + filtered.length + '</strong> 条' + (isCodeMode ? '不重复 ICD-10 编码' : ' ICD-10 诊断') + '（全库 ' + pool.length + ' 条' + (filtered.length > limit ? '，当前显示前 ' + limit + ' 条' : '') + '）</span>' +
+        '<span>' + (isCodeMode ? '绿色置顶为推荐编码 · 点击条目即刻绑定' : '绿色置顶为推荐诊断 · 点击即选，点「填入微调」可加侧别/术后') + '</span>';
+    }
+
+    if (!shown.length) {
+      listEl.innerHTML = '<div style="text-align:center;color:#64748b;padding:24px 12px;">未找到完全匹配的 ICD 条目，可缩短关键词（如仅搜“骨肿瘤”或“跟骨”），或直接在上方输入框保存自定义内容。</div>';
+      return;
+    }
+
+    listEl.innerHTML = shown.map(function (it, idx) {
+      var hiRec = isHighRecItem(it);
+      var exMatch = !hiRec && isExactMatchItem(it);
+      var isRec = hiRec || (exMatch && idx < 2);
+      var isCur = isCurrentItem(it);
+
+      var recPill = hiRec
+        ? '<span class="pa-icd-rec-pill">🌟 高CMI推荐</span>'
+        : (exMatch && idx < 2 ? '<span class="pa-icd-rec-pill is-match">⭐ 推荐匹配</span>' : '');
+      var curPill = isCur ? '<span class="pa-icd-cur-pill">✓ 当前</span>' : '';
+
+      var rwHtml = '';
+      if (it.multiRw && it.rwMin !== null && it.rwMax !== null) {
+        rwHtml = '<span class="pa-icd-rw-pill is-range" title="同一 ICD 编码按合并症/操作在院内对应多个 DRG 权重组：' + paEsc(it.drgSummary) + '">RW ' + it.rwMin.toFixed(2) + '~' + it.rwMax.toFixed(2) + '</span>';
+      } else if (it.rwMax !== null && it.rwMax !== undefined) {
+        rwHtml = '<span class="pa-icd-rw-pill">RW ' + it.rwMax.toFixed(2) + '</span>';
+      }
+
+      var subParts = [];
+      if (it.multiRw && it.drgSummary) {
+        subParts.push('同码多DRG组（视合并症/操作）：' + it.drgSummary);
+      } else if (it.drgCode) {
+        subParts.push('DRG ' + it.drgCode + (it.cat ? ' · ' + it.cat : ''));
+      } else if (it.cat) {
+        subParts.push(it.cat);
+      }
+      if (isCodeMode && it._allNames && it._allNames.length > 1) {
+        var others = it._allNames.filter(function (x) { return x !== it.name; }).slice(0, 3);
+        if (others.length) subParts.push('同码常见写法：' + others.join('、'));
+      }
+      var sub = subParts.join(' ｜ ');
+
+      var fillBtn = !isCodeMode
+        ? '<span class="pa-icd-fill-btn" role="button" tabindex="0" onclick="event.stopPropagation();paFillDxNameInput(this.dataset.name)" data-name="' + paEsc(it.name) + '">填入微调</span>'
+        : '';
+      return '<button type="button" class="pa-icd-item' + (isRec ? ' is-rec' : (idx < 3 ? ' is-top' : '')) + '" data-code="' + paEsc(it.code) + '" data-name="' + paEsc(it.name) + '" onclick="paSelectIcdPickerItem(this.dataset.code, this.dataset.name)">' +
+        '<span class="pa-icd-code-pill">' + paEsc(it.code) + '</span>' +
+        '<span class="pa-icd-name-col"><div class="pa-icd-name-main">' + paEsc(it.name) + recPill + curPill + '</div>' + (sub ? '<div class="pa-icd-name-sub">' + paEsc(sub) + '</div>' : '') + '</span>' +
+        rwHtml +
+        '<span class="pa-icd-src-pill">' + paEsc(it.srcLabel) + '</span>' +
+        fillBtn +
+      '</button>';
+    }).join('');
+    listEl.scrollTop = 0;
+  }
+
+  function paFillDxNameInput(name) {
+    var inp = byId('paIcdCustomNameInput');
+    if (inp) {
+      inp.value = name || '';
+      inp.focus();
+    }
+  }
+
+  async function paSelectIcdPickerItem(code, name) {
+    if (paIcdPickerState.mode === 'code') {
+      var map = paGetCustomIcdMap();
+      map[paIcdPickerState.origText] = code;
+      paSaveCustomIcdMap(map);
+      paCloseIcdPicker();
+      paRenderWorkspace();
+      paToast('✅ 已为「' + paIcdPickerState.origText + '」核定 ICD-10 编码：' + code);
+      return;
+    }
+    var p = paGetActivePatient();
+    if (!p || p.status === 'out') { paCloseIcdPicker(); return; }
+    var list = paGetPatientDxList(p);
+    if (paIcdPickerState.mode === 'add') {
+      list.push(name);
+      paCloseIcdPicker();
+      await paApplyDiagnosisList(list, '✅ 已添加诊断「' + name + '」');
+    } else if (paIcdPickerState.dxIndex >= 0 && paIcdPickerState.dxIndex < list.length) {
+      list[paIcdPickerState.dxIndex] = name;
+      paCloseIcdPicker();
+      await paApplyDiagnosisList(list, '✅ 已更新诊断为「' + name + '」');
+    }
+  }
+
+  async function paSaveManualDxName() {
+    var inp = byId('paIcdCustomNameInput');
+    var val = String((inp && inp.value) || '').trim();
+    if (!val) { paToast('请输入诊断名称'); return; }
+    var p = paGetActivePatient();
+    if (!p || p.status === 'out') { paCloseIcdPicker(); return; }
+    var list = paGetPatientDxList(p);
+    if (paIcdPickerState.mode === 'add') {
+      list.push(val);
+      paCloseIcdPicker();
+      await paApplyDiagnosisList(list, '✅ 已添加诊断「' + val + '」');
+    } else if (paIcdPickerState.dxIndex >= 0 && paIcdPickerState.dxIndex < list.length) {
+      list[paIcdPickerState.dxIndex] = val;
+      paCloseIcdPicker();
+      await paApplyDiagnosisList(list, '✅ 已修改诊断为「' + val + '」');
+    }
+  }
+
+  function paSaveManualIcdCode() {
+    var inp = byId('paIcdCustomCodeInput');
+    var code = String((inp && inp.value) || '').trim();
+    if (!code) { paClearManualIcdCode(); return; }
+    var map = paGetCustomIcdMap();
+    map[paIcdPickerState.origText] = code;
+    paSaveCustomIcdMap(map);
+    paCloseIcdPicker();
+    paRenderWorkspace();
+    paToast('✅ 已为「' + paIcdPickerState.origText + '」核定 ICD-10 编码：' + code);
+  }
+
+  function paClearManualIcdCode() {
+    var map = paGetCustomIcdMap();
+    delete map[paIcdPickerState.origText];
+    paSaveCustomIcdMap(map);
+    paCloseIcdPicker();
+    paRenderWorkspace();
+    paToast('已清除「' + paIcdPickerState.origText + '」的手工编码，恢复自动匹配');
+  }
+
   function paEditCustomIcd(diagText) {
     var d = String(diagText || '').trim();
     if (!d) return;
-    var map = paGetCustomIcdMap();
-    var current = map[d] || '';
-    var cands = paSuggestIcdCandidates(d);
-    var hintLines = ['为诊断「' + d + '」核定院内 HIS ICD-10 编码（保存后对本机所有同诊断自动生效，留空则恢复自动匹配）：'];
-    if (cands.length) {
-      hintLines.push('');
-      hintLines.push('相近参考候选：');
-      cands.forEach(function (c, idx) {
-        hintLines.push((idx + 1) + '. ' + c.code + '  ' + c.name + '（' + c.src + '）');
-      });
-      hintLines.push('可直接输入编码（如 ' + cands[0].code + '），或输入序号 1~' + cands.length + ' 快速选用：');
+    paOpenIcdPicker({ mode: 'code', origText: d });
+  }
+
+  function paOpenDxPicker(idx) {
+    var p = paGetActivePatient();
+    if (!p || p.status === 'out') return;
+    var list = paGetPatientDxList(p);
+    if (idx < 0 || idx >= list.length) return;
+    paOpenIcdPicker({ mode: 'edit', dxIndex: idx, origText: list[idx] });
+  }
+
+  function paAddDiagnosis() {
+    var p = paGetActivePatient();
+    if (!p || p.status === 'out') return;
+    paOpenIcdPicker({ mode: 'add', dxIndex: -1, origText: '' });
+  }
+
+  async function paRemoveDiagnosis(idx) {
+    var p = paGetActivePatient();
+    if (!p || p.status === 'out') return;
+    var list = paGetPatientDxList(p);
+    if (list.length <= 1) { paToast('至少保留一条第一诊断'); return; }
+    if (idx < 0 || idx >= list.length) return;
+    var removed = list.splice(idx, 1)[0];
+    await paApplyDiagnosisList(list, '已移除诊断「' + removed + '」');
+  }
+
+  async function paPromoteDiagnosis(idx) {
+    var p = paGetActivePatient();
+    if (!p || p.status === 'out') return;
+    var list = paGetPatientDxList(p);
+    if (idx <= 0 || idx >= list.length) return;
+    var item = list.splice(idx, 1)[0];
+    list.unshift(item);
+    await paApplyDiagnosisList(list, '✅ 已将「' + item + '」切换为第一诊断');
+  }
+
+  function paDxDragStart(e, idx) {
+    paDxDragFrom = idx;
+    if (e.dataTransfer) {
+      e.dataTransfer.effectAllowed = 'move';
+      try { e.dataTransfer.setData('text/plain', String(idx)); } catch (err) {}
     }
-    var val = window.prompt(hintLines.join('\n'), current || (cands[0] ? cands[0].code : ''));
-    if (val === null) return;
-    val = String(val).trim();
-    if (/^[1-5]$/.test(val) && cands[Number(val) - 1]) {
-      val = cands[Number(val) - 1].code;
-    }
-    if (!val) {
-      delete map[d];
-      paSaveCustomIcdMap(map);
-      paRenderWorkspace();
-      paToast('已清除「' + d + '」的手工编码，恢复自动匹配');
-      return;
-    }
-    map[d] = val;
-    paSaveCustomIcdMap(map);
-    paRenderWorkspace();
-    paToast('✅ 已为「' + d + '」核定 ICD-10 编码：' + val);
+    if (e.currentTarget) e.currentTarget.classList.add('is-dragging');
+  }
+
+  function paDxDragOver(e) {
+    e.preventDefault();
+    if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+    if (e.currentTarget) e.currentTarget.classList.add('is-drag-over');
+  }
+
+  function paDxDragLeave(e) {
+    if (e.currentTarget) e.currentTarget.classList.remove('is-drag-over');
+  }
+
+  async function paDxDrop(e, targetIdx) {
+    e.preventDefault();
+    if (e.currentTarget) e.currentTarget.classList.remove('is-drag-over');
+    var fromIdx = paDxDragFrom;
+    paDxDragFrom = -1;
+    if (fromIdx < 0 || fromIdx === targetIdx) return;
+    var p = paGetActivePatient();
+    if (!p || p.status === 'out') return;
+    var list = paGetPatientDxList(p);
+    if (fromIdx >= list.length || targetIdx >= list.length) return;
+    var moved = list.splice(fromIdx, 1)[0];
+    list.splice(targetIdx, 0, moved);
+    await paApplyDiagnosisList(list, targetIdx === 0 ? ('✅ 已拖至首位，第一诊断切换为「' + moved + '」') : ('✅ 已调整「' + moved + '」诊断顺序'));
+  }
+
+  function paDxDragEnd(e) {
+    paDxDragFrom = -1;
+    document.querySelectorAll('.pa-dx-row.is-dragging, .pa-dx-row.is-drag-over').forEach(function (el) {
+      el.classList.remove('is-dragging', 'is-drag-over');
+    });
   }
 
   async function paQuickFixIcdDiag(oldDiag, newDiag) {
@@ -32741,41 +33453,62 @@ var PaTemplates=(function(){
       (p.status === 'out' ? '<span class="pa-chip pa-chip-orange">🏁 已出院：' + paEsc(p.dischargeDate || '--') + '（' + paEsc(p.dischargeOutcome || '') + '）</span>' : '') +
     '</div>');
 
-    // 逐条渲染诊断 + ICD-10 编码合规核查标签
+    // 逐条渲染诊断 + 可点击从全量 ICD 库修改 + 可拖拽排序切换首诊断 + 点击直接点选 ICD-10 编码
     var dxRenderItems = [];
-    if (p.primaryDx) dxRenderItems.push({ label: '第一诊断', text: p.primaryDx.trim(), isPrimary: true });
+    if (p.primaryDx) dxRenderItems.push({ label: '第一诊断', text: p.primaryDx.trim(), isPrimary: true, idx: 0 });
     if (p.otherDx) {
-      p.otherDx.split(/[；;。\n]+/).forEach(function (d, idx) {
+      p.otherDx.split(/[；;。\n]+/).forEach(function (d) {
         var s = d.trim();
-        if (s) dxRenderItems.push({ label: '诊断 ' + (idx + 2), text: s, isPrimary: false });
+        if (s) dxRenderItems.push({ label: '诊断 ' + (dxRenderItems.length + 1), text: s, isPrimary: false, idx: dxRenderItems.length });
       });
     }
+    var canEditDx = p.status !== 'out';
     var dxListHtml = dxRenderItems.map(function (item) {
       var icd = paCheckDiagnosisIcd10(item.text);
       var badge = '';
       if (icd.status === 'ok') {
-        badge = '<button type="button" data-dx="' + paEsc(item.text) + '" onclick="paEditCustomIcd(this.dataset.dx)" style="background:#dcfce7;color:#166534;border:1px solid #86efac;font-size:11px;font-weight:700;padding:1px 7px;border-radius:10px;margin-left:6px;cursor:pointer;" title="' + paEsc(icd.note) + '（点击可按医院 HIS 核定修改）">✅ ICD: ' + paEsc(icd.code) + (icd.rw ? ' · RW ' + icd.rw : '') + (icd.isCustom ? ' · 已核定' : '') + '</button>';
+        badge = '<button type="button" data-dx="' + paEsc(item.text) + '" onclick="paEditCustomIcd(this.dataset.dx)" style="background:#dcfce7;color:#166534;border:1px solid #86efac;font-size:11px;font-weight:700;padding:1px 7px;border-radius:10px;cursor:pointer;" title="' + paEsc(icd.note) + '（点击直接点选更改编码）">✅ ICD: ' + paEsc(icd.code) + (icd.rw ? ' · RW ' + icd.rw : '') + (icd.isCustom ? ' · 已核定' : '') + '</button>';
       } else if (icd.status === 'ref') {
-        badge = '<button type="button" data-dx="' + paEsc(item.text) + '" onclick="paEditCustomIcd(this.dataset.dx)" style="background:#e0f2fe;color:#075985;border:1px solid #7dd3fc;font-size:11px;font-weight:700;padding:1px 7px;border-radius:10px;margin-left:6px;cursor:pointer;" title="' + paEsc(icd.note) + '（点击可按医院 HIS 核定细化）">📌 参考ICD: ' + paEsc(icd.code) + (icd.rw ? ' · RW ' + icd.rw : '') + '</button>';
+        badge = '<button type="button" data-dx="' + paEsc(item.text) + '" onclick="paEditCustomIcd(this.dataset.dx)" style="background:#e0f2fe;color:#075985;border:1px solid #7dd3fc;font-size:11px;font-weight:700;padding:1px 7px;border-radius:10px;cursor:pointer;" title="' + paEsc(icd.note) + '（点击直接点选细化编码）">📌 参考ICD: ' + paEsc(icd.code) + (icd.rw ? ' · RW ' + icd.rw : '') + '</button>';
       } else if (icd.status === 'warn') {
-        var fixBtn = icd.canQuickFix && p.status!=='out'
+        var fixBtn = icd.canQuickFix && canEditDx
           ? ' <button type="button" class="pa-adopt-btn" style="font-size:11px;padding:0 5px;" data-old="' + paEsc(item.text) + '" data-new="' + paEsc(icd.stdName) + '" onclick="paQuickFixIcdDiag(this.dataset.old,this.dataset.new)">✨ 改为「' + paEsc(icd.stdName) + '」</button>'
           : '';
-        badge = '<span style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;font-size:11px;font-weight:700;padding:1px 6px;border-radius:10px;margin-left:6px;" title="' + paEsc(icd.note) + '">⚠️ ' + paEsc(icd.code) + '（' + paEsc(icd.note) + '）</span>' + fixBtn;
+        badge = '<button type="button" data-dx="' + paEsc(item.text) + '" onclick="paEditCustomIcd(this.dataset.dx)" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;font-size:11px;font-weight:700;padding:1px 6px;border-radius:10px;cursor:pointer;" title="' + paEsc(icd.note) + '">⚠️ ' + paEsc(icd.code) + '</button>' + fixBtn;
       } else {
-        badge = '<button type="button" data-dx="' + paEsc(item.text) + '" onclick="paEditCustomIcd(this.dataset.dx)" style="background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;font-size:11px;font-weight:600;padding:1px 7px;border-radius:10px;margin-left:6px;cursor:pointer;" title="' + paEsc(icd.note) + '">❓ ICD待核对 ✎</button>';
+        badge = '<button type="button" data-dx="' + paEsc(item.text) + '" onclick="paEditCustomIcd(this.dataset.dx)" style="background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;font-size:11px;font-weight:600;padding:1px 7px;border-radius:10px;cursor:pointer;" title="' + paEsc(icd.note) + '">❓ ICD待核对 ✎</button>';
       }
-      return '<div style="margin-bottom:4px;">' +
-        '<span style="color:#64748b;font-size:12px;font-weight:700;">' + item.label + '：</span>' +
-        '<span style="' + (item.isPrimary ? 'color:#0369a1;font-weight:800;' : 'color:#1e293b;font-weight:600;') + '">' + paEsc(item.text) + '</span>' +
+      var dragAttrs = canEditDx
+        ? ' draggable="true" ondragstart="paDxDragStart(event,' + item.idx + ')" ondragover="paDxDragOver(event)" ondragleave="paDxDragLeave(event)" ondrop="paDxDrop(event,' + item.idx + ')" ondragend="paDxDragEnd(event)"'
+        : '';
+      var handleHtml = canEditDx ? '<span class="pa-dx-handle" title="按住上下拖动调整顺序（拖到第 1 位切换第一诊断）">⋮⋮</span>' : '';
+      var nameHtml = canEditDx
+        ? '<button type="button" class="pa-dx-name-btn" onclick="paOpenDxPicker(' + item.idx + ')" title="点击从全量 ICD-10 诊断库选择替换或手动修改">' + paEsc(item.text) + '<span class="pa-dx-edit-ico">✎</span></button>'
+        : '<span style="' + (item.isPrimary ? 'color:#0369a1;font-weight:800;' : 'color:#1e293b;font-weight:600;') + '">' + paEsc(item.text) + '</span>';
+      var opsHtml = canEditDx
+        ? '<span class="pa-dx-ops">' +
+            (!item.isPrimary ? '<button type="button" class="pa-dx-op-btn" onclick="paPromoteDiagnosis(' + item.idx + ')" title="设为第一诊断（同步重算费用、CMI 与床日参考）">⬆ 设首诊</button>' : '') +
+            (dxRenderItems.length > 1 ? '<button type="button" class="pa-dx-op-btn is-del" onclick="paRemoveDiagnosis(' + item.idx + ')" title="删除该诊断">✕</button>' : '') +
+          '</span>'
+        : '';
+      return '<div class="pa-dx-row' + (item.isPrimary ? ' is-primary' : '') + '" data-dx-idx="' + item.idx + '"' + dragAttrs + '>' +
+        handleHtml +
+        '<span class="pa-dx-rank">' + item.label + '</span>' +
+        nameHtml +
         badge +
+        opsHtml +
       '</div>';
     }).join('');
 
     rows.push('<div style="margin-bottom:10px; padding:8px 10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px;">' +
-      '<div style="font-weight:800; color:#0f172a; font-size:13px; margin-bottom:5px;">🏷️ 临床诊断与 ICD-10 编码合规核查</div>' +
-      (dxListHtml || '<div style="color:#94a3b8;">尚未填写诊断</div>') +
-
+      '<div class="pa-dx-card-head">' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+          '<span style="font-weight:800; color:#0f172a; font-size:13px;">🏷️ 临床诊断与 ICD-10 编码合规核查</span>' +
+          (canEditDx ? '<span class="pa-dx-card-tip">点诊断名改病名 · 点编码选ICD · 拖 ⋮⋮ 切换首诊断</span>' : '') +
+        '</div>' +
+        (canEditDx ? '<button type="button" class="btn btn-default btn-xs" style="color:#0369a1;border-color:#7dd3fc;font-weight:700;" onclick="paAddDiagnosis()">＋ 添加诊断</button>' : '') +
+      '</div>' +
+      '<div class="pa-dx-list">' + (dxListHtml || '<div style="color:#94a3b8;">尚未填写诊断，点击右上角「＋ 添加诊断」添加</div>') + '</div>' +
     '</div>');
 
     rows.push('<div style="margin-bottom:8px;"><strong>入院主诉：</strong>' + paEsc(p.chiefComplaint || '未填写') + '</div>');
@@ -32794,6 +33527,28 @@ var PaTemplates=(function(){
       '<div style="font-weight:700; color:#0f172a; margin-bottom:4px;">📊 入院常规评定</div>' +
       '<div style="font-size:13px; color:#334155;">' + paEsc(evalBadges.join(' ｜ ')) + '</div>' +
     '</div>');
+
+    if (Array.isArray(p.scaleHistory) && p.scaleHistory.length) {
+      var shList = (typeof PaScaleArchive !== 'undefined' && PaScaleArchive.sortedHistory)
+        ? PaScaleArchive.sortedHistory(p)
+        : p.scaleHistory;
+      var shRows = shList.slice(0, 6).map(function (r) {
+        return '<div class="pa-overview-scale-row">' +
+          '<div style="flex:1;min-width:160px;"><strong>' + paEsc(r.scaleName || '') + '</strong> <span style="color:#64748b;font-size:11.5px;">(' + paEsc((r.date || '') + ' ' + (r.stage || '')) + ')</span>：' + paEsc(String(r.headline || r.detail || '').slice(0, 48)) + '</div>' +
+          '<div style="display:flex;gap:4px;flex-shrink:0;">' +
+            '<button type="button" class="btn btn-default btn-xs" style="color:#0369a1;border-color:#7dd3fc;" onclick="PaScaleArchive.reEvaluateFromArchive(\'' + paEsc(r.id) + '\')">🔄 复评</button>' +
+            (p.status !== 'out' ? '<button type="button" class="btn btn-default btn-xs" onclick="PaScaleArchive.writeRecordToNote(\'' + paEsc(r.id) + '\')">✍️ 记入病程</button>' : '') +
+          '</div>' +
+        '</div>';
+      }).join('');
+      rows.push('<div class="pa-overview-scale-box">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">' +
+          '<strong style="color:#0369a1;font-size:13px;">📈 已保存专科量表档案（共 ' + shList.length + ' 份）</strong>' +
+          '<button type="button" class="btn btn-default btn-xs" onclick="switchTab(\'tab-scales\')">管理/新增 ›</button>' +
+        '</div>' +
+        shRows +
+      '</div>');
+    }
 
     if (p.baselineExam) {
       rows.push('<div style="margin-bottom:8px;"><strong>入院专科查体基线：</strong><div style="color:#334155; font-size:13px; margin-top:2px;">' + paEsc(p.baselineExam) + '</div></div>');
@@ -32840,12 +33595,10 @@ var PaTemplates=(function(){
         dcBody.textContent = p.dischargeSummary || '已归档出院，暂未保存出院小结正文。可点击右上角「查看/重导出院小结」补填生成。';
       } else {
         if (dcTitle) dcTitle.textContent = '🏁 出院准备与归档管理';
-        var plannedDays = parseInt(p.plannedDays, 10) || ((p.payMode || 'per_diem') === 'per_diem' ? 21 : 14);
-        var remainDays = plannedDays - hospDays;
         var qcInfo = (typeof ChartQC !== 'undefined') ? ChartQC.audit(p, null) : null;
         if (dcMeta) {
-          dcMeta.textContent = remainDays <= 0 ? ('已达预计住院日（' + hospDays + '/' + plannedDays + ' 天）') : ('住院第 ' + hospDays + '/' + plannedDays + ' 天（余 ' + remainDays + ' 天）');
-          dcMeta.className = 'pa-chip ' + (remainDays <= 0 ? 'pa-chip-red' : (remainDays <= 2 ? 'pa-chip-orange' : 'pa-chip-green'));
+          dcMeta.textContent = '住院第 ' + hospDays + ' 天';
+          dcMeta.className = 'pa-chip pa-chip-green';
         }
         if (btnCopyDc) btnCopyDc.style.display = 'none';
         if (btnDc) btnDc.textContent = '🏁 办理出院';
@@ -32853,7 +33606,6 @@ var PaTemplates=(function(){
         var lines = [
           '• 首次病程：' + (p.rawShoucheng && p.rawShoucheng.trim() ? '✅ 已保存' : '⚠️ 待补录（建议先完成首程再办理出院）'),
           '• 病程记录：已保存 ' + notes.length + ' 篇' + (latestNote ? ('（末次 ' + paFormatDateTimeDisplay(latestNote.datetime) + '）') : '（尚未记录日常病程）'),
-          '• 住院周期：' + hospDays + ' / 预计 ' + plannedDays + ' 天' + (remainDays <= 0 ? '（已达预计天数，可评估出院）' : '') + (p.hospCost !== '' && p.hospCost !== undefined ? ('　｜　当前费用：¥' + Math.round(parseFloat(p.hospCost) || 0)) : ''),
           '• 全病程督查质控：' + (qcInfo ? (qcInfo.grade + ' ' + qcInfo.score + ' 分（' + (qcInfo.counts.veto ? qcInfo.counts.veto + ' 否决 / ' : '') + qcInfo.counts.deduct + ' 扣分 / ' + qcInfo.counts.warn + ' 提醒）') : '请进入「每日病程」查看')
         ];
         dcBody.textContent = lines.join('\n') + '\n点击右上角「办理出院」可自动汇总出院小结、归档至已出院并下载完整 .docx 病历文档。';
@@ -33263,104 +34015,79 @@ var PaTemplates=(function(){
   }
 
   // ============================================================================
-  // 核心功能五：住院费用 / 按床日付费 / 出院时间监控 + 连续病历浏览 + 4大专科示范库
+  // 核心功能五：住院费用（按第一诊断自动匹配的院内真实均次 / 平均住院日 / 本地床日只读参考）
   // ============================================================================
+  function paLookupHefeiBedDay(p) {
+    return null;
+  }
+
+  function paClassifyHistoryCategory(dxRaw) {
+    var d = String(dxRaw || '').trim();
+    if (!d) return '';
+    if (/偏瘫|截瘫|四肢瘫|单瘫/.test(d)) return '截瘫/四肢瘫痪';
+    if (/脊髓损伤|脊髓炎|脊髓病变|脊髓空洞|脊髓压迫|脊髓震荡|马尾/.test(d)) return '脊髓疾病';
+    if (/(?:脑血管病|脑梗死|脑出血|脑卒中|脑外伤|颅脑损伤).*(?:恢复期|后遗症)|阿尔茨海默|痴呆|神经变性/.test(d)) return '神经系统变性病';
+    if (/脑梗|脑出血|蛛网膜下腔出血|脑卒中|中风|颅脑|硬膜下|硬膜外|脑挫裂伤/.test(d)) return '脑血管病';
+    if (/帕金森|肌张力障碍|震颤|共济失调|运动障碍|舞蹈/.test(d)) return '运动障碍性疾病';
+    if (/脑瘫|脑性瘫痪|发育迟缓|孤独症|自闭症|唐氏|言语和语言发育/.test(d)) return '脑性瘫痪';
+    if (/面瘫|面神经|周围神经|带状疱疹|坐骨神经|腓总神经|臂丛|尺神经|桡神经|正中神经|腕管|踝管|神经病理性疼痛|吉兰|格林巴利/.test(d)) return '周围神经病';
+    if (/重症肌无力|肌营养不良|肌病|多发性肌炎/.test(d)) return '神经-肌肉接头和肌肉疾病';
+    if (/吞咽|失语|构音|认知障碍|眩晕|头晕|头痛|癫痫/.test(d)) return '其他神经系统疾患';
+    if (/(?:骨折术后|手术后|术后)恢复期|康复/.test(d)) return '康复';
+    if (/颈椎|腰椎|腰痛|腰突|椎间盘|椎管狭窄|脊柱|腰肌|强直性脊柱炎|骶髂/.test(d)) return '脊柱疾患';
+    if (/肩袖|跟腱|肌腱|腱鞘|筋膜|网球肘|高尔夫球肘|滑囊炎|肩周炎/.test(d)) return '肌腱疾病';
+    if (/关节挛缩|关节僵硬|关节置换|内固定|半月板|交叉韧带|关节术后|肌力减退|肌肉萎缩/.test(d)) return '其他肌肉骨骼疾病';
+    if (/骨关节炎|骨性关节炎|类风湿|股骨头|骨质疏松|关节炎|关节病|滑膜炎/.test(d)) return '骨疾病和关节病';
+    if (/(?:前臂|腕|手|指|掌|足|跖|趾).*(?:骨折|损伤|扭伤|脱位|离断)/.test(d)) return '前臂、腕、手或足的损伤';
+    if (/(?:肩|臂|肱|肘|髋|股|膝|腿|胫|腓|踝).*(?:骨折|损伤|扭伤|脱位)/.test(d)) return '肩、臂、肘、膝、腿或踝损伤';
+    if (/糖尿病|痛风|代谢|低钾|低钠/.test(d)) return '代谢紊乱';
+    if (/颞下颌|口腔|牙/.test(d)) return '除外拔牙和补牙的口腔和牙的其他疾患';
+    if (/外伤|损伤|烧伤|创伤|骨折/.test(d)) return '损伤';
+    return '';
+  }
+
+  function paGetHospitalCostRef(p) {
+    return { matched: false, category: '', sourceLabel: '', sampleN: 0, avgDays: 0, avgCost: 0, dailyCost: 0, bedDay: null, drg: null };
+  }
+
   function paRenderBillingMonitor(p) {
     var bar = document.getElementById('paBillingMonitorBar');
     if (!bar || !p) return;
 
-    var payMode = p.payMode || 'per_diem';
-    var planned = parseInt(p.plannedDays, 10) || (payMode === 'per_diem' ? 21 : 14);
-    var quota = parseFloat(p.dailyQuota) || 320;
-    var cost = (p.hospCost !== undefined && p.hospCost !== '' && !isNaN(parseFloat(p.hospCost))) ? parseFloat(p.hospCost) : null;
-
-    var elMode = document.getElementById('paQuickPayMode');
-    var elDays = document.getElementById('paQuickPlannedDays');
-    var elCost = document.getElementById('paQuickHospCost');
-    var elQuota = document.getElementById('paQuickDailyQuota');
-    var elQuotaWrap = document.getElementById('paQuickQuotaWrap');
-    if (elMode) elMode.value = payMode;
-    if (elDays) elDays.value = planned;
-    if (elCost) elCost.value = cost !== null ? cost : '';
-    if (elQuota) elQuota.value = quota;
-    if (elQuotaWrap) elQuotaWrap.style.display = (payMode === 'per_diem') ? 'inline-flex' : 'none';
     paRenderCmiChips(p);
-
     var endDate = (p.status === 'out' && p.dischargeDate) ? p.dischargeDate : paTodayDateStr();
     var hospDays = paCalcHospDay(p.admitDate, endDate);
-    var remain = planned - hospDays;
 
-    var dueShort=byId('paDueShort'),costRatio=cost!==null&&payMode==='per_diem'?cost/Math.max(1,hospDays*quota):1;
-    var feeCheck=costRatio>1.5||costRatio<0.6;
-    dueShort.hidden=true;
-    dueShort.className='pa-chip '+(remain<=0||costRatio>1.5?'pa-chip-red':'pa-chip-orange');
-    dueShort.textContent=[remain<0?'超过预计 '+(-remain)+' 天':remain===0?'已达预计天数':remain<=2?'距预计出院 '+remain+' 天':'',feeCheck?'费用待核':''].filter(Boolean).join(' · ');
-    dueShort.title='查看费用与出院';
+    var dueShort = byId('paDueShort');
+    if (dueShort) {
+      dueShort.hidden = true;
+      dueShort.textContent = '';
+    }
     var duePill = document.getElementById('paDischargeDuePill');
     if (duePill) {
       if (p.status === 'out') {
         duePill.textContent = '🏁 已归档出院（共 ' + hospDays + ' 天）';
         duePill.className = 'pa-chip';
-      } else if (remain <= 0) {
-        duePill.textContent = '🔴 已达预计天数（第 ' + hospDays + '/' + planned + ' 天，超 ' + Math.abs(remain) + ' 天）';
-        duePill.className = 'pa-chip pa-chip-red';
-      } else if (remain <= 2) {
-        duePill.textContent = '🟡 临近预计天数（第 ' + hospDays + '/' + planned + ' 天，剩 ' + remain + ' 天）';
-        duePill.className = 'pa-chip pa-chip-orange';
       } else {
-        duePill.textContent = '🟢 未达出院时间（第 ' + hospDays + '/' + planned + ' 天，剩 ' + remain + ' 天）';
+        duePill.textContent = '🟢 住院第 ' + hospDays + ' 天';
         duePill.className = 'pa-chip pa-chip-green';
       }
+      duePill.title = '当前在院天数';
     }
-
+    ['paRefAvgCostChip', 'paRefDailyChip', 'paRefBedDayChip'].forEach(function (cid) {
+      var chip = document.getElementById(cid);
+      if (chip) { chip.hidden = true; chip.textContent = ''; }
+    });
     var costText = document.getElementById('paCostAlertText');
     if (costText) {
-      if (cost === null) {
-        if (payMode === 'per_diem') {
-          var estQuota = Math.round(hospDays * quota);
-          costText.style.color = '#0369a1';
-          costText.textContent = '按床日累计参考定额：¥' + estQuota + '（请输入当前费用核对 60%~150% 区间）';
-        } else if (payMode === 'drg') {
-          costText.style.color = '#6b21a8';
-          costText.textContent = 'DRG 病组定额付费 · 可输入当前费用监控盈亏';
-        } else {
-          costText.style.color = '#475569';
-          costText.textContent = '自费 / 工伤 / 第三方结算（退出按床日）';
-        }
-      } else if (payMode === 'per_diem') {
-        var cumQuota = Math.max(1, hospDays * quota);
-        var ratio = (cost / cumQuota) * 100;
-        if (ratio > 150) {
-          costText.style.color = '#dc2626';
-          costText.textContent = '🚨 费用 ¥' + Math.round(cost) + ' / 定额 ¥' + Math.round(cumQuota) + '（' + ratio.toFixed(0) + '% > 150% 高倍率，触发特病单议/退出预警）';
-        } else if (ratio < 60) {
-          costText.style.color = '#d97706';
-          costText.textContent = '⚠️ 费用 ¥' + Math.round(cost) + ' / 定额 ¥' + Math.round(cumQuota) + '（' + ratio.toFixed(0) + '% < 60% 低倍率，警惕退出按床日）';
-        } else {
-          costText.style.color = '#15803d';
-          costText.textContent = '✅ 按床日合规：费用 ¥' + Math.round(cost) + ' / 定额 ¥' + Math.round(cumQuota) + '（占 ' + ratio.toFixed(0) + '%，日均 ¥' + Math.round(cost / Math.max(1, hospDays)) + '）';
-        }
-      } else {
-        costText.style.color = '#0369a1';
-        costText.textContent = (payMode === 'drg' ? '📊 DRG定额' : '💳 自费/工伤') + ' · 累计 ¥' + Math.round(cost) + '（日均 ¥' + Math.round(cost / Math.max(1, hospDays)) + '）';
-      }
+      costText.textContent = '';
+      costText.style.display = 'none';
     }
   }
 
   async function paQuickUpdateBilling() {
-    var p = paEditPatient();
-    if (!p||p.status==='out') return;
-    p.payMode = document.getElementById('paQuickPayMode').value || 'per_diem';
-    p.plannedDays = parseInt(document.getElementById('paQuickPlannedDays').value, 10) || (p.payMode === 'per_diem' ? 21 : 14);
-    var cVal = document.getElementById('paQuickHospCost').value;
-    p.hospCost = (cVal === '' || isNaN(parseFloat(cVal))) ? '' : parseFloat(cVal);
-    p.dailyQuota = parseFloat(document.getElementById('paQuickDailyQuota').value) || 320;
-    p.updatedAt = new Date().toISOString();
-    if (!await paSaveStore(p)) return false;
-    paRenderBillingMonitor(p);
-    paRenderSidebar();
-    paRenderDailyViewChrome();
-    if (paCurrentSubView === 'overview' && !paScChanged) paRenderOverview(p);
+    var p = paGetActivePatient();
+    if (p) paRenderBillingMonitor(p);
   }
 
   // ---------- 每日病程下方：连续病历浏览（支持时间正序/倒序） ----------
@@ -33669,10 +34396,10 @@ var PaTemplates=(function(){
     var dClean = stripSide(d);
     for (var i = 0; i < HOSPITAL_DRG_DATA.length; i++) {
       var row = HOSPITAL_DRG_DATA[i];
-      var drgCode = row[0], drgName = row[1], rw = parseFloat(row[2]), icdCode = row[3], icdName = String(row[4] || '');
+      var drgCode = row[0], drgName = row[1], rw = parseFloat(row[2]), icdCode = row[3], icdName = String(row[4] || ''), cat = String(row[7] || '');
       if (!icdName || isNaN(rw)) continue;
-      if (d === icdName) exact.push({ drgCode: drgCode, drgName: drgName, rw: rw, icdCode: icdCode, icdName: icdName });
-      else if (dClean && dClean === stripSide(icdName)) fuzzy.push({ drgCode: drgCode, drgName: drgName, rw: rw, icdCode: icdCode, icdName: icdName });
+      if (d === icdName) exact.push({ drgCode: drgCode, drgName: drgName, rw: rw, icdCode: icdCode, icdName: icdName, cat: cat });
+      else if (dClean && dClean === stripSide(icdName)) fuzzy.push({ drgCode: drgCode, drgName: drgName, rw: rw, icdCode: icdCode, icdName: icdName, cat: cat });
     }
     var pool = exact.length ? exact : fuzzy;
     if (!pool.length) return null;
@@ -34188,6 +34915,12 @@ var PaTemplates=(function(){
     paRenderDailySeqRail(p);
     paPopulateTplDiseaseSelect(p);
     paRenderInlineTemplates();
+    var pullBtn = byId('paPullScaleBtn');
+    if (pullBtn) {
+      var scCount = Array.isArray(p.scaleHistory) ? p.scaleHistory.length : 0;
+      pullBtn.hidden = scCount === 0;
+      pullBtn.textContent = '📊 引用已存量表 (' + scCount + ')';
+    }
   }
 
   function paSetLeftRailMode(mode) {
@@ -34866,6 +35599,18 @@ var PaTemplates=(function(){
   }
 
   // ---------- 暴露全局函数 ----------
+  window.paGetActivePatientObj = function () {
+    return paIsCreatingNew ? null : paGetActivePatient();
+  };
+  window.paSaveExternalPatient = async function (p) {
+    if (!p) return false;
+    var ok = await paSaveStore(p);
+    if (!ok) return false;
+    paRenderSidebar();
+    if (paCurrentSubView === 'overview' && !paScChanged) paRenderOverview(p);
+    paRenderDailyViewChrome();
+    return true;
+  };
   window.paInjuryParse=function(text){return FirstNote.parse(text,PaLibrary,paParseShouchengText(text));};
   window.paInjurySource=function(){
     var p=paGetActivePatient();
@@ -34883,6 +35628,11 @@ var PaTemplates=(function(){
     var p=paGetActivePatient();
     return !p||paIsCreatingNew?null:{primary:String(p.primaryDx||'').trim(),other:String(p.otherDx||'').trim()};
   };
+  window.paGetHospitalCostRef = paGetHospitalCostRef;
+  window.paGetActiveCostRef = function () {
+    var p = paGetActivePatient();
+    return (!p || paIsCreatingNew) ? null : paGetHospitalCostRef(p);
+  };
   window.paRenderBillingMonitor = paRenderBillingMonitor;
   window.paQuickUpdateBilling = paQuickUpdateBilling;
   window.paSetBrowserOrder = paSetBrowserOrder;
@@ -34899,6 +35649,26 @@ var PaTemplates=(function(){
   window.paSwitchSubView = paSwitchSubView;
   window.paCheckDiagnosisIcd10 = paCheckDiagnosisIcd10;
   window.paQuickFixIcdDiag = paQuickFixIcdDiag;
+  window.paEditCustomIcd = paEditCustomIcd;
+  window.paOpenIcdPicker = paOpenIcdPicker;
+  window.paCloseIcdPicker = paCloseIcdPicker;
+  window.paSetIcdPickerSrc = paSetIcdPickerSrc;
+  window.paRenderIcdPickerList = paRenderIcdPickerList;
+  window.paSelectIcdPickerItem = paSelectIcdPickerItem;
+  window.paFillDxNameInput = paFillDxNameInput;
+  window.paSaveManualDxName = paSaveManualDxName;
+  window.paSaveManualIcdCode = paSaveManualIcdCode;
+  window.paClearManualIcdCode = paClearManualIcdCode;
+  window.paOpenDxPicker = paOpenDxPicker;
+  window.paAddDiagnosis = paAddDiagnosis;
+  window.paRemoveDiagnosis = paRemoveDiagnosis;
+  window.paPromoteDiagnosis = paPromoteDiagnosis;
+  window.paDxDragStart = paDxDragStart;
+  window.paDxDragOver = paDxDragOver;
+  window.paDxDragLeave = paDxDragLeave;
+  window.paDxDrop = paDxDrop;
+  window.paDxDragEnd = paDxDragEnd;
+  window.paGetAllIcdCatalog = paGetAllIcdCatalog;
 
 
   window.paCopyOverviewShoucheng = paCopyOverviewShoucheng;
@@ -35509,11 +36279,20 @@ var TreatmentReview=(function(){
     if(!dx||/待查|待确诊|尚未明确|不排除|待定|疑似|可能|排除|待排|[?？]|考虑|未明确|待明确|否认|无明显/.test(dx))return stop('请先核实主诊断。',true);
     const notes=(p.notes||[]).filter(n=>n.datetime&&(!p.admitDate||n.datetime.slice(0,10)>=p.admitDate)).slice().sort((a,b)=>clean(b.datetime).localeCompare(clean(a.datetime)));
     const plan=[notes.find(n=>n.planAdjust)?.planAdjust,p.baselinePlan].filter(Boolean).join('。');
-    const record=[dx,notes.find(n=>n.exam)?.exam,p.functional,p.baselineExam,p.chiefComplaint,plan].filter(Boolean).join('。')
+    const stripSafe=s=>String(s||'')
+      // 剥离带明确既往时间标记的历史病程语句（如“9月余前骨科建议制动休息3周，避免负重”）
+      .replace(/(?:\d+\s*(?:年|个?月|周|天)余?前|既往|外院曾|伤后早期|术后早期|曾于|当时)[^。；;\n]*/g,'')
+      // 豁免常见常规病历表述（“排除康复禁忌”“完善检查评估后”“避免跌倒/剧烈运动”“酌情调整”等）
+      .replace(/(?:排除|无(?:明显)?|未见|暂无|评估有无)(?:绝对)?(?:康复|治疗|运动|理疗)?禁忌(?:症|证)?/g,'')
+      .replace(/(?:排除禁忌|完善(?:相关)?检查|进一步检查|全面评估|入院评估|复查(?:影像|彩超)?)后(?:行|予|开展|制定|逐步)?/g,'')
       .replace(/(?:严禁|禁用|禁止)超短波(?=[！!，,。；;）)\s]|$)/g,'')
-      .replace(/(?:避免|防止|预防)(?:跌倒|坠床|误吸|烫伤|压疮|磕碰|受伤|受凉|呛咳|久坐|疲劳|劳累)(?=[！!，,。；;、）)\s]|$)/g,'')
-      .replace(/(?:否认|无(?:明显)?|无需)(?:病情不稳|绝对卧床(?:指征|要求)?|制动(?:指征|要求)?)(?=[！!，,。；;、）)\s]|$)/g,'');
-    if(/暂停|暂缓|禁忌|不宜|不予|暂不|禁用|禁止|禁做|不适合|取消|停做|停止|不做|停用|停行|不能进行|不建议|拒绝|需制动|绝对卧床|禁止?负重|暂禁|限制负重|不得负重|暂停康复|不负重|严禁|病情不稳|评估后|排除后|如能|酌情|避免|待评估/.test(record))
+      .replace(/(?:避免|防止|预防)(?:跌倒|坠床|误吸|烫伤|压疮|磕碰|受伤|受凉|呛咳|久坐|久站|疲劳|劳累|剧烈(?:运动|活动)|过度(?:劳累|活动|运动)|二次损伤|再发|外伤)(?=[！!，,。；;、）)\s]|$)/g,'')
+      .replace(/酌情(?:调整|增减|予|行|加用|改用|增加|减少|配合|使用|处理|康复)/g,'')
+      .replace(/(?:否认|无(?:明显)?|无需|已解除|解除)(?:病情不稳|绝对卧床(?:指征|要求)?|制动(?:指征|要求)?|负重限制)(?=[！!，,。；;、）)\s]|$)/g,'');
+    // 当前限制性判断只看本次住院状态与当前计划，不因主诉/既往史中的数月前旧嘱误拦开单
+    const restrictText=stripSafe([dx,notes.find(n=>n.exam)?.exam,p.functional,p.baselineExam,plan].filter(Boolean).join('。'));
+    const record=stripSafe([dx,notes.find(n=>n.exam)?.exam,p.functional,p.baselineExam,p.chiefComplaint,plan].filter(Boolean).join('。'));
+    if(/暂停|暂缓|禁忌|不宜|不予|暂不|禁用|禁止|禁做|不适合|取消|停做|停止|不做|停用|停行|不能进行|不建议|拒绝|需制动|绝对卧床|禁止?负重|暂禁|限制负重|不得负重|暂停康复|不负重|严禁|病情不稳|评估后|排除后|如能|酌情|避免|待评估/.test(restrictText))
       return stop('有条件或限制性记录，请先核实并手动选择。',true);
     const brain=/(?:半球|脑干|小脑|丘脑|基底节|桥脑|延髓|放射冠|内囊)(?:梗死|出血)|大脑半球|额颞叶|颞顶叶|脑叶|脑干梗死|脑干出血|颞叶|枕叶|胼胝体|额叶|顶叶|脑梗|脑出血|卒中|脑血管|颅脑损伤|脑外伤|脑损伤|偏瘫|脑瘫|脑性瘫痪|帕金森|脑炎后遗症/.test(dx);
     const cord=/[脊颈胸腰骶]髓(?:损伤|病变|炎|血管瘤|动静脉畸形)|截瘫|四肢瘫|马尾神经损伤/.test(dx);
@@ -35629,14 +36408,22 @@ var TreatmentReview=(function(){
     return true;
   }
   function open(){
-    const src=window.paInjurySource(),sheet=currentTreatmentSheet,pat=sheet.patient;
+    let src=window.paInjurySource(),sheet=currentTreatmentSheet,pat=sheet.patient;
+    // 若当前已选中在院患者且治疗单身份未同步（空白单）或同一患者仅诊断已更新，自动强制同步档案抬头再开单
+    const samePerson=src&&clean(src.name)===clean(pat.name)&&clean(src.no)===clean(pat.recordNo);
+    const needSync=src&&src.profile&&src.profile.status!=='out'&&
+      (clean(src.name)!==clean(pat.name)||clean(src.no)!==clean(pat.recordNo)||primary(src.dx)!==primary(pat.diagnoses));
+    if(needSync&&(!sheet.items||!sheet.items.length||samePerson)&&typeof window.paSyncTreatmentSheetWithActivePatient==='function'){
+      window.paSyncTreatmentSheetWithActivePatient(true,true);
+      sheet=currentTreatmentSheet;pat=sheet.patient;
+    }
     let p=src?.profile;
     if(!p){
       const all=clean(pat.diagnoses).split(/[；;。\n]+/).map(s=>s.replace(/^\d+[.．、)\s]+/,'').trim()).filter(Boolean);
       p={primaryDx:all[0]||primary(pat.diagnoses),otherDx:all.slice(1).join('；'),age:pat.age};
     }
     const result=TreatmentGroups.build(p);
-    if(!result.items.length)return showToast(result.why);
+    if(!result.items.length)return showToast(result.why||'未匹配到自动开单项目，请核对诊断或从左侧手动勾选');
     append(result.items);
   }
   return {primary,key,catalog,resolve,split,part,parseAge,ageAllowed,suggest,review,draft,append,open};
@@ -35775,32 +36562,9 @@ var TreatmentGroups=(function(){
 
   function updateCostBar(){
     const el=document.getElementById('sheetDailyCostBar');
-    if(!el)return;
-    const est=estimateDailyCost();
-    const src=(typeof window.paInjurySource==='function')?window.paInjurySource():null;
-    const quota=Number(src?.profile?.dailyQuota)||0;
-    let quotaHtml='';
-    if(quota>0&&est.activeCount>0){
-      const diff=Math.round((est.totalDaily-quota)*10)/10;
-      if(diff>0){
-        quotaHtml='<span class="sheet-cost-chip is-over" title="当前在行治疗日均费用高于患者管理页设置的床日标准">超床日标准 ¥'+diff.toFixed(1)+'（标准 ¥'+quota+'/天）</span>';
-      }else{
-        quotaHtml='<span class="sheet-cost-chip is-ok" title="当前在行治疗日均费用在患者管理页床日标准内">距床日标准余 ¥'+Math.abs(diff).toFixed(1)+'（标准 ¥'+quota+'/天）</span>';
-      }
-    }
-    const extraNotes=[];
-    if(est.stoppedCount>0)extraNotes.push('已停 '+est.stoppedCount+' 项未计入');
-    if(est.prnSingle>0)extraNotes.push('临时/prn 单次 ¥'+est.prnSingle.toFixed(1));
-    if(est.unknownCount>0)extraNotes.push(est.unknownCount+' 项自定义收费未定价');
-
-    el.innerHTML=
-      '<div class="sheet-cost-main">'+
-        '<span class="sheet-cost-title">💰 预估每日治疗费：</span>'+
-        '<strong class="sheet-cost-num">¥'+est.totalDaily.toFixed(1)+'</strong><span class="sheet-cost-unit"> 元/天</span>'+
-        '<span class="sheet-cost-meta">（在行 '+est.activeCount+' 项'+(extraNotes.length?' · '+extraNotes.join('，'):'')+'）</span>'+
-        quotaHtml+
-      '</div>'+
-      (est.rows.length?'<button type="button" class="btn btn-default btn-xs" onclick="TreatmentGroups.toggleCostDetail()" style="white-space:nowrap;">📊 费用明细</button>':'');
+    if(el){el.style.display='none';el.innerHTML='';}
+    const box=document.getElementById('sheetCostDetailBox');
+    if(box){box.style.display='none';}
   }
 
   function toggleCostDetail(){
@@ -35821,7 +36585,7 @@ var TreatmentGroups=(function(){
         '<b>'+(r.stopped?'¥0':(r.isPrn?'单次 ¥'+r.perSession.toFixed(1):'¥'+r.perSession.toFixed(1)+'/次 → ¥'+r.daily.toFixed(1)+'/天'))+'</b>'+
       '</div>'
     ).join('');
-    box.innerHTML='<div style="font-weight:700;color:#0f172a;margin-bottom:4px;">当前治疗单逐项费用预估（按 2026 物价基准单价 × 倍数 × 频次折算）</div>'+lines;
+    box.innerHTML='<div style="font-weight:700;color:#0f172a;margin-bottom:4px;">当前治疗单项目明细</div>'+lines;
     box.style.display='block';
   }
 
@@ -35914,9 +36678,9 @@ var TreatmentGroups=(function(){
     if(info.effect)rows.push('<div class="sheet-memo-row is-eff"><b>作用效果：</b>'+esc(info.effect)+'</div>');
     if(info.contra)rows.push('<div class="sheet-memo-row is-con"><b>禁忌注意：</b>'+esc(info.contra)+'</div>');
     if(!rows.length)return '';
-    const costTag=cost.stopped?'已停':(cost.isPrn?('¥'+cost.perSession.toFixed(0)+'/次'):('¥'+Math.round(cost.daily*10)/10+'/天'));
+    const costTag=cost.stopped?'已停':'';
     return '<details class="sheet-item-memo no-print" title="点击展开/折叠针对诊断、作用效果与禁忌注意（打印与导出Excel自动隐藏）">'+
-      '<summary><span class="sheet-memo-sum-txt">📋 诊断·效果·禁忌</span><span class="sheet-memo-cost">'+esc(costTag)+'</span></summary>'+
+      '<summary><span class="sheet-memo-sum-txt">📋 诊断·效果·禁忌</span>'+(costTag?'<span class="sheet-memo-cost">'+esc(costTag)+'</span>':'')+'</summary>'+
       '<div class="sheet-memo-body">'+rows.join('')+'</div>'+
     '</details>';
   }
@@ -36007,7 +36771,7 @@ var TreatmentGroups=(function(){
           '<div class="sheet-sw-top">'+
             '<strong>🎯 '+esc(title(m.realName))+'</strong>'+
             '<span class="sheet-sw-dept">'+esc(m.dept||m.category)+'</span>'+
-            '<span class="sheet-sw-price">¥'+unitSum.toFixed(1)+'/次</span>'+
+            
           '</div>'+
           '<div class="sheet-sw-fees">'+esc(fees)+'</div>'+
         '</button>'
@@ -36043,7 +36807,7 @@ var TreatmentGroups=(function(){
     if(typeof saveTreatmentSheetDraft==='function')saveTreatmentSheetDraft();
     if(typeof renderTreatmentSheetTable==='function')renderTreatmentSheetTable();
     closeSwitcher();
-    if(typeof showToast==='function')showToast('⇄ 已切换为【'+title(m.realName)+'】并更新费用预估');
+    if(typeof showToast==='function')showToast('⇄ 已切换为【'+title(m.realName)+'】');
   }
 
   function renameCurrentLabel(){
@@ -36450,7 +37214,10 @@ var TreatmentGroups=(function(){
     const recent=(p.notes||[]).filter(n=>n.datetime&&(!p.admitDate||n.datetime.slice(0,10)>=p.admitDate)&&
       (!p.dischargeDate||n.datetime.slice(0,10)<=p.dischargeDate)).sort((a,b)=>b.datetime.localeCompare(a.datetime));
     const info=[dx,p.otherDx,p.baselineExam,p.functional,p.baselinePlan,recent.find(t=>t.planAdjust)?.planAdjust,recent.find(t=>t.exam)?.exam].join('；');
-    const cleanInfo=info.replace(/(?:否认|无(?:明显)?|无需)(?:病情不稳|绝对卧床(?:指征|要求)?|制动(?:指征|要求)?)(?=[！!，,。；;、）)\s]|$)/g,'');
+    const cleanInfo=info
+      .replace(/(?:\d+\s*(?:年|个?月|周|天)余?前|既往|外院曾|伤后早期|术后早期|曾于|当时)[^。；;\n]*/g,'')
+      .replace(/(?:排除|无(?:明显)?|未见|暂无|评估有无)(?:绝对)?(?:康复|治疗|运动|理疗)?禁忌(?:症|证)?/g,'')
+      .replace(/(?:否认|无(?:明显)?|无需|已解除|解除)(?:病情不稳|绝对卧床(?:指征|要求)?|制动(?:指征|要求)?|负重限制)(?=[！!，,。；;、）)\s]|$)/g,'');
     if(/禁止康复|暂停康复|制动休息|绝对卧床|病情不稳|未排除血栓/.test(cleanInfo))return {items:[],dx,why:'档案有活动限制，请按实际方案选择项目'};
     const surgery=/术后|置换|内固定|假体|金属|钢板|螺钉|髓内钉|植入/.test(info);
     const clot=/静脉血栓|深静脉栓塞|DVT|肺栓塞|下肢血栓|肌间静脉血栓|血栓待排/i.test(info.replace(/(?:防止|预防|防|已排除|排除|否认|无|未见|未提示|未发现)(?:明显|明确|确切|新发|急性|活动性)?(?:双侧|左侧|右侧|左|右|双)?(?:下肢)?(?:深静脉|肌间静脉)?(?:血栓|DVT)(?:形成|征象|表现)?/gi,''));
@@ -36515,7 +37282,7 @@ var TreatmentGroups=(function(){
       const card=child&&cp?by(/DMD|杜氏/i.test(dx)?/^DMD$/:/^脑瘫$/):
         cord||brain?by(/^偏瘫\/截瘫$/):/脊柱侧[弯凸]/.test(dx)?by(/^脊柱侧弯$/):
         joint&&/肩/.test(jointContext)?by(/^骨关节.*肩部/):
-        joint&&/髋|膝|踝|跟腱|足底|股骨|胫腓骨|胫骨|下肢/.test(jointContext)?by(/^骨关节.*髋/):
+        joint&&/髋|膝|踝|跟腱|跟骨|跖骨|足底|足|股骨|胫腓骨|胫骨|下肢/.test(jointContext)?by(/^骨关节.*髋/):
         joint&&/肘|腕|桡骨远端|手指|指间|指骨|掌骨|肱骨外上髁|网球肘|扳机指/.test(jointContext)?by(/^骨关节.*肘/):null;
       const ptSite=pt.body&&pt.body!=='受限部位'?pt.body:(jointContext.match(/(?:左|右|双)?侧?(?:肩|髋|膝|踝|肘|腕|手部|手指|足)(?:关节)?/)?.[0]||card?.defaultPart||pt.body);
       put(card,ptSite,pt,null,mainTag);
@@ -36634,12 +37401,12 @@ var TreatmentGroups=(function(){
         if(canBio())extra(/^肌电生物反馈/,mPart,oTag);
         if(!/MOTO|主被动/i.test(neg))extra(/^上下肢MOTO/,/上肢/.test(od)?'上肢':'双下肢',oTag);
       }
-      if(/关节僵硬|关节挛缩|骨折术后|骨折|半月板|肩周炎|肩袖|肩手综合征|骨关节炎|滑膜炎|肌腱炎|网球肘|腱鞘炎/.test(od)){
-        const oSite=od.match(/(?:左|右|双)?侧?(?:肩|髋|膝|踝|肘|腕|手部|手指|足)(?:关节)?/)?.[0]||'受累关节局部';
+      if(/关节僵硬|关节挛缩|骨折术后|骨折|跟骨|半月板|韧带|肩周炎|肩袖|肩手综合征|骨关节炎|滑膜炎|肌腱炎|网球肘|腱鞘炎/.test(od)){
+        const oSite=od.match(/(?:左|右|双)?侧?(?:肩|髋|膝|踝|跟骨|肘|腕|手部|手指|足)(?:关节)?/)?.[0]||'受累关节局部';
         if(/肩/.test(od))extra(/^骨关节.*肩部/,oSite,oTag);
-        else if(/髋|膝|踝|下肢|股骨|胫/.test(od))extra(/^骨关节.*髋/,oSite,oTag);
+        else if(/髋|膝|踝|跟骨|足|下肢|股骨|胫/.test(od))extra(/^骨关节.*髋/,oSite,oTag);
         else if(/肘|腕|手|指/.test(od))extra(/^骨关节.*肘/,oSite,oTag);
-        if(/髋|膝|踝|下肢|股骨|胫/.test(od)&&canPressure())extra(/^气压治疗/,'双下肢',oTag);
+        if(/髋|膝|踝|跟骨|足|下肢|股骨|胫/.test(od)&&canPressure())extra(/^气压治疗/,'双下肢',oTag);
         if(canUs())extra(/^超声波/,oSite,oTag);
         extra(/^威伐光/,oSite,oTag);
         extra(/^多源/,oSite,oTag);
@@ -37305,7 +38072,7 @@ function insuranceStatistics({el,val,set,text,money,rows,py,tidy,refresh}){
 
 /* 院内组合仅用于人工对照。没有完整分组器，故不按伴随疾病名称推算组别。 */
 var PA_HISTORY={
-  "source": "通用空白模板（请点击「导入汇总」导入医院脱敏统计表）",
+  "source": "通用空白模板（请点击「导入汇总」导入贵院脱敏统计表）",
   "periods": [
     "待导入年度"
   ],
@@ -37587,6 +38354,9 @@ var InjuryList=(function(){
   const $=id=>document.getElementById(id),val=id=>$(id).value.trim(),rows=$('wlRows'),root=$('tab-workinjury');
   const names={plan:'康复计划及方案',init:'初期康复评估单',mid:'中期康复评估单',final:'终期康复评估单',list:'工伤康复治疗清单'};
   const keys=()=>Object.keys(names),labels=['康复项目','部位 / 侧别','频次 / 时长','实做次数','来源'];
+  const docDateIds={plan:'wiPlanDate',init:'wiInitDate',mid:'wiMidDate',final:'wiFinalDate',list:'wiListDate'};
+  const docDoctorIds={plan:'wiPlanDoctor',init:'wiInitDoctor',mid:'wiMidDoctor',final:'wiFinalDoctor',list:'wiListDoctor'};
+  const allDateIds=['wiDate',...Object.values(docDateIds)];
   const fields=[...root.querySelectorAll('input[id],textarea[id],select[id]')].filter(el=>/^(wi|wl)/.test(el.id));
   const defaults=Object.fromEntries(fields.map(el=>[el.id,el.value]));
   const data=()=>Array.from(rows.rows,tr=>Array.from(tr.querySelectorAll('textarea'),e=>e.value.trim())).filter(row=>row.some(Boolean));
@@ -37601,7 +38371,7 @@ var InjuryList=(function(){
     $('listSummary').innerHTML=table(compact);
     $('listType').textContent=compact.type+' · '+compact.body.length+' 项';
     $('wlTotal').textContent='共 '+data().filter(t=>t[0]!=='待补充项目').length+' 行';
-    $('wlWho').textContent=['姓名 '+(val('wiName')||'____'),'病历号 '+(val('wiRecordNo')||'____'),'科室 '+val('wiDept'),'日期 '+(val('wiDate')||'____')].join('　');
+    $('wlWho').textContent=['姓名 '+(val('wiName')||'____'),'病历号 '+(val('wiRecordNo')||'____'),'科室 '+val('wiDept'),'清单日期 '+(val('wiListDate')||'____')].join('　');
   }
   function add(values=[]){
     const tr=rows.insertRow();
@@ -37615,8 +38385,22 @@ var InjuryList=(function(){
   }
   function snapshot(){return {brief:true,previousFull,fields:Object.fromEntries(fields.map(el=>[el.id,el.value])),rows:data(),bound,generated};}
   function fill(s){
-    for(const el of fields)el.value=s?.fields?.[el.id]??defaults[el.id];
-    if(!s?.fields?.wiDate&&$('wiDate'))$('wiDate').value=todayIso();
+    const fallback=todayIso();
+    const hasSavedFields=!!(s&&s.fields);
+    const hasLegacyDate=hasSavedFields&&Object.hasOwn(s.fields,'wiDate');
+    for(const el of fields){
+      if(allDateIds.includes(el.id)){
+        if(hasSavedFields&&Object.hasOwn(s.fields,el.id)){
+          el.value=s.fields[el.id];
+        }else if(hasLegacyDate){
+          el.value=s.fields.wiDate;
+        }else{
+          el.value=s?.clearDates?'':fallback;
+        }
+      }else{
+        el.value=s?.fields?.[el.id]??defaults[el.id];
+      }
+    }
     bound=s?.bound||null;generated=s?.generated===true;
     rows.replaceChildren();
     (s?.rows?.length?s.rows:[[]]).forEach(add);
@@ -37704,7 +38488,8 @@ var InjuryList=(function(){
       result.fields.wiMidTreatment='收费项目详见康复治疗清单。';
       result.origin='保留原收费明细，未更新收费';
     }
-    result.fields.wiDate=result.fields.wiDate||todayIso();
+    const nowDate=todayIso();
+    allDateIds.forEach(id=>{if(!Object.hasOwn(result.fields,id))result.fields[id]=nowDate;});
     fill(result);
     bound=[src?.name||rawName||a.name||'',src?.no||rawNo||a.hospNo||''];update(true);
     generated=true;
@@ -37730,15 +38515,22 @@ var InjuryList=(function(){
     const read=k=>blank?'':get(k);
     return ['临床诊断　'+read('wlDx'),'康复目标　'+simplified(read('wlGoal'))];
   }
-  function info(blank,get=val){
+  function info(blank,get=val,docKey){
     const read=k=>blank?'______':simplified(get(k))||'—';
+    const dKey=(docKey&&docDateIds[docKey])||'wiDate';
+    const dRaw=blank?'':String(get(dKey)??'').trim();
+    const dOut=blank?'________':(dRaw||'____________');
     return ['姓名　'+read('wiName')+'　 性别　'+read('wiSex')+'　 年龄　'+read('wiAge'),
-      '病历号　'+read('wiRecordNo')+'　 科室　'+get('wiDept')+'　 床号　'+read('wiBedNo')+'　 日期　'+(blank?'________':(get('wiDate')||'—'))];
+      '病历号　'+read('wiRecordNo')+'　 科室　'+get('wiDept')+'　 床号　'+read('wiBedNo')+'　 日期　'+dOut];
   }
-  const footer=(blank,get=val)=>'评定人　'+(!blank&&simplified(get('wiDoctor'))!=='—'&&get('wiDoctor')||'____________');
+  const footer=(blank,get=val,docKey)=>{
+    const k=(docKey&&docDoctorIds[docKey])||'wiDoctor';
+    const raw=blank?'':String(get(k)||(docKey&&get!==val?get('wiDoctor'):'')||'').trim();
+    return '评定人　'+((!blank&&simplified(raw)!=='—'&&raw)||'____________');
+  };
   function plain(){
     const c=InjuryExtract.compact(data());
-    return [val('wiHospital'),names.list+'（草稿）',...info(false),...listLines(false),c.type,c.labels.join('\t'),...c.body.map(a=>a.join('\t')),footer(false)].join('\n');
+    return [val('wiHospital'),names.list+'（草稿）',...info(false,val,'list'),...listLines(false),c.type,c.labels.join('\t'),...c.body.map(a=>a.join('\t')),footer(false,val,'list')].join('\n');
   }
   function table(c){
     const e=escapeHtml;
@@ -37749,10 +38541,10 @@ var InjuryList=(function(){
   function page(blank){
     const e=escapeHtml,c=blank?{type:'',labels:labels.slice(0,4),body:Array.from({length:10},()=>['','','',''])}:InjuryExtract.compact(data());
     return '<div class="wi-page"><h2 style="text-align:center">'+e(val('wiHospital'))+'</h2><h2 style="text-align:center">'+names.list+'（草稿）</h2>'+
-      info(blank).concat(listLines(blank),[c.type]).map(t=>'<p>'+e(t)+'</p>').join('')+table(c)+'<p>'+e(footer(blank))+'</p></div>';
+      info(blank,val,'list').concat(listLines(blank),[c.type]).map(t=>'<p>'+e(t)+'</p>').join('')+table(c)+'<p>'+e(footer(blank,val,'list'))+'</p></div>';
   }
   function entries(k,get){
-    return Array.from($('wiPanel_'+k).querySelectorAll('input,textarea'),field=>[
+    return Array.from($('wiPanel_'+k).querySelectorAll('input:not([data-wi-doc-date]):not([data-wi-doc-footer]),textarea'),field=>[
       field.previousElementSibling.textContent.trim().replace(/^\d+\.\s*|：$/g,''),get(field.id)]);
   }
   function excel(example){
@@ -37760,7 +38552,7 @@ var InjuryList=(function(){
     const get=example?k=>example.fields[k]||'':val;
     const sheets=keys().map(k=>{
       const lines=[],wide=(v,style=7,height=28)=>lines.push({cells:[[v,5]],style,height});
-      wide(get('wiHospital'),2,30);wide(names[k]+'（草稿）',1,36);info(false,get).forEach(t=>wide(t));
+      wide(get('wiHospital'),2,30);wide(names[k]+'（草稿）',1,36);info(false,get,k).forEach(t=>wide(t));
       if(k==='list'){
         listLines(false,get).forEach(t=>wide(t));
         const c=InjuryExtract.compact(example?example.rows:data());
@@ -37771,7 +38563,7 @@ var InjuryList=(function(){
       }else{
         for(const [title,value] of entries(k,get))lines.push({cells:[[title,1,5],[value,4,7]],height:54});
       }
-      wide(footer(false,get),4,42);
+      wide(footer(false,get,k),4,42);
       return RehabExcel.injuryPage(names[k],lines);
     });
     const blob=RehabExcel.book(sheets,treatmentStyles());
@@ -37810,6 +38602,32 @@ var InjuryList=(function(){
     if(e.target.id==='chargeSource')message('明细尚未提取。点击“一键提取当前患者”，原始粘贴内容不会写入本机存档。');
     else update(true);
   });
+  window.wiSetDocDate=function(docKey,mode){
+    const id=docKey==='base'?'wiDate':docDateIds[docKey];
+    const el=id&&$(id);
+    if(!el)return;
+    el.value=mode==='clear'?'':todayIso();
+    update(true);
+  };
+  window.wiSyncAllDocDates=function(){
+    let v=val('wiDate');
+    if(!v){v=todayIso();if($('wiDate'))$('wiDate').value=v;}
+    Object.values(docDateIds).forEach(id=>{if($(id))$(id).value=v;});
+    update(true);
+    showToast('已将基准日期（'+v+'）同步到五张单据');
+  };
+  window.wiClearDocDoctor=function(docKey){
+    const id=docDoctorIds[docKey];
+    const el=id&&$(id);
+    if(!el)return;
+    el.value='';
+    update(true);
+  };
+  window.wiClearAllDocDates=function(){
+    allDateIds.forEach(id=>{if($(id))$(id).value='';});
+    update(true);
+    showToast('已清空五张单据时间');
+  };
   window.addEventListener('beforeunload',e=>{if(dirty||pending.size){e.preventDefault();e.returnValue='';}});
   visit();
   return {visit,update,keys,check,plain,page,reset,extract,demo,forget,unsaved:id=>(owner===id&&dirty)||pending.has(id)};
@@ -39407,6 +40225,784 @@ var InjuryList=(function(){
     setTimeout(bootDailyBridge, 50);
   });
 })();
+
+/* 评定量表档案化保存、复评导入前次结果、前后对比及一键/自动记入每日病程 */
+(function (root) {
+  'use strict';
+
+  function esc(s) {
+    return typeof escapeHtml === 'function'
+      ? escapeHtml(String(s == null ? '' : s))
+      : String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]);
+        });
+  }
+
+  function toast(msg) {
+    if (typeof showToast === 'function') showToast(msg);
+    else if (typeof alert === 'function') alert(msg);
+  }
+
+  function todayIso() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function activePatient() {
+    return typeof window.paGetActivePatientObj === 'function' ? window.paGetActivePatientObj() : null;
+  }
+
+  function genId() {
+    return 'sr_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+  }
+
+  function sortedHistory(p) {
+    var list = (p && Array.isArray(p.scaleHistory)) ? p.scaleHistory.slice() : [];
+    return list.sort(function (a, b) {
+      var dCmp = String(b.date || '').localeCompare(String(a.date || ''));
+      if (dCmp !== 0) return dCmp;
+      return String(b.savedAt || '').localeCompare(String(a.savedAt || ''));
+    });
+  }
+
+  function historyForScale(p, scaleId) {
+    return sortedHistory(p).filter(function (r) { return r.scaleId === scaleId; });
+  }
+
+  function findPriorRecord(p, rec) {
+    var same = historyForScale(p, rec.scaleId).filter(function (r) { return r.id !== rec.id; });
+    if (!same.length) return null;
+    // 优先找日期早于或早于本次保存时刻的记录
+    var earlier = same.filter(function (r) {
+      return String(r.date || '') < String(rec.date || '') ||
+        (String(r.date || '') === String(rec.date || '') && String(r.savedAt || '') < String(rec.savedAt || 'z'));
+    });
+    return earlier[0] || same[0];
+  }
+
+  function extractMainScore(text) {
+    var s = String(text || '');
+    var m = s.match(/(?:总分|合计得分|得分|评分|总计|运动总分|感觉总分)[：:\s]*(\d+(?:\.\d+)?)\s*(?:\/\s*\d+(?:\.\d+)?\s*)?分?/)
+      || s.match(/(\d+(?:\.\d+)?)\s*\/\s*\d+(?:\.\d+)?\s*分/)
+      || s.match(/(\d+(?:\.\d+)?)\s*分/);
+    return m ? parseFloat(m[1]) : null;
+  }
+
+  function formatComparison(rec, prior) {
+    if (!prior) return '';
+    var pDate = prior.date || '前次';
+    var pStage = prior.stage ? (' ' + prior.stage) : '';
+    var sNew = extractMainScore(rec.headline || rec.detail);
+    var sOld = extractMainScore(prior.headline || prior.detail);
+    if (sNew !== null && sOld !== null) {
+      var diff = Math.round((sNew - sOld) * 100) / 100;
+      var trend = diff > 0 ? ('增加 ' + diff + ' 分') : (diff < 0 ? ('减少 ' + Math.abs(diff) + ' 分') : '较前持平');
+      return '（对比前次 ' + pDate + pStage + ' 评分 ' + sOld + ' 分：本次 ' + sNew + ' 分，' + trend + '）';
+    }
+    var oldShort = String(prior.headline || prior.detail || '').replace(/【[^】]*】/g, '').trim().slice(0, 60);
+    return oldShort ? ('（对比前次 ' + pDate + pStage + '：' + oldShort + '）') : '';
+  }
+
+  function formatNoteText(rec, p) {
+    var prior = findPriorRecord(p, rec);
+    var cmp = formatComparison(rec, prior);
+    var stagePrefix = rec.stage ? ('【' + rec.stage + ' · ' + (rec.date || todayIso()) + '】') : ('【' + (rec.date || todayIso()) + ' 量表评定】');
+    var body = String(rec.detail || rec.headline || '').trim();
+    if (rec.scaleName && body.indexOf(rec.scaleName) === -1 && body.indexOf(rec.abbr || '__none__') === -1) {
+      body = rec.scaleName + '：' + body;
+    }
+    var remark = rec.remark ? (' 康复意见：' + rec.remark) : '';
+    return stagePrefix + body + cmp + remark;
+  }
+
+  // ---------- 读取 / 还原 完整量表弹窗 状态 ----------
+  function captureFullModal() {
+    var scaleId = typeof activeFullScaleId !== 'undefined' ? activeFullScaleId : '';
+    var def = (typeof FULL_SCALES_DEF !== 'undefined' && scaleId) ? FULL_SCALES_DEF[scaleId] : null;
+    var body = document.getElementById('fsModalBody');
+    if (!def || !body) return null;
+
+    var res = typeof computeFullScaleSummary === 'function' ? computeFullScaleSummary() : { headline: '', detail: '' };
+    var stage = document.getElementById('fsPtStage') ? document.getElementById('fsPtStage').value : '初期评定';
+    var date = (document.getElementById('fsPtDate') ? document.getElementById('fsPtDate').value.trim() : '') || todayIso();
+    var diag = document.getElementById('fsPtDiag') ? document.getElementById('fsPtDiag').value.trim() : '';
+    var remark = document.getElementById('fsCustomRemark') ? document.getElementById('fsCustomRemark').value.trim() : '';
+    var finalGrade = document.getElementById('fsDocxFinalGrade') ? document.getElementById('fsDocxFinalGrade').value.trim() : '';
+    var ntNote = document.getElementById('fsDocxNtNote') ? document.getElementById('fsDocxNtNote').value.trim() : '';
+
+    var radioEl = body.querySelector('input[name="fsGradeRadio"]:checked');
+    var state = {
+      scoreSels: Array.prototype.map.call(body.querySelectorAll('.fs-score-sel'), function (el) { return String(el.value || ''); }),
+      multiSels: Array.prototype.map.call(body.querySelectorAll('.fs-multi-sel'), function (el) { return String(el.value || ''); }),
+      radioVal: radioEl ? String(radioEl.value || '') : '',
+      timedInps: Array.prototype.map.call(body.querySelectorAll('.fs-timed-inp'), function (el) { return String(el.value || ''); }),
+      matSels: Array.prototype.map.call(body.querySelectorAll('.fs-mat-sel'), function (el) { return String(el.value || ''); }),
+      matInps: Array.prototype.map.call(body.querySelectorAll('.fs-mat-inp'), function (el) { return String(el.value || ''); }),
+      extraInps: Array.prototype.map.call(body.querySelectorAll('.fs-extra-inp'), function (el) { return String(el.value || ''); }),
+      docxInps: Array.prototype.map.call(body.querySelectorAll('.fs-docx-input'), function (el) { return String(el.value || ''); }),
+      finalGrade: finalGrade,
+      ntNote: ntNote,
+      remark: remark
+    };
+
+    var metaQuick = (typeof SCALES_DATA_32 !== 'undefined')
+      ? SCALES_DATA_32.find(function (s) { return s.id === scaleId; })
+      : null;
+
+    return {
+      scaleId: scaleId,
+      scaleName: def.title || (metaQuick ? metaQuick.name : scaleId),
+      abbr: (metaQuick && metaQuick.abbr) || def.code || scaleId,
+      mode: 'full',
+      subMode: def.mode || '',
+      stage: stage,
+      date: date,
+      diag: diag,
+      headline: String(res.headline || ''),
+      detail: String(res.detail || ''),
+      remark: remark,
+      state: state
+    };
+  }
+
+  function applyFullModalState(rec, forReeval) {
+    var body = document.getElementById('fsModalBody');
+    var st = rec && rec.state;
+    if (!body || !st) return false;
+
+    function applyList(sel, vals) {
+      if (!Array.isArray(vals)) return;
+      var els = body.querySelectorAll(sel);
+      for (var i = 0; i < els.length && i < vals.length; i++) {
+        els[i].value = vals[i];
+      }
+    }
+    applyList('.fs-score-sel', st.scoreSels);
+    applyList('.fs-multi-sel', st.multiSels);
+    applyList('.fs-timed-inp', st.timedInps);
+    applyList('.fs-mat-sel', st.matSels);
+    applyList('.fs-mat-inp', st.matInps);
+    applyList('.fs-extra-inp', st.extraInps);
+    applyList('.fs-docx-input', st.docxInps);
+
+    if (st.radioVal) {
+      var radios = body.querySelectorAll('input[name="fsGradeRadio"]');
+      for (var r = 0; r < radios.length; r++) {
+        if (radios[r].value === st.radioVal) {
+          radios[r].checked = true;
+          break;
+        }
+      }
+    }
+    if (document.getElementById('fsDocxFinalGrade') && typeof st.finalGrade === 'string') {
+      document.getElementById('fsDocxFinalGrade').value = st.finalGrade;
+    }
+    if (document.getElementById('fsDocxNtNote') && typeof st.ntNote === 'string') {
+      document.getElementById('fsDocxNtNote').value = st.ntNote;
+    }
+    if (document.getElementById('fsCustomRemark') && typeof st.remark === 'string') {
+      document.getElementById('fsCustomRemark').value = st.remark;
+    }
+    if (forReeval) {
+      var stageEl = document.getElementById('fsPtStage');
+      if (stageEl && rec.stage) {
+        if (rec.stage === '初期评定') stageEl.value = '中期评定';
+        else if (rec.stage === '中期评定') stageEl.value = '终期/出院评定';
+      }
+      var dateEl = document.getElementById('fsPtDate');
+      if (dateEl) dateEl.value = todayIso();
+    }
+    if (typeof recalcFullScale === 'function') recalcFullScale();
+    return true;
+  }
+
+  // ---------- 读取 / 还原 快捷量表卡片 状态 ----------
+  function captureQuickCard(scaleId, stageOverride, dateOverride) {
+    var card = document.getElementById('card_' + scaleId);
+    var box = document.getElementById('conc_' + scaleId);
+    if (!card || !box || box.getAttribute('data-modified') !== 'true') return null;
+
+    var def = (typeof SCALES_DATA_32 !== 'undefined')
+      ? SCALES_DATA_32.find(function (s) { return s.id === scaleId; })
+      : null;
+    var quickValues = {};
+    card.querySelectorAll('.scale-select').forEach(function (sel) {
+      if (sel.id) quickValues[sel.id] = String(sel.value || '');
+    });
+    var text = (box.innerText || box.textContent || '').trim();
+    return {
+      scaleId: scaleId,
+      scaleName: def ? def.name : scaleId,
+      abbr: (def && def.abbr) || scaleId,
+      mode: 'quick',
+      stage: stageOverride || guessDefaultStage(activePatient(), scaleId),
+      date: dateOverride || todayIso(),
+      headline: text.split('\n')[0].slice(0, 120),
+      detail: text,
+      remark: '',
+      state: { quickValues: quickValues }
+    };
+  }
+
+  function applyQuickCardState(rec) {
+    var card = document.getElementById('card_' + rec.scaleId);
+    var st = rec && rec.state && rec.state.quickValues;
+    if (!card || !st) return false;
+    var changed = false;
+    Object.keys(st).forEach(function (selId) {
+      var el = document.getElementById(selId);
+      if (el) {
+        el.value = st[selId];
+        changed = true;
+      }
+    });
+    if (changed && typeof updateScaleConclusion === 'function') {
+      updateScaleConclusion(rec.scaleId);
+    }
+    return changed;
+  }
+
+  function guessDefaultStage(p, scaleId) {
+    var prev = historyForScale(p, scaleId);
+    if (!prev.length) return '初期评定';
+    if (prev.some(function (r) { return r.stage === '初期评定'; }) && !prev.some(function (r) { return r.stage === '中期评定'; })) {
+      return '中期评定';
+    }
+    if (prev.some(function (r) { return r.stage === '中期评定'; })) return '终期/出院评定';
+    return '复评';
+  }
+
+  // ---------- 持久化到当前患者档案 ----------
+  async function persistRecord(rec, opts) {
+    opts = opts || {};
+    var p = activePatient();
+    if (!p) {
+      if (!opts.silentNoPatient) toast('请先在「患者管理」选择一位在院患者，即可保存至患者档案');
+      return null;
+    }
+    if (p.status === 'out') {
+      if (!opts.silentNoPatient) toast('当前患者已出院归档，无法修改档案中的量表记录');
+      return null;
+    }
+
+    p.scaleHistory = Array.isArray(p.scaleHistory) ? p.scaleHistory.slice() : [];
+    var nowIso = new Date().toISOString();
+    var sameIdx = p.scaleHistory.findIndex(function (r) {
+      return r.scaleId === rec.scaleId && r.date === rec.date && r.stage === rec.stage && r.mode === rec.mode;
+    });
+
+    var savedRec;
+    if (sameIdx >= 0) {
+      savedRec = Object.assign({}, p.scaleHistory[sameIdx], rec, {
+        id: p.scaleHistory[sameIdx].id,
+        savedAt: nowIso
+      });
+      p.scaleHistory[sameIdx] = savedRec;
+    } else {
+      savedRec = Object.assign({}, rec, {
+        id: genId(),
+        savedAt: nowIso
+      });
+      p.scaleHistory.push(savedRec);
+    }
+
+    // 初期评定时如入院常规评定对应项为空，同步回写巴氏指数/跌倒/营养/疼痛分值
+    var scoreNum = extractMainScore(savedRec.headline || savedRec.detail);
+    if (scoreNum !== null && (!savedRec.stage || savedRec.stage === '初期评定')) {
+      var sid = String(savedRec.scaleId || '');
+      if (/barthel|mbi/i.test(sid) && !p.evalBarthel) p.evalBarthel = String(Math.round(scoreNum));
+      else if (/morse|fall/i.test(sid) && !p.evalFall) p.evalFall = String(Math.round(scoreNum));
+      else if (/nrs2002|nutrition/i.test(sid) && p.evalNutrition === '') p.evalNutrition = String(Math.round(scoreNum));
+      else if (/vas|nrs/i.test(sid) && !p.evalPain) p.evalPain = String(Math.round(scoreNum));
+    }
+
+    p.updatedAt = nowIso;
+    if (typeof window.paSaveExternalPatient === 'function') {
+      var ok = await window.paSaveExternalPatient(p);
+      if (!ok) return null;
+    }
+    refreshUI();
+
+    if (opts.writeToNote && typeof window.paAppendExternalNote === 'function') {
+      var noteTxt = formatNoteText(savedRec, p);
+      if (opts.closeModal && typeof closeFullScaleModal === 'function') closeFullScaleModal();
+      window.paAppendExternalNote(noteTxt, '量表评定 · ' + (savedRec.abbr || savedRec.scaleName));
+    } else if (!opts.silentToast) {
+      var prior = findPriorRecord(p, savedRec);
+      toast('✅ 已保存「' + savedRec.scaleName + '（' + savedRec.stage + '）」至患者档案' + (prior ? '（可随时对比前次记录）' : ''));
+    }
+    return savedRec;
+  }
+
+  // ---------- 公共动作：完整量表弹窗 ----------
+  async function saveFullModal(writeToNote) {
+    var rec = captureFullModal();
+    if (!rec) { toast('未检测到当前打开的量表'); return null; }
+    var p = activePatient();
+    if (!p) {
+      if (writeToNote) {
+        var stage = rec.stage ? ('【' + rec.stage + '量表评定】') : '【专科量表评定】';
+        var txt = stage + rec.detail + (rec.remark ? (' 康复意见：' + rec.remark) : '');
+        if (typeof closeFullScaleModal === 'function') closeFullScaleModal();
+        if (typeof window.paAppendExternalNote === 'function') window.paAppendExternalNote(txt, '完整量表评定');
+      } else {
+        toast('请先在「患者管理」选择一位在院患者后再保存到档案');
+      }
+      return null;
+    }
+    return await persistRecord(rec, { writeToNote: !!writeToNote, closeModal: !!writeToNote });
+  }
+
+  function importPrevToFullModal(recId) {
+    var p = activePatient();
+    var scaleId = typeof activeFullScaleId !== 'undefined' ? activeFullScaleId : '';
+    if (!p || !scaleId) return;
+    var list = historyForScale(p, scaleId).filter(function (r) { return r.mode === 'full'; });
+    if (!list.length) {
+      toast('当前患者暂无该量表的完整评定存档');
+      return;
+    }
+    var sel = document.getElementById('fsPrevRecordSelect');
+    var targetId = recId || (sel ? sel.value : '');
+    var rec = (targetId && list.find(function (r) { return r.id === targetId; })) || list[0];
+    if (!rec) return;
+    applyFullModalState(rec, true);
+    toast('📥 已导入前次（' + (rec.date || '') + ' ' + (rec.stage || '') + '）评定结果，请核对并调整变化项');
+  }
+
+  // ---------- 公共动作：快捷量表卡片 ----------
+  async function saveQuickOne(scaleId, writeToNote, silentToast) {
+    var rec = captureQuickCard(scaleId);
+    if (!rec) {
+      if (!silentToast) toast('请先填写本次评定结果');
+      return null;
+    }
+    return await persistRecord(rec, { writeToNote: !!writeToNote, silentToast: !!silentToast });
+  }
+
+  function importPrevQuickOne(scaleId) {
+    var p = activePatient();
+    if (!p) { toast('请先在「患者管理」选择患者'); return; }
+    var list = historyForScale(p, scaleId);
+    var qRec = list.find(function (r) { return r.mode === 'quick' && r.state && r.state.quickValues; });
+    if (qRec && applyQuickCardState(qRec)) {
+      toast('📥 已导入前次（' + (qRec.date || '') + ' ' + (qRec.stage || '') + '）结果，请按需微调复评');
+      return;
+    }
+    var fRec = list.find(function (r) { return r.mode === 'full'; });
+    if (fRec && typeof openFullScaleModal === 'function') {
+      openFullScaleModal(scaleId);
+      setTimeout(function () { importPrevToFullModal(fRec.id); }, 40);
+      return;
+    }
+    toast('该量表暂无可导入的快捷评定存档，可点击「完整量表」查看');
+  }
+
+  async function saveQuickBatch(writeToNote, silentIfNone) {
+    var p = activePatient();
+    if (!p) {
+      toast('请先在「患者管理」选择一位在院患者');
+      return;
+    }
+    if (p.status === 'out') {
+      toast('当前患者已出院归档');
+      return;
+    }
+    var list = (typeof SCALES_DATA_32 !== 'undefined' && Array.isArray(SCALES_DATA_32)) ? SCALES_DATA_32 : [];
+    var stageEl = document.getElementById('paScaleBatchStage');
+    var stage = stageEl ? stageEl.value : '';
+    var savedList = [];
+    for (var i = 0; i < list.length; i++) {
+      var rec = captureQuickCard(list[i].id, stage || undefined, todayIso());
+      if (!rec) continue;
+      var saved = await persistRecord(rec, { silentToast: true, writeToNote: false });
+      if (saved) savedList.push(saved);
+    }
+    if (!savedList.length) {
+      if (!silentIfNone) toast('尚无已填写的快捷量表，请先在下方卡片中选择评定结果');
+      return;
+    }
+    if (writeToNote && typeof window.paAppendExternalNote === 'function') {
+      var lines = savedList.map(function (r, idx) {
+        return (idx + 1) + '. ' + formatNoteText(r, p);
+      });
+      var fullTxt = '【专科康复评定记录（共 ' + savedList.length + ' 项）】\n' + lines.join('\n');
+      window.paAppendExternalNote(fullTxt, savedList.length + ' 项量表评定');
+    } else {
+      toast('✅ 已保存 ' + savedList.length + ' 项量表到「' + p.name + '」档案！');
+    }
+  }
+
+  function importPreviousBatch() {
+    var p = activePatient();
+    if (!p) { toast('请先在「患者管理」选择患者'); return; }
+    var hist = sortedHistory(p).filter(function (r) { return r.mode === 'quick' && r.state && r.state.quickValues; });
+    if (!hist.length) {
+      var fullOnly = sortedHistory(p).filter(function (r) { return r.mode === 'full'; });
+      toast(fullOnly.length ? '该患者已保存完整量表，请在下方历史列表点「🔄 复评导入」打开对应完整量表' : '当前患者暂无已保存的量表记录');
+      return;
+    }
+    var seen = Object.create(null);
+    var count = 0;
+    hist.forEach(function (rec) {
+      if (seen[rec.scaleId]) return;
+      seen[rec.scaleId] = 1;
+      if (applyQuickCardState(rec)) count++;
+    });
+    if (count > 0) toast('📥 已一键导入 ' + count + ' 项前次快捷量表结果，请修改本次复评变化项后保存！');
+    else toast('当前患者暂无已保存的快捷量表条目');
+  }
+
+  // ---------- 从档案记录直接复评打开 / 写入病程 / 删除 ----------
+  function reEvaluateFromArchive(recId) {
+    var p = activePatient();
+    if (!p) { toast('请先选择患者'); return; }
+    var rec = sortedHistory(p).find(function (r) { return r.id === recId; });
+    if (!rec) return;
+    if (typeof switchTab === 'function') switchTab('tab-scales');
+    if (rec.mode === 'full' && typeof openFullScaleModal === 'function' && typeof FULL_SCALES_DEF !== 'undefined' && FULL_SCALES_DEF[rec.scaleId]) {
+      openFullScaleModal(rec.scaleId);
+      setTimeout(function () {
+        applyFullModalState(rec, true);
+        toast('📥 已载入「' + (rec.date || '') + ' ' + (rec.stage || '') + '」记录用于本次复评');
+      }, 40);
+      return;
+    }
+    if (typeof renderAllScales === 'function') renderAllScales();
+    if (applyQuickCardState(rec)) {
+      var card = document.getElementById('card_' + rec.scaleId);
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      toast('📥 已载入「' + (rec.date || '') + ' ' + (rec.stage || '') + '」快捷结果用于复评');
+    } else if (typeof openFullScaleModal === 'function' && typeof FULL_SCALES_DEF !== 'undefined' && FULL_SCALES_DEF[rec.scaleId]) {
+      openFullScaleModal(rec.scaleId);
+    }
+  }
+
+  function writeRecordToNote(recId) {
+    var p = activePatient();
+    if (!p) { toast('请先选择患者'); return; }
+    var rec = sortedHistory(p).find(function (r) { return r.id === recId; });
+    if (!rec) return;
+    var txt = formatNoteText(rec, p);
+    if (typeof window.paAppendExternalNote === 'function') {
+      window.paAppendExternalNote(txt, '量表评定 · ' + (rec.abbr || rec.scaleName));
+    }
+  }
+
+  async function deleteRecord(recId) {
+    var p = activePatient();
+    if (!p || p.status === 'out') return;
+    if (!confirm('确认从当前患者档案中删除这条量表保存记录？')) return;
+    p.scaleHistory = (Array.isArray(p.scaleHistory) ? p.scaleHistory : []).filter(function (r) { return r.id !== recId; });
+    p.updatedAt = new Date().toISOString();
+    if (typeof window.paSaveExternalPatient === 'function') {
+      await window.paSaveExternalPatient(p);
+    }
+    refreshUI();
+    toast('已删除该条量表档案记录');
+  }
+
+  // ---------- 每日病程页「📊 引用已存量表」弹窗 ----------
+  function openDailyPullDialog() {
+    var p = activePatient();
+    if (!p || p.status === 'out') { toast('请先选择在院患者'); return; }
+    var list = sortedHistory(p);
+    if (!list.length) {
+      toast('当前患者尚未保存专科量表，点击左侧「前往评定量表」填写并保存后即可引用');
+      return;
+    }
+    var dlg = document.getElementById('paScalePullDialog');
+    var body = document.getElementById('paScalePullBody');
+    if (!dlg || !body) return;
+    body.innerHTML = list.map(function (r) {
+      var prior = findPriorRecord(p, r);
+      var cmp = formatComparison(r, prior);
+      return '<div class="pa-scale-hist-row">' +
+        '<div class="pa-scale-hist-info">' +
+          '<div><strong>' + esc(r.scaleName) + '</strong> <span class="pa-chip" style="font-size:11px;padding:0 6px;">' + esc(r.stage || '评定') + ' · ' + esc(r.date || '') + '</span></div>' +
+          '<div class="pa-scale-hist-sub">' + esc(r.headline || r.detail) + (cmp ? (' <span style="color:#0f766e;font-weight:700;">' + esc(cmp) + '</span>') : '') + '</div>' +
+        '</div>' +
+        '<div class="pa-scale-hist-ops">' +
+          '<button type="button" class="btn btn-primary btn-xs" onclick="PaScaleArchive.insertFromPull(\'' + esc(r.id) + '\')">✍️ 插入病程</button>' +
+          '<button type="button" class="btn btn-default btn-xs" onclick="document.getElementById(\'paScalePullDialog\').close();PaScaleArchive.reEvaluateFromArchive(\'' + esc(r.id) + '\')">🔄 去复评</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    if (!dlg.open) dlg.showModal();
+  }
+
+  function insertFromPull(recId) {
+    var dlg = document.getElementById('paScalePullDialog');
+    if (dlg && dlg.open) dlg.close();
+    writeRecordToNote(recId);
+  }
+
+  // ---------- 渲染 / 刷新 UI ----------
+  function ensureArchiveBar() {
+    var tab = document.getElementById('tab-scales');
+    if (!tab) return null;
+    var bar = document.getElementById('paScaleArchiveBar');
+    if (bar) return bar;
+    var firstCard = tab.querySelector('.card');
+    if (!firstCard) return null;
+    bar = document.createElement('div');
+    bar.id = 'paScaleArchiveBar';
+    bar.className = 'pa-scale-archive-bar';
+    var cardHeader = firstCard.querySelector('.card-header');
+    if (cardHeader && cardHeader.parentNode === firstCard) {
+      cardHeader.insertAdjacentElement('afterend', bar);
+    } else {
+      firstCard.insertBefore(bar, firstCard.firstChild);
+    }
+    return bar;
+  }
+
+  function updateModalArchiveBar(p) {
+    var summaryBar = document.getElementById('fsLiveSummaryBar');
+    if (!summaryBar) return;
+    var wrap = document.getElementById('fsModalArchiveRow');
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.id = 'fsModalArchiveRow';
+      wrap.className = 'fs-archive-strip';
+      summaryBar.parentNode.insertBefore(wrap, summaryBar.nextSibling);
+    }
+
+    // 升级顶部按钮栏（确保含「💾 存档案」与「💾✍️ 保存并记入病程」）
+    var modal = document.getElementById('fullScaleModalOverlay');
+    if (modal) {
+      var writeBtn = modal.querySelector('button[onclick*="insertFullScaleToWorkbench"]');
+      if (writeBtn && !document.getElementById('fsSaveArchiveBtn')) {
+        var saveBtn = document.createElement('button');
+        saveBtn.type = 'button';
+        saveBtn.id = 'fsSaveArchiveBtn';
+        saveBtn.className = 'btn btn-sm';
+        saveBtn.style.cssText = 'background:#f59e0b; color:#ffffff; border:none; font-weight:700;';
+        saveBtn.textContent = '💾 存档案';
+        saveBtn.onclick = function () { saveFullModal(false); };
+        writeBtn.parentNode.insertBefore(saveBtn, writeBtn);
+        writeBtn.textContent = '💾✍️ 保存并记入病程';
+        writeBtn.title = '保存到患者档案并带前后对比写入今日每日病程';
+      }
+    }
+
+    var scaleId = typeof activeFullScaleId !== 'undefined' ? activeFullScaleId : '';
+    if (!p || !scaleId) {
+      wrap.innerHTML = '<span style="color:#64748b;">💡 提示：在「患者管理」选中在院患者后，可保存评定至患者档案并在复评时一键导入前次结果。</span>';
+      return;
+    }
+    var list = historyForScale(p, scaleId);
+    if (!list.length) {
+      wrap.innerHTML = '<span>👤 已绑定档案：<strong>' + esc(p.bed || '') + ' ' + esc(p.name) + '</strong>（该量表暂无历史保存记录，填完点右上角「💾 存档案」或「💾✍️ 保存并记入病程」）</span>';
+      return;
+    }
+    var latest = list[0];
+    var fullList = list.filter(function (r) { return r.mode === 'full'; });
+    var selHtml = fullList.length
+      ? '<select id="fsPrevRecordSelect" class="pa-select" style="width:auto;height:28px;font-size:12px;padding:2px 6px;">' +
+          fullList.map(function (r) {
+            return '<option value="' + esc(r.id) + '">' + esc((r.date || '') + ' · ' + (r.stage || '') + ' · ' + String(r.headline || '').slice(0, 26)) + '</option>';
+          }).join('') +
+        '</select>' +
+        '<button type="button" class="btn btn-primary btn-xs" onclick="PaScaleArchive.importPrevToFullModal()">📥 导入前次结果（复评）</button>'
+      : '<span style="color:#64748b;font-size:12px;">（前次为快捷下拉评定，暂无完整量表分项）</span>';
+
+    wrap.innerHTML =
+      '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;flex:1;min-width:0;">' +
+        '<span class="pa-chip pa-chip-purple" style="font-size:11.5px;">📌 前次（' + esc((latest.date || '') + ' ' + (latest.stage || '')) + '）</span>' +
+        '<span style="color:#0f172a;font-weight:600;font-size:12.5px;">' + esc(latest.headline || latest.detail) + '</span>' +
+      '</div>' +
+      '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' + selHtml + '</div>';
+  }
+
+  function decorateQuickCards(p) {
+    var grid = document.getElementById('scaleGridContainer');
+    if (!grid || !grid.children.length) return;
+    var byScale = Object.create(null);
+    if (p) {
+      sortedHistory(p).forEach(function (r) {
+        if (!byScale[r.scaleId]) byScale[r.scaleId] = [];
+        byScale[r.scaleId].push(r);
+      });
+    }
+    var cards = grid.querySelectorAll('.scale-card[data-scale-id]');
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      var sid = card.getAttribute('data-scale-id');
+      // 1. 卡片操作区加「💾 存档案」按钮
+      var copyBtn = card.querySelector('button[onclick*="copySingleScaleResult"]');
+      if (copyBtn && !card.querySelector('.pa-quick-save-btn')) {
+        var saveBtn = document.createElement('button');
+        saveBtn.type = 'button';
+        saveBtn.className = 'btn btn-default btn-sm pa-quick-save-btn';
+        saveBtn.style.cssText = 'padding:6px 10px; font-size:13px; color:#b45309; border-color:#fcd34d; background:#fffbeb; font-weight:700;';
+        saveBtn.textContent = '💾 存档案';
+        saveBtn.onclick = (function (id) { return function () { saveQuickOne(id, false); }; })(sid);
+        copyBtn.parentNode.insertBefore(saveBtn, copyBtn);
+      }
+
+      // 2. 卡片顶部/底部历史记录提示条 +「📥 导入前次」
+      var oldBanner = card.querySelector('.pa-scale-card-hist');
+      var hist = byScale[sid] || [];
+      if (hist.length) {
+        var latest = hist[0];
+        if (!oldBanner) {
+          oldBanner = document.createElement('div');
+          oldBanner.className = 'pa-scale-card-hist';
+          var concBox = card.querySelector('.scale-conclusion-box');
+          if (concBox) concBox.parentNode.insertBefore(oldBanner, concBox);
+          else card.appendChild(oldBanner);
+        }
+        oldBanner.innerHTML =
+          '<div class="pa-sch-txt">📌 <strong>已存（' + esc((latest.date || '') + ' ' + (latest.stage || '')) + '）：</strong>' + esc(String(latest.headline || latest.detail).slice(0, 56)) + '</div>' +
+          '<button type="button" class="btn btn-default btn-xs" style="color:#0369a1;border-color:#7dd3fc;font-weight:700;white-space:nowrap;" onclick="PaScaleArchive.importPrevQuickOne(\'' + esc(sid) + '\')">📥 导入前次</button>';
+      } else if (oldBanner) {
+        oldBanner.remove();
+      }
+    }
+  }
+
+  function refreshUI() {
+    var p = activePatient();
+    var bar = ensureArchiveBar();
+    if (bar) {
+      var hist = sortedHistory(p);
+      if (!p) {
+        bar.innerHTML =
+          '<div class="pa-sab-top">' +
+            '<span>📊 <strong>量表档案联动：</strong>当前未选择患者档案，可先在「患者管理」选择在院患者以启用保存与复评前后对比。</span>' +
+          '</div>';
+      } else {
+        var rowsHtml = hist.length
+          ? '<details class="pa-sab-details" open><summary>📂 <strong>「' + esc(p.name) + '」已保存的量表记录（共 ' + hist.length + ' 份）</strong></summary>' +
+              '<div class="pa-sab-list">' +
+                hist.map(function (r) {
+                  var prior = findPriorRecord(p, r);
+                  var cmp = formatComparison(r, prior);
+                  return '<div class="pa-scale-hist-row">' +
+                    '<div class="pa-scale-hist-info">' +
+                      '<div><strong>' + esc(r.scaleName) + '</strong> <span class="pa-chip" style="font-size:11px;padding:0 6px;">' + esc((r.date || '') + ' · ' + (r.stage || '评定')) + '</span>' + (r.mode === 'full' ? '<span class="pa-chip pa-chip-purple" style="font-size:10.5px;padding:0 5px;">完整量表</span>' : '') + '</div>' +
+                      '<div class="pa-scale-hist-sub">' + esc(r.headline || r.detail) + (cmp ? (' <span style="color:#0f766e;font-weight:700;">' + esc(cmp) + '</span>') : '') + '</div>' +
+                    '</div>' +
+                    '<div class="pa-scale-hist-ops">' +
+                      '<button type="button" class="btn btn-default btn-xs" style="color:#0369a1;border-color:#7dd3fc;font-weight:700;" onclick="PaScaleArchive.reEvaluateFromArchive(\'' + esc(r.id) + '\')">🔄 复评导入</button>' +
+                      '<button type="button" class="btn btn-primary btn-xs" onclick="PaScaleArchive.writeRecordToNote(\'' + esc(r.id) + '\')">✍️ 记入病程</button>' +
+                      (p.status !== 'out' ? '<button type="button" class="btn btn-default btn-xs" style="color:#dc2626;" onclick="PaScaleArchive.deleteRecord(\'' + esc(r.id) + '\')">删除</button>' : '') +
+                    '</div>' +
+                  '</div>';
+                }).join('') +
+              '</div>' +
+            '</details>'
+          : '<div style="font-size:12.5px;color:#64748b;margin-top:4px;">该患者暂无已保存的量表记录；在下方卡片或「完整量表」填写后点击保存即可自动纳入档案并在病程中引用。</div>';
+
+        bar.innerHTML =
+          '<div class="pa-sab-top">' +
+            '<div>' +
+              '<span style="font-weight:800;color:#0f172a;">👤 绑定患者：' + esc((p.bed ? p.bed + ' ' : '') + p.name) + '</span>' +
+              '<span class="pa-chip pa-chip-green" style="margin-left:6px;">已存量表 ' + hist.length + ' 份</span>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+              '<select id="paScaleBatchStage" class="pa-select" style="width:auto;height:30px;font-size:12.5px;padding:2px 8px;" title="保存快捷量表时标注的评定阶段">' +
+                '<option value="">自动判阶段</option><option>初期评定</option><option>中期评定</option><option>终期/出院评定</option><option>复评</option>' +
+              '</select>' +
+              '<button type="button" class="btn btn-default btn-sm" style="color:#b45309;border-color:#fcd34d;background:#fffbeb;font-weight:700;" onclick="PaScaleArchive.saveQuickBatch(false)">💾 保存已填量表</button>' +
+              '<button type="button" class="btn btn-primary btn-sm" onclick="PaScaleArchive.saveQuickBatch(true)">💾✍️ 保存并记入病程</button>' +
+              '<button type="button" class="btn btn-default btn-sm" style="color:#0369a1;border-color:#7dd3fc;font-weight:700;" onclick="PaScaleArchive.importPreviousBatch()">📥 复评：导入前次</button>' +
+            '</div>' +
+          '</div>' +
+          rowsHtml;
+      }
+    }
+
+    decorateQuickCards(p);
+    updateModalArchiveBar(p);
+  }
+
+  // ---------- 挂钩 openFullScaleModal 与 renderAllScales，以及快捷按钮自动保存 ----------
+  function installHooks() {
+    if (typeof window.openFullScaleModal === 'function' && !window.openFullScaleModal._paArchiveWrapped) {
+      var origOpen = window.openFullScaleModal;
+      window.openFullScaleModal = function (scaleId) {
+        origOpen.apply(this, arguments);
+        updateModalArchiveBar(activePatient());
+      };
+      window.openFullScaleModal._paArchiveWrapped = true;
+    }
+
+    if (typeof window.renderAllScales === 'function' && !window.renderAllScales._paArchiveWrapped) {
+      var origRender = window.renderAllScales;
+      window.renderAllScales = function () {
+        origRender.apply(this, arguments);
+        decorateQuickCards(activePatient());
+      };
+      window.renderAllScales._paArchiveWrapped = true;
+    }
+
+    // 点选「追加到病程 / 批量追加」或「写入病程」时自动先保存到患者档案并带入前后对比
+    if (typeof window.insertSingleScaleToWorkbench === 'function' && !window.insertSingleScaleToWorkbench._paArchiveWrapped) {
+      var origSingle = window.insertSingleScaleToWorkbench;
+      window.insertSingleScaleToWorkbench = async function (scaleId) {
+        var p = activePatient();
+        if (p && p.status !== 'out') {
+          var saved = await saveQuickOne(scaleId, true, true);
+          if (saved) return saved;
+        }
+        return origSingle.apply(this, arguments);
+      };
+      window.insertSingleScaleToWorkbench._paArchiveWrapped = true;
+    }
+
+    if (typeof window.insertScaleToNote === 'function' && !window.insertScaleToNote._paArchiveWrapped) {
+      var origBatch = window.insertScaleToNote;
+      window.insertScaleToNote = async function () {
+        var p = activePatient();
+        if (p && p.status !== 'out') {
+          return await saveQuickBatch(true, false);
+        }
+        return origBatch.apply(this, arguments);
+      };
+      window.insertScaleToNote._paArchiveWrapped = true;
+    }
+
+    if (typeof window.insertFullScaleToWorkbench === 'function' && !window.insertFullScaleToWorkbench._paArchiveWrapped) {
+      window.insertFullScaleToWorkbench = function () {
+        return saveFullModal(true);
+      };
+      window.insertFullScaleToWorkbench._paArchiveWrapped = true;
+    }
+  }
+
+  function boot() {
+    installHooks();
+    if (typeof renderAllScales === 'function') {
+      try { renderAllScales(); } catch (e) {}
+    }
+    refreshUI();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 90); });
+  } else {
+    setTimeout(boot, 90);
+  }
+
+  root.PaScaleArchive = {
+    refreshUI: refreshUI,
+    saveFullModal: saveFullModal,
+    importPrevToFullModal: importPrevToFullModal,
+    saveQuickOne: saveQuickOne,
+    importPrevQuickOne: importPrevQuickOne,
+    saveQuickBatch: saveQuickBatch,
+    importPreviousBatch: importPreviousBatch,
+    reEvaluateFromArchive: reEvaluateFromArchive,
+    writeRecordToNote: writeRecordToNote,
+    deleteRecord: deleteRecord,
+    openDailyPullDialog: openDailyPullDialog,
+    insertFromPull: insertFromPull,
+    sortedHistory: sortedHistory,
+    formatNoteText: formatNoteText
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
 </body>

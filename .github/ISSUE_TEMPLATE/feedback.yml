@@ -32,7 +32,7 @@ body:
     id: environment
     attributes:
       label: 软件版本与使用环境（选填）
-      placeholder: 例如，v5.4.33，Windows 11，安装版
+      placeholder: 例如，v5.5.5，Windows 11，安装版
   - type: checkboxes
     id: privacy
     attributes:

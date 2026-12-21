@@ -1,15 +1,15 @@
 Unicode true
 RequestExecutionLevel user
 Name "康复病程助手"
-OutFile "RehabNotes-5.4.33-Setup.exe"
+OutFile "RehabNotes-5.5.5-Setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\RehabNotes"
 SetCompressor /SOLID lzma
 Icon "app.ico"
 UninstallIcon "app.ico"
-VIProductVersion "5.4.33.0"
+VIProductVersion "5.5.5.0"
 VIAddVersionKey "ProductName" "康复病程助手"
 VIAddVersionKey "FileDescription" "康复病程助手 · 离线安装程序"
-VIAddVersionKey "FileVersion" "5.4.33"
+VIAddVersionKey "FileVersion" "5.5.5"
 VIAddVersionKey "LegalCopyright" "© LiuyiLab"
 !include "MUI2.nsh"
 !insertmacro MUI_PAGE_LICENSE "license-utf8.txt"
@@ -34,7 +34,7 @@ Section
   CreateShortcut "$DESKTOP\康复病程助手.lnk" "$INSTDIR\RehabNotes.exe"
   CreateShortcut "$SMPROGRAMS\康复病程助手.lnk" "$INSTDIR\RehabNotes.exe"
   WriteRegStr HKCU "${KEY}" "DisplayName" "康复病程助手"
-  WriteRegStr HKCU "${KEY}" "DisplayVersion" "5.4.33"
+  WriteRegStr HKCU "${KEY}" "DisplayVersion" "5.5.5"
   WriteRegStr HKCU "${KEY}" "Publisher" "LiuyiLab"
   WriteRegStr HKCU "${KEY}" "DisplayIcon" "$INSTDIR\RehabNotes.exe"
   WriteRegStr HKCU "${KEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'

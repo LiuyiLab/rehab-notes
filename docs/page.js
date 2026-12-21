@@ -14,8 +14,8 @@ steps.append(info)
 const full=document.getElementById('full'),current=document.getElementById('current'),modal=document.querySelector('dialog'),big=modal.querySelector('img')
 function view(button){
   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
-  current.src='media/'+button.dataset.img+'.webp'
-  full.href='media/'+button.dataset.img+'.png'
+  current.src='media/'+button.dataset.img+'.webp?v=555'
+  full.href='media/'+button.dataset.img+'.png?v=555'
   current.alt=button.dataset.title+'（虚构病例）'
   info.textContent=button.querySelector('small').textContent
 }

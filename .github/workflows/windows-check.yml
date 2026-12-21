@@ -17,10 +17,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
-          $exe = "RehabNotes-5.4.33-Setup.exe"
-          gh release download v5.4.33 -R "$env:GITHUB_REPOSITORY" --pattern $exe
+          $exe = "RehabNotes-5.5.5-Setup.exe"
+          gh release download v5.5.5 -R "$env:GITHUB_REPOSITORY" --pattern $exe
           if ($LASTEXITCODE -ne 0) { throw 'Could not retrieve the release asset' }
-          if ((Get-FileHash $exe).Hash -ne '6cf611a019675ac8db34dd1c7ee62751fff9a956d4c5e6de1058fb2f285320ca') { throw 'Installer hash mismatch' }
+          if ((Get-FileHash $exe).Hash -ne '9cac0fbb4893bfbce511e7bf78424878e78590b8a966006327a9fa42b75296ef') { throw 'Installer hash mismatch' }
           $env:GH_TOKEN = ''
           $setup = Start-Process ".\$exe" -ArgumentList '/S' -PassThru -Wait
           if ($setup.ExitCode) { throw "NSIS exit code $($setup.ExitCode)" }

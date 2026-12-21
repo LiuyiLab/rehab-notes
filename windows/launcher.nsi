@@ -5,10 +5,10 @@ AutoCloseWindow true
 Name "康复病程助手"
 Icon "app.ico"
 OutFile "RehabNotes.exe"
-VIProductVersion "5.4.33.0"
+VIProductVersion "5.5.5.0"
 VIAddVersionKey "ProductName" "康复病程助手"
 VIAddVersionKey "FileDescription" "康复病程助手 · 本机启动器"
-VIAddVersionKey "FileVersion" "5.4.33"
+VIAddVersionKey "FileVersion" "5.5.5"
 VIAddVersionKey "LegalCopyright" "© LiuyiLab"
 Section
   InitPluginsDir

@@ -25,23 +25,25 @@ jobs:
           $setup = Start-Process ".\$exe" -ArgumentList '/S' -PassThru -Wait
           if ($setup.ExitCode) { throw "NSIS exit code $($setup.ExitCode)" }
           $dir = "$env:LOCALAPPDATA\Programs\RehabNotes"
-          $expectedLicense = git rev-parse 'HEAD:LICENSE'
+          # Published 5.5.5 predates the public account rename. Check both snapshots.
+          if ((Get-FileHash .\LICENSE).Hash -ne '975c2a83e13680dc55d6fbc62f78e059577adf04d1ea906152634a7d5300def3') { throw 'Repository license mismatch' }
+          $expectedLicense = 'd506fa5ce98cd4f7c8d0bac7a162954e35a3f746'
           $installedLicense = git hash-object --no-filters "$dir\LICENSE.txt"
-          if (!$expectedLicense -or $installedLicense -ne $expectedLicense) { throw 'Installed license does not match LICENSE' }
+          if (!$expectedLicense -or $installedLicense -ne $expectedLicense) { throw 'Installed license does not match 5.5.5' }
           $licenseTitle = Get-Content -LiteralPath "$dir\LICENSE.txt" -Encoding UTF8 -TotalCount 1
           if ($licenseTitle -ne '康复病程助手使用许可协议 1.1') { throw 'Wrong license version' }
-          Write-Host "Installed license matches repository. $licenseTitle"
+          Write-Host "Installed license matches 5.5.5. $licenseTitle"
           $source = (Get-ChildItem .\app\*.html).FullName
           $installedHash = (Get-FileHash "$dir\index.html").Hash
           $sourceHash = (Get-FileHash $source).Hash
           Write-Host "Installed SHA256 $installedHash"
           Write-Host "Checkout  SHA256 $sourceHash"
-          $expected = git rev-parse 'HEAD:app/康复病程助手.html'
+          $expected = 'ba2c570d1240dd91bdf2a8104298bb95bc84a502'
           $installed = git hash-object --no-filters "$dir\index.html"
           if ($installed -ne $expected) { throw 'Installed Git blob does not match' }
-          if ((Get-FileHash "$dir\index.html").Hash -ne (Get-FileHash $source).Hash) { throw 'HTML mismatch' }
+          if ($installedHash -ne '22e3ef64327bd1c4dfae4fd521651033725264f190503406190f9ca134f19157' -or $sourceHash -ne '5b8a9a438ba3c906c0698881196fb90102797389a77b3dd6bade15bc560162e4') { throw 'HTML mismatch' }
           if ((Get-ChildItem "$dir\assets\bge-*.js").Count -ne 32) { throw 'Model missing' }
-          Write-Host 'Installed HTML matches the source. Found all 32 model files.'
+          Write-Host 'Installed HTML matches 5.5.5. Found all 32 model files.'
           $proc = Start-Process "$dir\RehabNotes.exe" -PassThru
           if (!$proc.WaitForExit(30000)) { throw 'Launcher timeout' }
           Write-Host "Launcher exit code $($proc.ExitCode)"

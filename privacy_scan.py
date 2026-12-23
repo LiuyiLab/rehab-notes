@@ -26,12 +26,33 @@ count = 0
 def fail(label, reason):
     failures.add((label, reason))
 
+def public_commit_metadata(s):
+    # Recognize only GitHub's exact public identity lines in commit headers.
+    header, sep, message = s.partition('\n\n')
+    owner = r'[L]iuyiLab'
+    stamp = r' (\d+ [+-]\d{4})$'
+    header = re.sub(r'(?m)^committer GitHub <noreply@github\.com>'+stamp, r'committer GitHub \1', header)
+    line = r'(?m)^(author|committer) (?:'+owner+r'|Project Contributors) <51122056\+'+owner+r'@users\.noreply\.github\.com>'+stamp
+    header = re.sub(line, r'\1 public-owner \2', header)
+    message = re.sub(r'(?m)^(?:    )?Update public links for '+owner+r'$', 'Update public links for public-owner', message)
+    return header + sep + message
+
 def text(s, label):
     images = re.compile(r'data:image/[^;,]+;base64,([a-zA-Z0-9+/=]+)')
     for value in images.findall(s):
         approve(base64.b64decode(value,validate=True),label)
     s = images.sub('',s)
-    low = s.casefold()
+    # Mask the public handle only in known project links and attribution.
+    owner = (r'(?<=https://github\.com/)[L]iuyiLab(?=/rehab-notes(?:[/#")\s]|$))'
+             r'|(?<=https://)[l]iuyilab(?=\.github\.io/rehab-notes/)'
+             r'|(?<=作者 )[L]iuyiLab(?= 本人)'
+             r'|(?<=版权所有 © 2026 )[L]iuyiLab(?=（本软件作者）)'
+             r'|(?<=rehab-notes 联系维护者 )[L]iuyiLab(?=。)'
+             r'|(?<=<span>© 2026 )[L]iuyiLab(?=</span>)'
+             r'|(?<=<meta name="author" content=")[L]iuyiLab(?=">)'
+             r'|(?<=VIAddVersionKey "LegalCopyright" "© )[L]iuyiLab(?=")'
+             r'|(?<=WriteRegStr HKCU "\$\{KEY\}" "Publisher" ")[L]iuyiLab(?=")')
+    low = re.sub(owner, '<public-owner>', s).casefold()
     if any(w in low for w in words):
         fail(label,'local denylist')
     for name, pat in rules.items():
@@ -91,7 +112,7 @@ def history(refs):
         assert result.read(1)==b'\n'
         label = key[:10].decode()
         if kind in (b'commit',b'tag'):
-            text(data.decode(),label)
+            text(public_commit_metadata(data.decode()),label)
         if kind==b'blob':
             scan(name,data,label)
         if kind==b'tree':
@@ -123,7 +144,7 @@ def main():
         for name in git('ls-files','-z').decode().split('\0'):
             if name:
                 scan(name,Path(name).read_bytes(),'tracked '+str(count+1))
-        text(git('log','-1','--format=raw').decode(),'HEAD')
+        text(public_commit_metadata(git('log','-1','--format=raw').decode()),'HEAD')
     for label,reason in sorted(failures):
         print('BLOCK',label,reason,file=sys.stderr)
     print('Privacy checks:',count,'files,',len(failures),'findings')

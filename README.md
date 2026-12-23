@@ -1,6 +1,8 @@
-# 康复病程助手
+# 康复病程助手 · Rehab Notes
 
-面向康复科医生的离线病程书写工具。在同一份患者档案里记录查房所见，对照历次评定，编辑并保存当天的病程。
+康复病程助手是一款面向康复科医生的 Windows 离线病历书写工具。查房后，医生可以把当天的观察整理成病程记录草稿，对照历次康复评定量表，核实变化后再保存。首程、每日病程和出院小结可以一起导出为 Word 文档。
+
+*Rehab Notes is an offline Windows app for rehabilitation physicians. Draft progress notes from ward rounds, compare assessments over time and export clinical notes to Word.*
 
 **[观看新版实操 · 2 分 36 秒](https://liuyilab.github.io/rehab-notes/)**　·　[下载 Windows 版 v5.5.5](https://github.com/LiuyiLab/rehab-notes/releases/download/v5.5.5/RehabNotes-5.5.5-Setup.exe)　·　[版本说明与校验](https://github.com/LiuyiLab/rehab-notes/releases/tag/v5.5.5)
 

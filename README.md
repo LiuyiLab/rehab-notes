@@ -4,21 +4,21 @@
 
 *Rehab Notes is an offline Windows app for rehabilitation physicians. Draft progress notes from ward rounds, compare assessments over time and export clinical notes to Word.*
 
-**[观看新版实操 · 2 分 36 秒](https://liuyilab.github.io/rehab-notes/)**　·　[下载 Windows 版 v5.5.5](https://github.com/LiuyiLab/rehab-notes/releases/download/v5.5.5/RehabNotes-5.5.5-Setup.exe)　·　[版本说明与校验](https://github.com/LiuyiLab/rehab-notes/releases/tag/v5.5.5)
+**[观看操作演示 · 2 分 36 秒](https://liuyilab.github.io/rehab-notes/)**　·　[下载 Windows 版 v5.5.7](https://github.com/LiuyiLab/rehab-notes/releases/download/v5.5.7/RehabNotes-Archive-Universal-v5.5.7-Setup.exe)　·　[版本说明与校验](https://github.com/LiuyiLab/rehab-notes/releases/tag/v5.5.7)
 
 **同行个人及公立医院科室内部使用免费，商用须事先取得作者本人的书面授权。** [使用许可](#使用许可) · [反馈问题](https://github.com/LiuyiLab/rehab-notes/issues/new?template=feedback.yml) · [参与共建](https://github.com/LiuyiLab/rehab-notes/issues/new?template=contribute.yml)
 
 [![康复病程助手 v5.5.5 实操，点击播放](docs/media/cover.jpg)](https://liuyilab.github.io/rehab-notes/#demo)
 
-新版视频使用 v5.5.5 虚构病例，覆盖 11 个功能页，可按章节选看。[跟着 18 床练习查房和出院归档](https://liuyilab.github.io/rehab-notes/#screens) · [下载中文字幕](https://liuyilab.github.io/rehab-notes/media/RehabNotes.zh-Hans.srt?v=555tour1)
+演示使用 v5.5.5 的虚构病例，覆盖 11 个功能页，可按章节选看。[跟着 18 床练习查房和出院归档](https://liuyilab.github.io/rehab-notes/#screens) · [下载中文字幕](https://liuyilab.github.io/rehab-notes/media/RehabNotes.zh-Hans.srt?v=555tour1)
 
-## v5.5.5 更新
+## v5.5.7 更新
 
-- **量表复评**　评定结果可以存入患者档案。复评时导入上次结果，逐项核对本次变化，再用「保存并记入病程」写入对照。
-- **诊断与编码**　点击诊断名称或 ICD-10 编码即可查找和修改。可以拖动排序，也可以点击「设首诊」调整第一诊断。
-- **工伤评估**　康复计划、初期评估、中期评估、终期评估和治疗清单可分别填写日期与评定人。「同步五单」可统一日期，签名栏可留空手签。
+- **工伤治疗清单**　从治疗单提取项目时，带分组标记的项目也会纳入核对。仍跳过标有「拟·」「仅计划」或仅供临床参考的条目。实做次数需要另行核实。
+- **工伤五单打印与导出**　复制、打印和导出的单据标题移除「草稿」字样。调整 A4 打印留白，打印前请核对项目、日期和签名。
+- **档案通用版标识**　桌面快捷方式和 Windows 应用列表显示「康复病程助手（档案通用版）」。安装目录和档案存储位置沿用上一版。
 
-升级前，请先导出档案备份并验证能否恢复。 [下载本版源码 ZIP](https://github.com/LiuyiLab/rehab-notes/archive/refs/tags/v5.5.5.zip) · [查看历史版本](https://github.com/LiuyiLab/rehab-notes/releases)
+升级前，请先导出档案备份并验证能否恢复。 [下载本版源码 ZIP](https://github.com/LiuyiLab/rehab-notes/archive/refs/tags/v5.5.7.zip) · [查看历史版本](https://github.com/LiuyiLab/rehab-notes/releases)
 
 ## 用示范病例试写一条病程
 
@@ -59,7 +59,7 @@
 
 [阅读使用许可 1.1](https://github.com/LiuyiLab/rehab-notes/blob/main/LICENSE) · [许可文本](https://liuyilab.github.io/rehab-notes/license-1.1.txt) · [商业授权洽询](https://github.com/LiuyiLab/rehab-notes/issues/new?template=commercial.yml)
 
-v5.5.5 的 [ZIP 源码包](https://github.com/LiuyiLab/rehab-notes/archive/refs/tags/v5.5.5.zip) 和 [TAR.GZ 源码包](https://github.com/LiuyiLab/rehab-notes/archive/refs/tags/v5.5.5.tar.gz) 根目录的 `LICENSE`、Windows 安装向导及安装目录中的 `LICENSE.txt` 均采用 1.1 版协议。此前下载的旧包也可按 1.1 版使用，无需重装。
+v5.5.7 的 [ZIP 源码包](https://github.com/LiuyiLab/rehab-notes/archive/refs/tags/v5.5.7.zip) 和 [TAR.GZ 源码包](https://github.com/LiuyiLab/rehab-notes/archive/refs/tags/v5.5.7.tar.gz) 根目录的 `LICENSE`、Windows 安装向导及安装目录中的 `LICENSE.txt` 均采用 1.1 版协议。此前下载的旧包也可按 1.1 版使用，无需重装。
 
 ## 邀请同行共建
 

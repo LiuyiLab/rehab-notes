@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="LiuyiLab">
-<title>康复病程助手 · v5.5.5</title>
+<title>康复病程助手 · 档案通用版 v5.5.7</title>
 <style>
 /* 严格 ES5 纯 CSS 设计，零外部依赖，完全兼容 IE11/Edge/Chrome/Safari */
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -3978,7 +3978,7 @@ body:has(#paReaderDialog[open]){overflow:hidden}
           <span>康复病程助手</span>
           <span style="background:linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color:#78350f; font-size:13px; font-weight:800; padding:2px 8px; border-radius:4px; border:1px solid #fde68a; box-shadow:0 1px 3px rgba(0,0,0,0.12); letter-spacing:0.3px;">离线通用版</span>
         </span>
-        <span class="badge" style="background:#10b981; color:#ffffff; font-size:12.5px; font-weight:700; padding:2px 9px; border-radius:12px; letter-spacing:0.5px; box-shadow:0 1px 3px rgba(0,0,0,0.15);">v5.5.5 · 2026-12-21</span>
+        <span class="badge" style="background:#10b981; color:#ffffff; font-size:12.5px; font-weight:700; padding:2px 9px; border-radius:12px; letter-spacing:0.5px; box-shadow:0 1px 3px rgba(0,0,0,0.15);">v5.5.7 · 2026-12-28</span>
       </div>
       <div class="header-subtitle">病情整理 · 病程模板 · 查房记录 · 出院归档 · 商用须经作者书面授权</div>
     </div>
@@ -4128,9 +4128,9 @@ body:has(#paReaderDialog[open]){overflow:hidden}
               <div class="pa-metrics-row">
                 <span id="paDischargeDuePill" class="pa-chip pa-chip-green">🟢 住院第 1 天</span>
                 <span id="paQuickCmiRef" class="pa-chip pa-chip-purple pa-ref-chip-link" onclick="switchTab('tab-insurance')" title="按第一诊断自动匹配的院内 DRG/CMI 参考值（只读，点击进入医保测算）">参考 CMI/RW：待匹配</span>
-                <span id="paRefAvgCostChip" class="pa-chip pa-chip-blue pa-ref-chip-link" onclick="switchTab('tab-insurance')" title="依据 2025 康复专科对应病种统计的次均住院总费用（只读，点击查看医保测算）">院内均次：待匹配</span>
-                <span id="paRefDailyChip" class="pa-chip pa-chip-teal pa-ref-chip-link" onclick="switchTab('tab-insurance')" title="按本病种院内均次费用 ÷ 平均住院日折算的参考日均（只读）">参考日均：--</span>
-                <span id="paRefBedDayChip" class="pa-chip pa-ref-chip-link" onclick="switchTab('tab-insurance')" title="职工医保康复按床日课件参考分组与单日定额（只读，点击进入医保测算分段试算）" hidden>本地床日：--</span>
+                <span id="paRefAvgCostChip" class="pa-chip pa-chip-blue" hidden></span>
+                <span id="paRefDailyChip" class="pa-chip pa-chip-teal" hidden></span>
+                <span id="paRefBedDayChip" class="pa-chip" hidden></span>
               </div>
               <div class="pa-metrics-subrow">
                 <div id="paCostAlertText" class="pa-cost-alert-inline">按第一诊断自动匹配院内参考费用与平均住院日（只读，实际费用以 HIS 结算为准）</div>
@@ -10517,7 +10517,7 @@ X线片：右踝关节骨折术后改变，骨折线清晰，未见连续骨痂�
       <!-- 顶部欢迎 Hero Banner -->
       <div class="guide-hero">
         <div class="guide-hero-badge">💡 快速上手 · 临床实用操作全景指南</div>
-        <div class="guide-hero-title">康复病程助手（离线通用版 v5.5.5 · 2026-12-21）· 全流程实操与医保质控指南</div>
+        <div class="guide-hero-title">康复病程助手（离线通用版 v5.5.7 · 2026-12-28）· 全流程实操与医保质控指南</div>
         <div class="guide-hero-desc">面向康复医学科临床医师打造，离线单文件运行：集成患者管理（首程整理、全量 435 条 ICD-10 点选与拖拽换序、按诊断只读院内费用与 CMI/床日参考、出院归档）、每日病程（序列插篇、全病程督查质控、6,945 条病程模板编辑导出）、康复治疗单（全诊断开单、10 类病程禁忌智能核查、预估日费与纯净 A4 打印）及 250 份规范病种库，按 Ctrl+K 全局检索。</div>
         <div class="guide-hero-actions">
           <button class="btn btn-primary" style="background:#ffffff; color:#0369a1; font-weight:bold; box-shadow:0 2px 8px rgba(0,0,0,0.15);" onclick="switchTab('tab-patients');">🗂️ 进入患者管理</button>
@@ -11123,7 +11123,7 @@ X线片：右踝关节骨折术后改变，骨折线清晰，未见连续骨痂�
           <div class="guide-faq-card">
             <div class="guide-faq-q">Q4：如何快速修改患者诊断、点选 ICD 编码或切换第一诊断？怎么区分当前打开的版本日期？</div>
             <div class="guide-faq-a">
-              答：① 在「患者管理」的「临床诊断与 ICD-10 编码合规核查」卡片中，<strong>点击任意诊断名</strong>即可弹出全量 435 条 ICD-10 诊断库（支持病名/首字母/编码检索、一键点选替换或「填入微调」加左右侧别/术后），<strong>点击 ICD 编码胶囊</strong>直接点选核定编码（无需手打数字；顶部绿色提示条与绿色置顶行清晰标出 <code>🌟 高CMI推荐</code> / <code>⭐ 推荐匹配</code> / <code>✓ 当前</code>，同一编码在院内因合并症或操作不同对应多个 DRG 组时会合并去重并注明权重区间如 <code>多组权重区间</code>）；② 按住每条诊断左侧的 <code>⋮⋮</code> 拖拽即可调序（拖到首位或点「⬆ 设首诊」即切换第一诊断），顶部 <strong>CMI/RW、2025 院内均次与日均费用、本地床日分组及治疗单抬头</strong>都会实时联动重算；③ 在「评定量表」填写快捷卡片或「完整量表」后，可点「<strong>💾 存档案 / 💾✍️ 保存并记入病程</strong>」永久存入患者档案（同步纳入 JSON 备份与换机交接），复评时点「<strong>📥 导入前次结果</strong>」即可沿用原分项微调并自动生成前后分数对比写入病程；④ 页面顶部绿色版本号统一附带发布日期（如 <code>v5.5.5 · 2026-12-21</code>），一眼即可区分各电脑上运行的更新版本。
+              答：① 在「患者管理」的「临床诊断与 ICD-10 编码合规核查」卡片中，<strong>点击任意诊断名</strong>即可弹出全量 435 条 ICD-10 诊断库（支持病名/首字母/编码检索、一键点选替换或「填入微调」加左右侧别/术后），<strong>点击 ICD 编码胶囊</strong>直接点选核定编码（无需手打数字；顶部绿色提示条与绿色置顶行清晰标出 <code>🌟 高CMI推荐</code> / <code>⭐ 推荐匹配</code> / <code>✓ 当前</code>，同一编码在院内因合并症或操作不同对应多个 DRG 组时会合并去重并注明权重区间如 <code>多组权重区间</code>）；② 按住每条诊断左侧的 <code>⋮⋮</code> 拖拽即可调序（拖到首位或点「⬆ 设首诊」即切换第一诊断），顶部 <strong>CMI/RW、2025 院内均次与日均费用、本地床日分组及治疗单抬头</strong>都会实时联动重算；③ 在「评定量表」填写快捷卡片或「完整量表」后，可点「<strong>💾 存档案 / 💾✍️ 保存并记入病程</strong>」永久存入患者档案（同步纳入 JSON 备份与换机交接），复评时点「<strong>📥 导入前次结果</strong>」即可沿用原分项微调并自动生成前后分数对比写入病程；④ 页面顶部绿色版本号统一附带发布日期（如 <code>v5.5.7 · 2026-12-28</code>），一眼即可区分各电脑上运行的更新版本；工伤「康复清单」支持直接识别当前「康复治疗单」按诊断自动开立或手动切换生成的全部治疗项目，且工伤五张单据 A4 打印已移除浏览器默认页眉页脚（日期/标题/页码）与“简表草稿”字样，纸面仅输出纯净正式表单。
             </div>
           </div>
 
@@ -11169,17 +11169,17 @@ X线片：右踝关节骨折术后改变，骨折线清晰，未见连续骨痂�
         <div class="guide-section-title">📜 第十章 · 系统版本更新日志与持续演进记录</div>
         <div class="guide-rich-card">
 
-          <!-- v5.5.5 离线通用版 -->
+          <!-- v5.5.7 离线通用版 -->
           <div style="margin-bottom:16px; border-left:4px solid #059669; padding-left:14px;">
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span style="font-size:15px; font-weight:700; color:#047857;">🚀 v5.5.5（2026-12-21）离线通用版（当前版本）</span>
+              <span style="font-size:15px; font-weight:700; color:#047857;">🚀 v5.5.7（2026-12-28）离线通用版（当前版本）</span>
               <span class="badge" style="background:#059669; color:#ffffff; font-size:13px; padding:2px 8px; border-radius:10px;">最新版本</span>
             </div>
             <ul style="margin:6px 0 0 18px; font-size:13.5px; color:#334155; line-height:1.75;">
               <li><strong>工伤五单评定人移至各单据底部留空 &amp; 评定量表档案化保存与复评对照</strong>：① 移除工伤顶部共享评定人，改为在「工伤计划 / 初期 / 中期 / 终期 / 清单」各自页面最底部独立设置签名框且默认留空（直接打印/导出 Word 即呈空白手签线，需要时可各自填写不同评定人姓名）；② 「评定量表」快捷卡片与全部完整量表弹窗新增「<strong>💾 存档案</strong>」「<strong>💾✍️ 保存并记入病程</strong>」与「<strong>📥 导入前次结果（复评）</strong>」，量表评估结果永久存入患者档案（随 JSON 备份与换机交接同步），复评时自动带入前次分项并在写入「每日病程」时自动生成前后分数/等级变化对照，在「患者管理」概览与「每日病程」均可一键复评或引用。</li>
               <li><strong>工伤五张单据支持各自独立选择时间并支持一键清空</strong>：在「工伤康复计划及方案」「初期评估单」「中期评估单」「终期评估单」「工伤康复治疗清单」五张单据各自标题栏均配独立日期框与「今日 / 清空」按钮，打印、复制、导出 Word 与 5 页 Excel 分别读取对应单据时间（清空后按空白下划线留手签栏并持久保存为空，不再自动回填）；顶部保留「默认 / 批量时间」，支持一键「同步五单」与「清空全部时间」。</li>
               <li><strong>ICD 点选弹窗升级“推荐置顶 + 同码多 RW 合并说明” &amp; 新建建档首程复制提示</strong>：弹窗顶部新增「🌟 院内推荐」提示条，列表对 <code>🌟 高CMI推荐</code> / <code>⭐ 推荐匹配</code> 绿色高亮置顶并标注 <code>✓ 当前</code>；选编码模式下按 ICD 编码去重聚合，同一编码因合并症/主要操作不同对应多个 DRG 权重组时统一展示区间（如 <code>多组权重区间（导入医院数据后展示）</code>），不再出现同编码重复条目；新建档案粘贴框及标题栏醒目提示「复制首程请从姓名行开始复制」。</li>
-              <li><strong>版本号统一附带发布日期并同步更新全套使用说明</strong>：顶栏绿色版本徽标、网页标题与内置帮助统一显示 <code>v5.5.5 · 2026-12-21</code>，方便院内多台办公电脑快速辨认更新日期；同步刷新第一章工作流、FAQ 与外置说明文档。</li>
+              <li><strong>版本号统一附带发布日期并同步更新全套使用说明</strong>：顶栏绿色版本徽标、网页标题与内置帮助统一显示 <code>v5.5.7 · 2026-12-28</code>，方便院内多台办公电脑快速辨认更新日期；同步刷新第一章工作流、FAQ 与外置说明文档。</li>
               <li><strong>临床诊断可视编辑、全量 ICD 点选与拖拽切换首诊断</strong>：彻底替换原弹窗手输数字/编码方式——点击任意 ICD 编码直接弹出可点击选择的「全量 ICD-10 诊断与编码选择器」（整合自定义导入 DRG + 康复词典 + 140+ 国临版 2.0 编码，鼠标点选即刻绑定）；点击任意诊断名可直接从全量 ICD 库选用或手动微调文字，并支持「＋ 添加诊断」与删除；每条诊断支持按住 <code>⋮⋮</code> 拖拽排序或一键「⬆ 设首诊」，第一诊断变更后顶部 CMI/RW、2025 院内均次费用、参考日均、本地床日及治疗单对比基线实时自动重算。</li>
               <li><strong>修复真实临床病例偶发无法自动生成治疗单的问题</strong>：在治疗单开单引擎中精准豁免首程常规表述（如“排除康复禁忌”“完善检查评估后”“避免剧烈运动”“酌情调整”）及既往数月前的历史医嘱（如“9月余前骨科建议制动休息3周，避免负重”），避免误拦截；空治疗单点击「🎯 按诊断开单」时自动同步当前患者档案，并补齐骨肿瘤术后、跟骨骨折、韧带/半月板损伤与踝滑膜炎的编码和开单规则。</li>
               <li><strong>正式更名为「康复助手离线通用版」并完善内置使用说明</strong>：全面梳理 10 章操作指南与 FAQ，清理全部历史失效入口，新增全流程四步工作流与数据迁移提示。</li>
@@ -21831,7 +21831,7 @@ function getWorkInjuryMeta(docKey) {
 function buildWorkInjuryPlainText(docKey) {
   if(docKey==='list')return InjuryList.plain();
   var m = getWorkInjuryMeta(docKey);
-  var headerLine = m.hospital + '（简表草稿）' + '\n康复医学科\n';
+  var headerLine = m.hospital + '\n康复医学科\n';
   if (docKey === 'plan') {
     return headerLine + '康复计划及方案\n' +
       '科别：' + m.dept + '    姓名：' + m.name + '    性别：' + m.sex + '    年龄：' + m.age + '    病历号：' + m.recordNo + '    床号：' + m.bedNo + '\n\n' +
@@ -21961,7 +21961,7 @@ function buildWorkInjuryPrintPageHtml(docKey) {
       '</div>' +
       '<div style="margin-top:8px; font-size:12.5px; color:#333;">（本报告只对此次评定负责，仅供参考，需结合临床）</div>';
   }
-  return '<div class="wi-page"><div style="text-align:right">简表草稿</div>' + bodyHtml + '</div>';
+  return '<div class="wi-page">' + bodyHtml + '</div>';
 }
 
 function printWorkInjuryDoc(mode) {
@@ -21976,12 +21976,12 @@ function printWorkInjuryDoc(mode) {
     alert('浏览器拦截了打印弹窗，请允许弹窗或改用【导出全套 Word】功能。');
     return;
   }
-  win.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>工伤康复计划及方案与评估单打印</title>' +
+  win.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>　</title>' +
     '<style>body{font-family:"SimSun","Songti SC","Microsoft YaHei",serif;color:#000;margin:0;padding:18px;font-size:14.5px;}' +
     '.wi-page{max-width:740px;margin:0 auto 24px auto;padding:24px 32px;background:#fff;page-break-after:always;}' +
     '.wi-page:last-child{page-break-after:auto;}' +
     '.wi-doc-body p{line-height:1.9;margin:0 0 12px 0;text-align:justify;}' +
-    '@page{size:A4;margin:12mm;}@media print{html>:not(head):not(body){display:none!important}body{padding:0;}.wi-page{margin:0 auto;padding:0;}thead{display:table-header-group}tr{break-inside:avoid}}</style></head><body>' +
+    '@page{size:A4;margin:0;}@media print{html>:not(head):not(body){display:none!important}body{margin:0;padding:0;}.wi-page{max-width:none;width:100%;margin:0;padding:15mm 18mm;box-sizing:border-box;}thead{display:table-header-group}tr{break-inside:avoid}}</style></head><body>' +
     pages.join('') +
     '<script>window.onload=function(){window.print();};<\/script></body></html>');
   win.document.close();
@@ -37588,7 +37588,7 @@ var InjuryExtract=(function(){
       if(!p.hospNo||!p.name||str(pg.patient?.name)!==str(p.name)||str(pg.patient?.recordNo)!==str(p.hospNo))
         throw Error('治疗单第 '+pg.pageNum+' 页身份不完整或与档案不符，请先核对姓名和病历号。');
       for(const it of pg.items){
-        if(it.planGroup||/^拟·/.test(str(it.projectName))||it.clinicalOnly||/（仅计划）$/.test(str(it.projectName)))continue;
+        if(/^拟·/.test(str(it.projectName))||it.clinicalOnly||/（仅计划）$/.test(str(it.projectName)))continue;
         const parts=split(it.projectName);
         if(!parts.length&&it.sourceRealItem)throw Error('治疗单有技术名称但缺少列项，请先检查第 '+pg.pageNum+' 页。');
         for(const t of parts){
@@ -38530,7 +38530,7 @@ var InjuryList=(function(){
   };
   function plain(){
     const c=InjuryExtract.compact(data());
-    return [val('wiHospital'),names.list+'（草稿）',...info(false,val,'list'),...listLines(false),c.type,c.labels.join('\t'),...c.body.map(a=>a.join('\t')),footer(false,val,'list')].join('\n');
+    return [val('wiHospital'),names.list,...info(false,val,'list'),...listLines(false),c.type,c.labels.join('\t'),...c.body.map(a=>a.join('\t')),footer(false,val,'list')].join('\n');
   }
   function table(c){
     const e=escapeHtml;
@@ -38540,7 +38540,7 @@ var InjuryList=(function(){
   }
   function page(blank){
     const e=escapeHtml,c=blank?{type:'',labels:labels.slice(0,4),body:Array.from({length:10},()=>['','','',''])}:InjuryExtract.compact(data());
-    return '<div class="wi-page"><h2 style="text-align:center">'+e(val('wiHospital'))+'</h2><h2 style="text-align:center">'+names.list+'（草稿）</h2>'+
+    return '<div class="wi-page"><h2 style="text-align:center">'+e(val('wiHospital'))+'</h2><h2 style="text-align:center">'+names.list+'</h2>'+
       info(blank,val,'list').concat(listLines(blank),[c.type]).map(t=>'<p>'+e(t)+'</p>').join('')+table(c)+'<p>'+e(footer(blank,val,'list'))+'</p></div>';
   }
   function entries(k,get){
@@ -38552,7 +38552,7 @@ var InjuryList=(function(){
     const get=example?k=>example.fields[k]||'':val;
     const sheets=keys().map(k=>{
       const lines=[],wide=(v,style=7,height=28)=>lines.push({cells:[[v,5]],style,height});
-      wide(get('wiHospital'),2,30);wide(names[k]+'（草稿）',1,36);info(false,get,k).forEach(t=>wide(t));
+      wide(get('wiHospital'),2,30);wide(names[k],1,36);info(false,get,k).forEach(t=>wide(t));
       if(k==='list'){
         listLines(false,get).forEach(t=>wide(t));
         const c=InjuryExtract.compact(example?example.rows:data());

@@ -2,13 +2,13 @@ Unicode true
 RequestExecutionLevel user
 SilentInstall silent
 AutoCloseWindow true
-Name "康复病程助手"
+Name "康复病程助手（档案通用版）"
 Icon "app.ico"
 OutFile "RehabNotes.exe"
-VIProductVersion "5.5.5.0"
-VIAddVersionKey "ProductName" "康复病程助手"
-VIAddVersionKey "FileDescription" "康复病程助手 · 本机启动器"
-VIAddVersionKey "FileVersion" "5.5.5"
+VIProductVersion "5.5.7.0"
+VIAddVersionKey "ProductName" "康复病程助手（档案通用版）"
+VIAddVersionKey "FileDescription" "康复病程助手（档案通用版）· 本机启动器"
+VIAddVersionKey "FileVersion" "5.5.7"
 VIAddVersionKey "LegalCopyright" "© LiuyiLab"
 Section
   InitPluginsDir

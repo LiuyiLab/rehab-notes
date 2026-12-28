@@ -17,33 +17,33 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
-          $exe = "RehabNotes-5.5.5-Setup.exe"
-          gh release download v5.5.5 -R "$env:GITHUB_REPOSITORY" --pattern $exe
+          $exe = "RehabNotes-Archive-Universal-v5.5.7-Setup.exe"
+          gh release download v5.5.7 -R "$env:GITHUB_REPOSITORY" --pattern $exe
           if ($LASTEXITCODE -ne 0) { throw 'Could not retrieve the release asset' }
-          if ((Get-FileHash $exe).Hash -ne '9cac0fbb4893bfbce511e7bf78424878e78590b8a966006327a9fa42b75296ef') { throw 'Installer hash mismatch' }
+          if ((Get-FileHash $exe).Hash -ne '8eaf5faa230fc4b885a8fb4a0d0146277393fb937c8ef2caac5574755a981e9e') { throw 'Installer hash mismatch' }
           $env:GH_TOKEN = ''
           $setup = Start-Process ".\$exe" -ArgumentList '/S' -PassThru -Wait
           if ($setup.ExitCode) { throw "NSIS exit code $($setup.ExitCode)" }
           $dir = "$env:LOCALAPPDATA\Programs\RehabNotes"
-          # Published 5.5.5 predates the public account rename. Check both snapshots.
+          # The supplied installer retains the previous handle in two HTML attribution fields.
           if ((Get-FileHash .\LICENSE).Hash -ne '975c2a83e13680dc55d6fbc62f78e059577adf04d1ea906152634a7d5300def3') { throw 'Repository license mismatch' }
-          $expectedLicense = 'd506fa5ce98cd4f7c8d0bac7a162954e35a3f746'
+          $expectedLicense = '819e3766e2a75a851fc693962739a91e322e0b02'
           $installedLicense = git hash-object --no-filters "$dir\LICENSE.txt"
-          if (!$expectedLicense -or $installedLicense -ne $expectedLicense) { throw 'Installed license does not match 5.5.5' }
+          if (!$expectedLicense -or $installedLicense -ne $expectedLicense) { throw 'Installed license does not match 5.5.7' }
           $licenseTitle = Get-Content -LiteralPath "$dir\LICENSE.txt" -Encoding UTF8 -TotalCount 1
           if ($licenseTitle -ne '康复病程助手使用许可协议 1.1') { throw 'Wrong license version' }
-          Write-Host "Installed license matches 5.5.5. $licenseTitle"
+          Write-Host "Installed license matches 5.5.7. $licenseTitle"
           $source = (Get-ChildItem .\app\*.html).FullName
           $installedHash = (Get-FileHash "$dir\index.html").Hash
           $sourceHash = (Get-FileHash $source).Hash
           Write-Host "Installed SHA256 $installedHash"
           Write-Host "Checkout  SHA256 $sourceHash"
-          $expected = 'ba2c570d1240dd91bdf2a8104298bb95bc84a502'
+          $expected = '7f55508fb7494f6a0a4aea6e9735fb0bf5e5b3fb'
           $installed = git hash-object --no-filters "$dir\index.html"
           if ($installed -ne $expected) { throw 'Installed Git blob does not match' }
-          if ($installedHash -ne '22e3ef64327bd1c4dfae4fd521651033725264f190503406190f9ca134f19157' -or $sourceHash -ne '5b8a9a438ba3c906c0698881196fb90102797389a77b3dd6bade15bc560162e4') { throw 'HTML mismatch' }
+          if ($installedHash -ne 'e82059daea65694a705e9f65159334cd5f00acc7d54b7961972336d1eb1037ab' -or $sourceHash -ne 'c925da4c4509caf18e2848d49789e1b598586967d7e16d66c3b05bd2b8f9b5aa') { throw 'HTML mismatch' }
           if ((Get-ChildItem "$dir\assets\bge-*.js").Count -ne 32) { throw 'Model missing' }
-          Write-Host 'Installed HTML matches 5.5.5. Found all 32 model files.'
+          Write-Host 'Installed HTML matches 5.5.7. Found all 32 model files.'
           $proc = Start-Process "$dir\RehabNotes.exe" -PassThru
           if (!$proc.WaitForExit(30000)) { throw 'Launcher timeout' }
           Write-Host "Launcher exit code $($proc.ExitCode)"
